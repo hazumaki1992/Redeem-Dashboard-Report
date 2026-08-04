@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 Redeem Reward Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4ff;
+  --surface: #ffffff;
+  --surface2: #f8faff;
+  --border: #e2e8f8;
+  --text: #2d3561;
+  --text2: #6b7aab;
+  --text3: #a0aac8;
+  --shadow: 0 2px 12px rgba(80,100,200,.08);
+  --shadow-lg: 0 8px 32px rgba(80,100,200,.13);
+  --radius: 16px;
+  --radius-sm: 10px;
+
+  --mth:    #22c55e; --mth-bg:   #f0fdf4; --mth-soft:   #dcfce7;
+  --msea:   #3b82f6; --msea-bg:  #eff6ff; --msea-soft:  #dbeafe;
+  --pcth:   #f97316; --pcth-bg:  #fff7ed; --pcth-soft:  #ffedd5;
+  --pcsea:  #a855f7; --pcsea-bg: #faf5ff; --pcsea-soft: #f3e8ff;
+  --tr:     #ec4899; --tr-bg:    #fdf2f8; --tr-soft:    #fce7f3;
+  --warz:   #ef4444; --warz-bg:  #fef2f2; --warz-soft:  #fee2e2;
+}
+[data-theme="dark"] {
+  /* Dark Navy — สไตล์ Dashboard มืออาชีพ */
+  --bg: #0d1117;
+  --surface: #161d2e;
+  --surface2: #0f1520;
+  --border: #1c2a42;
+  --text: #e2eaff;
+  --text2: #5d7ab5;
+  --text3: #2d4070;
+  --shadow: 0 2px 12px rgba(0,0,0,.45);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.6);
+
+  --mth-bg:   #0e1c14; --mth-soft:   #122018;
+  --msea-bg:  #0d1526; --msea-soft:  #101c30;
+  --pcth-bg:  #1c1008; --pcth-soft:  #22140a;
+  --pcsea-bg: #140d28; --pcsea-soft: #1a1032;
+  --tr-bg:    #1c0d18; --tr-soft:    #22101e;
+  --warz-bg:  #1c0d0d; --warz-soft:  #221010;
+}
+[data-theme="dark"] .header {
+  background: linear-gradient(135deg, #0d1117 0%, #111827 100%);
+  border-bottom: 1px solid #1c2a42;
+}
+[data-theme="dark"] .total-banner {
+  background: linear-gradient(135deg, #0f2a5e 0%, #1a3a7a 100%);
+}
+[data-theme="dark"] .tab-nav {
+  background: #111827;
+  border-bottom-color: #1c2a42;
+}
+[data-theme="dark"] tbody tr { border-bottom-color: #1c2a42; }
+[data-theme="dark"] tbody tr:hover { background: #111827; }
+[data-theme="dark"] .b-mth  { color: #4ade80; border-color: #14532d; }
+[data-theme="dark"] .b-msea { color: #60a5fa; border-color: #1e3a6e; }
+[data-theme="dark"] .b-pcth { color: #fb923c; border-color: #7c2d12; }
+[data-theme="dark"] .b-pcsea{ color: #c084fc; border-color: #4c1d95; }
+[data-theme="dark"] .b-tr   { color: #f472b6; border-color: #831843; }
+[data-theme="dark"] .b-warz { color: #f87171; border-color: #7f1d1d; }
+[data-theme="dark"] .reward-active  { color: #4ade80; }
+[data-theme="dark"] .reward-expired { color: var(--text3); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Mitr', 'Sarabun', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-weight: 400; transition: background .25s, color .25s; }
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  padding: 32px 40px 28px;
+  color: #fff;
+  position: relative; overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.header-inner { position: relative; z-index: 1; }
+.header h1 { font-size: 26px; font-weight: 600; margin-bottom: 6px; letter-spacing: .02em; }
+.header h1 .emoji { font-size: 28px; margin-right: 8px; }
+.header .period { font-size: 14px; opacity: .85; font-weight: 300; }
+.header .period strong { font-weight: 500; opacity: 1; }
+.header .gen-time { font-size: 12px; opacity: .65; margin-top: 4px; }
+
+/* ── Content ── */
+.content { padding: 28px 40px 40px; max-width: 1400px; margin: 0 auto; }
+
+/* ── Summary Section ── */
+.summary-title { font-size: 13px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px; }
+
+.total-banner {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  color: #fff;
+  display: flex; align-items: center; gap: 28px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-lg);
+}
+.total-banner .tb-num { font-size: 42px; font-weight: 600; line-height: 1; }
+.total-banner .tb-lbl { font-size: 13px; opacity: .8; margin-bottom: 2px; font-weight: 300; }
+.total-banner .tb-divider { width: 1px; height: 48px; background: rgba(255,255,255,.25); }
+.total-banner .tb-stats { display: flex; gap: 24px; }
+.total-banner .tb-stat .n { font-size: 20px; font-weight: 500; }
+.total-banner .tb-stat .l { font-size: 12px; opacity: .75; font-weight: 300; }
+
+.game-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 28px; }
+@media (max-width: 900px) { .game-cards { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 520px) { .game-cards { grid-template-columns: repeat(2, 1fr); } }
+
+.gc {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 16px 16px 14px;
+  border: 1.5px solid var(--border);
+  position: relative; overflow: hidden;
+  cursor: pointer; transition: all .2s;
+  box-shadow: var(--shadow);
+}
+.gc:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.gc.active { border-width: 2px; }
+.gc::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; border-radius: 0 0 8px 8px; }
+.gc-mth { background: var(--mth-bg); border-color: #bbf7d0; }
+.gc-mth::after { background: var(--mth); }
+.gc-mth.active { border-color: var(--mth); background: var(--mth-soft); }
+.gc-msea { background: var(--msea-bg); border-color: #bfdbfe; }
+.gc-msea::after { background: var(--msea); }
+.gc-msea.active { border-color: var(--msea); background: var(--msea-soft); }
+.gc-pcth { background: var(--pcth-bg); border-color: #fed7aa; }
+.gc-pcth::after { background: var(--pcth); }
+.gc-pcth.active { border-color: var(--pcth); background: var(--pcth-soft); }
+.gc-pcsea { background: var(--pcsea-bg); border-color: #e9d5ff; }
+.gc-pcsea::after { background: var(--pcsea); }
+.gc-pcsea.active { border-color: var(--pcsea); background: var(--pcsea-soft); }
+.gc-tr { background: var(--tr-bg); border-color: #fbcfe8; }
+.gc-tr::after { background: var(--tr); }
+.gc-tr.active { border-color: var(--tr); background: var(--tr-soft); }
+.gc-warz { background: var(--warz-bg); border-color: #fecaca; }
+.gc-warz::after { background: var(--warz); }
+.gc-warz.active { border-color: var(--warz); background: var(--warz-soft); }
+
+.gc .gc-icon { font-size: 20px; margin-bottom: 8px; }
+.gc .gc-name { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+.gc .gc-sub { font-size: 20px; font-weight: 600; color: var(--text); line-height: 1.2; }
+
+/* ── Filters ── */
+.filter-bar {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fg label { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
+.fg select, .fg input {
+  font-family: 'Mitr', sans-serif;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  outline: none;
+  min-width: 150px;
+  transition: border-color .15s;
+}
+.fg select:focus, .fg input:focus { border-color: #667eea; }
+.fg input { min-width: 220px; }
+.fg input::placeholder { color: var(--text3); }
+.filter-right { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.row-count { font-size: 13px; color: var(--text2); font-weight: 500; }
+.btn-reset {
+  font-family: 'Mitr', sans-serif;
+  background: none; border: 1.5px solid var(--border);
+  color: var(--text2); border-radius: 8px;
+  padding: 4px 12px; font-size: 12px;
+  cursor: pointer; transition: all .15s;
+}
+.btn-reset:hover { border-color: #667eea; color: #667eea; }
+
+/* ── Table ── */
+.table-wrap {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead { background: var(--surface2); }
+thead th {
+  padding: 13px 16px;
+  text-align: left;
+  font-size: 11px; font-weight: 500;
+  color: var(--text2);
+  text-transform: uppercase; letter-spacing: .07em;
+  border-bottom: 1.5px solid var(--border);
+  cursor: pointer; user-select: none; white-space: nowrap;
+  transition: color .15s;
+}
+thead th:hover { color: #667eea; }
+thead th.sa::after { content: ' ▲'; color: #667eea; }
+thead th.sd::after { content: ' ▼'; color: #667eea; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background .12s; }
+tbody tr:hover { background: var(--surface2); }
+tbody tr:last-child { border-bottom: none; }
+td { padding: 12px 16px; vertical-align: middle; }
+td.idx { color: var(--text3); font-size: 12px; width: 40px; }
+.ev-name { font-weight: 500; color: var(--text); max-width: 280px; line-height: 1.4; }
+.count-cell { text-align: right; font-variant-numeric: tabular-nums; }
+.count-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.count-num { font-size: 14px; font-weight: 600; color: var(--text); }
+.count-bar-bg { width: 80px; height: 4px; background: var(--border); border-radius: 2px; }
+.count-bar { height: 4px; border-radius: 2px; }
+.lim-cell { text-align: center; }
+.lim-badge {
+  display: inline-block; background: var(--surface2);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 2px 8px; font-size: 12px; color: var(--text2);
+}
+.reward-active  { color: #16a34a; font-weight: 500; font-size: 12.5px; }
+.reward-expired { color: var(--text3); font-size: 12px; font-style: italic; }
+.date-cell { font-size: 12px; color: var(--text2); line-height: 1.6; }
+.date-cell .dt-end { color: var(--text3); }
+
+/* ── Server Badge ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 500;
+  padding: 3px 9px; border-radius: 20px;
+  white-space: nowrap; border: 1px solid transparent;
+}
+.b-mth  { background: var(--mth-soft);  color: #15803d; border-color: #bbf7d0; }
+.b-msea { background: var(--msea-soft); color: #1d4ed8; border-color: #bfdbfe; }
+.b-pcth { background: var(--pcth-soft); color: #c2410c; border-color: #fed7aa; }
+.b-pcsea{ background: var(--pcsea-soft);color: #7e22ce; border-color: #e9d5ff; }
+.b-tr   { background: var(--tr-soft);   color: #be185d; border-color: #fbcfe8; }
+.b-warz { background: var(--warz-soft); color: #b91c1c; border-color: #fecaca; }
+
+.empty { text-align: center; padding: 60px 20px; color: var(--text3); font-size: 15px; }
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+
+/* ── Load More ── */
+.btn-load-more {
+  font-family: 'Mitr', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff; border: none; border-radius: 50px;
+  padding: 10px 32px; font-size: 14px; font-weight: 500;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(102,126,234,.35);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-load-more:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102,126,234,.45); }
+.btn-load-more:active { transform: translateY(0); }
+
+
+/* ── Eligible/Redeemed Column ── */
+.elig-cell { text-align:center; white-space:nowrap; overflow:visible; position:relative; }
+.elig-nums { font-size:13px; font-weight:500; color:var(--text); }
+.elig-nums .elig-r { color:var(--text); }
+.elig-nums .elig-sep { color:var(--text3); margin:0 3px; }
+.elig-nums .elig-e { color:var(--text2); }
+.elig-bar-wrap { margin-top:4px; height:4px; background:var(--border); border-radius:3px; overflow:hidden; }
+.elig-bar { height:100%; border-radius:3px; transition:width .3s; }
+.discord-notify-btn {
+  display:inline-flex; align-items:center; gap:5px;
+  margin-top:6px;
+  padding:3px 10px;
+  font-size:.68rem; font-weight:600; font-family:inherit;
+  border-radius:20px; border:1px solid #5865f2; cursor:pointer;
+  background:transparent; color:#5865f2; opacity:.85;
+  transition:background .15s, color .15s, opacity .15s;
+  letter-spacing:.02em;
+}
+.discord-notify-btn:hover { background:#5865f2; color:#fff; opacity:1; }
+.discord-notify-btn .dc-icon { font-size:.8rem; line-height:1; }
+
+/* ── Discord Notify Modal ── */
+#discord-modal-overlay {
+  display:none; position:fixed; inset:0; z-index:10000;
+  background:rgba(0,0,0,.55); backdrop-filter:blur(3px);
+  align-items:center; justify-content:center;
+}
+#discord-modal-overlay.open { display:flex; }
+#discord-modal {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,.4);
+  width:420px; max-width:95vw; overflow:hidden;
+  animation:modalIn .18s ease;
+}
+@keyframes modalIn { from{transform:scale(.94);opacity:0} to{transform:scale(1);opacity:1} }
+#discord-modal .dm-header {
+  background:linear-gradient(135deg,#4752c4 0%,#5865f2 100%);
+  padding:18px 22px 14px;
+}
+#discord-modal .dm-header-title {
+  font-size:.78rem; font-weight:600; color:rgba(255,255,255,.7);
+  letter-spacing:.04em; text-transform:uppercase; margin-bottom:4px;
+}
+#discord-modal .dm-event-name {
+  font-size:1.05rem; font-weight:700; color:#fff;
+  line-height:1.3; word-break:break-word;
+}
+#discord-modal .dm-event-meta {
+  display:flex; gap:8px; margin-top:8px; align-items:center;
+}
+#discord-modal .dm-pct-badge {
+  font-size:.75rem; font-weight:700; padding:2px 9px;
+  border-radius:20px; background:rgba(255,255,255,.18); color:#fff;
+}
+#discord-modal .dm-game-badge {
+  font-size:.72rem; padding:2px 9px; border-radius:20px;
+  background:rgba(255,255,255,.12); color:rgba(255,255,255,.85);
+}
+#discord-modal .dm-body { padding:18px 22px; }
+#discord-modal .dm-body-label {
+  font-size:.78rem; font-weight:600; color:var(--text2);
+  text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;
+}
+#discord-modal .dm-team-list { display:flex; flex-direction:column; gap:6px; }
+#discord-modal .dm-team-item {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 14px; border-radius:10px; cursor:pointer;
+  border:1px solid var(--border); background:var(--surface2);
+  transition:border-color .15s, background .15s;
+  user-select:none;
+}
+#discord-modal .dm-team-item:hover { border-color:#5865f2; background:var(--surface); }
+#discord-modal .dm-team-item.selected {
+  border-color:#5865f2; background:rgba(88,101,242,.08);
+}
+#discord-modal .dm-team-item input[type=checkbox] {
+  width:16px; height:16px; accent-color:#5865f2; flex-shrink:0; cursor:pointer;
+}
+#discord-modal .dm-team-dot {
+  width:10px; height:10px; border-radius:50%; flex-shrink:0;
+}
+#discord-modal .dm-team-name { font-size:.9rem; font-weight:600; color:var(--text); flex:1; }
+#discord-modal .dm-team-user { font-size:.78rem; color:var(--text2); font-family:monospace; }
+#discord-modal .dm-footer {
+  padding:14px 22px 18px; display:flex; gap:10px; justify-content:flex-end;
+  border-top:1px solid var(--border);
+}
+#discord-modal .dm-btn-cancel {
+  padding:8px 20px; border-radius:10px; border:1px solid var(--border);
+  background:transparent; color:var(--text2); font-family:inherit;
+  font-size:.88rem; cursor:pointer; font-weight:500;
+}
+#discord-modal .dm-btn-cancel:hover { border-color:var(--text2); color:var(--text); }
+#discord-modal .dm-btn-send {
+  padding:8px 22px; border-radius:10px; border:none;
+  background:#5865f2; color:#fff; font-family:inherit;
+  font-size:.88rem; font-weight:700; cursor:pointer;
+  opacity:1; display:flex; align-items:center; gap:6px;
+  transition:background .15s, opacity .15s;
+}
+#discord-modal .dm-btn-send:hover:not(:disabled) { background:#4752c4; }
+#discord-modal .dm-btn-send:disabled { opacity:.45; cursor:not-allowed; }
+#discord-modal .dm-btn-send.sending { opacity:.7; cursor:wait; }
+#discord-modal .dm-btn-send .dm-soon-tag {
+  font-size:.65rem; background:rgba(255,255,255,.25);
+  padding:1px 6px; border-radius:8px; font-weight:600;
+}
+#discord-modal .dm-result {
+  margin:0 22px 14px; padding:10px 14px; border-radius:10px;
+  font-size:.85rem; font-weight:500; display:none;
+}
+#discord-modal .dm-result.ok  { background:rgba(34,197,94,.12); color:#16a34a; border:1px solid rgba(34,197,94,.3); }
+#discord-modal .dm-result.err { background:rgba(239,68,68,.10);  color:#dc2626; border:1px solid rgba(239,68,68,.25); }
+.elig-dash { color:var(--text3); font-size:13px; }
+
+/* ── Export PDF button ── */
+.btn-export-pdf {
+  position: absolute; top: 20px; right: 168px; z-index: 10;
+  background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.35);
+  color: #fff; border-radius: 50px;
+  padding: 8px 16px; font-size: 13px; font-weight: 500; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  backdrop-filter: blur(8px); transition: background .2s, transform .1s;
+  user-select: none; font-family: 'Mitr', sans-serif;
+}
+.btn-export-pdf:hover { background: rgba(255,255,255,.28); transform: scale(1.04); }
+
+/* ── Theme Toggle ── */
+.theme-toggle {
+  position: absolute; top: 20px; right: 24px; z-index: 10;
+  background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.35);
+  color: #fff; border-radius: 50px;
+  padding: 6px 14px; font-size: 13px; font-family: 'Mitr', sans-serif;
+  cursor: pointer; display: flex; align-items: center; gap: 6px;
+  backdrop-filter: blur(8px); transition: background .2s, transform .1s;
+  user-select: none;
+}
+.theme-toggle:hover { background: rgba(255,255,255,.28); transform: scale(1.04); }
+.theme-toggle .tgl-icon { font-size: 16px; transition: transform .3s; }
+
+/* ── Tabs ── */
+.tab-nav {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding: 0 40px;
+  display: flex; gap: 4px;
+  position: sticky; top: 0; z-index: 20;
+  box-shadow: var(--shadow);
+}
+.tab-btn {
+  font-family: 'Mitr', sans-serif;
+  background: none; border: none; border-bottom: 3px solid transparent;
+  color: var(--text2); padding: 14px 22px; font-size: 14px; font-weight: 500;
+  cursor: pointer; margin-bottom: -2px; transition: all .2s; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: #667eea; border-bottom-color: #667eea; }
+.tab-ic { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:6px; background:rgba(102,126,234,.15); font-size:12px; flex-shrink:0; }
+
+/* ── Footer ── */
+.footer { text-align: center; padding: 24px 20px 32px; font-size: 12px; color: var(--text3); }
+
+/* ── Sub-reward expandable rows ── */
+.ev-row.has-sub { cursor: pointer; }
+.ev-row.has-sub:hover { background: var(--surface2) !important; }
+.expand-icon { display:inline-block; font-size:.7em; margin-right:3px; color:var(--text3); transition:transform .2s; line-height:1; vertical-align:middle; }
+.ev-row.sub-open .expand-icon { transform:rotate(90deg); color:var(--text2); }
+.sub-container td { border-bottom: 2px solid var(--border) !important; }
+.sub-inner { padding: 6px 16px 10px 40px; background: var(--surface2); }
+.grp-label { font-size:.78em; font-weight:600; color:var(--text2); padding:6px 0 3px; border-top:1px dashed var(--border); margin-top:6px; }
+.grp-label:first-child { border-top:none; margin-top:0; }
+.sub-table { width:100%; border-collapse:collapse; font-size:.82em; }
+.gc-tag { display:inline-block; margin-top:8px; font-size:9px; font-weight:600; padding:2px 7px; border-radius:20px; background:rgba(245,158,11,.15); color:#f59e0b; border:1px solid rgba(245,158,11,.3); letter-spacing:.02em; white-space:nowrap; }
+[data-theme="dark"] .gc-tag { background:rgba(245,158,11,.12); color:#fbbf24; border-color:rgba(245,158,11,.25); }
+.gc-tag-live { display:inline-block; margin-top:8px; font-size:9px; font-weight:600; padding:2px 7px; border-radius:20px; background:rgba(34,197,94,.15); color:#16a34a; border:1px solid rgba(34,197,94,.3); letter-spacing:.02em; white-space:nowrap; }
+[data-theme="dark"] .gc-tag-live { background:rgba(34,197,94,.12); color:#4ade80; border-color:rgba(34,197,94,.25); }
+.tip-wrap { position:relative; display:inline-flex; align-items:center; gap:4px; cursor:default; }
+.elig-warn-wrap { cursor:default; }
+.elig-warn-icon { font-size:13px; line-height:1; cursor:default; }
+#warn-tooltip { position:fixed; z-index:9999; background:#1e2a42; color:#e2eaff; font-size:11px; line-height:1.6; padding:9px 11px; border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,.35); pointer-events:none; opacity:0; transition:opacity .15s; white-space:normal; font-weight:400; max-width:240px; width:240px; }
+.tip-icon { display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; border-radius:50%; background:#6b7aab; color:#fff; font-size:9px; font-weight:700; line-height:1; flex-shrink:0; }
+.tip-box { position:absolute; bottom:calc(100% + 8px); right:0; width:240px; background:#1e2a42; color:#e2eaff; font-size:11px; line-height:1.6; padding:9px 11px; border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,.3); pointer-events:none; opacity:0; transform:translateY(4px); transition:opacity .18s, transform .18s; z-index:99; white-space:normal; font-weight:400; }
+.tip-box::after { content:''; position:absolute; top:100%; right:12px; border:5px solid transparent; border-top-color:#1e2a42; }
+.tip-wrap:hover .tip-box { opacity:1; transform:translateY(0); }
+.sub-th-name,.sub-th-nums { padding:3px 8px 5px; color:var(--text3); font-weight:500; font-size:.9em; border-bottom:1px solid var(--border); white-space:nowrap; }
+.sub-th-nums { text-align:right; width:200px; }
+.sub-rw-row:hover { background:rgba(100,110,200,.06); }
+.sub-rw-name { padding:4px 8px; color:var(--text); }
+.sub-rw-nums { padding:4px 8px; width:200px; text-align:right; }
+.sub-nums-row { display:flex; align-items:baseline; justify-content:flex-end; gap:3px; }
+.sub-r { font-weight:600; color:var(--text); }
+.sub-sep { color:var(--text3); }
+.sub-e { color:var(--text2); font-size:.9em; }
+.sub-bar-wrap { height:3px; background:var(--border); border-radius:2px; margin-top:3px; width:100%; }
+.sub-bar { height:3px; border-radius:2px; }
+[data-theme="dark"] .sub-rw-row:hover { background:rgba(60,80,180,.12); }
+
+
+/* ── Shop Stat Cards ─────────────────────────────────────────── */
+.sc {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 16px 16px 14px;
+  border: 1.5px solid var(--border);
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+.sc:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.sc::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; border-radius: 0 0 8px 8px; }
+.sc-icon { font-size: 20px; margin-bottom: 8px; }
+.sc-label { font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.sc-value { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.2; }
+
+.sc-pack  { background: var(--msea-bg); border-color: #bfdbfe; }
+.sc-pack::after  { background: #3b82f6; }
+.sc-count { background: var(--surface2); border-color: var(--border); }
+.sc-count::after { background: #64748b; }
+.sc-wp    { background: var(--mth-bg);  border-color: #bbf7d0; }
+.sc-wp::after    { background: #22c55e; }
+.sc-lg    {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.sc-lg::after    { background: #f59e0b; }
+.sc-ag    { background: #fff1f2; border-color: #fecdd3; }
+.sc-ag::after    { background: #ef4444; }
+
+@media (prefers-color-scheme: dark) {
+  .sc-lg   { background: #1c1505; border-color: #78350f; }
+}
+[data-theme="dark"] .sc-lg { background: #1c1505; border-color: #78350f; }
+[data-theme="dark"] .sc-lg .sc-value { color: #fbbf24; }
+[data-theme="dark"] .sc-wp .sc-value  { color: #4ade80; }
+[data-theme="dark"] .sc-ag    { background: #1c0a0a; border-color: #7f1d1d; }
+[data-theme="dark"] .sc-ag .sc-value  { color: #f87171; }
+[data-theme="dark"] .sc-pack .sc-value { color: #93c5fd; }
+
+/* ── Print / PDF ── */
+@media print {
+  @page { size: A4 landscape; margin: 1.2cm 1.5cm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  /* hide interactive / nav elements */
+  .theme-toggle, .btn-export-pdf, .tab-nav,
+  #gcWrap, #filterWrap, #filterRow,
+  #loadMoreWrap, #shop-load-more-wrap, #ic-loadMoreWrap,
+  #warn-tooltip, .tip-box,
+  #shop-tab, #itemcode-tab { display: none !important; }
+
+  /* flatten header */
+  .header {
+    background: #5a67d8 !important;
+    padding: 18px 24px 16px !important;
+    page-break-inside: avoid;
+  }
+  .header h1 { font-size: 20px !important; }
+  .header .period { font-size: 12px !important; }
+  .header .gen-time { font-size: 11px !important; }
+
+  /* main layout */
+  body { background: #fff !important; }
+  .container { padding: 0 !important; max-width: 100% !important; }
+  .card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; margin-bottom: 12px !important; border-radius: 8px !important; }
+
+  /* stats summary */
+  .sc-grid { gap: 8px !important; }
+  .sc-card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; padding: 10px 14px !important; }
+
+  /* table */
+  table { font-size: 10px !important; }
+  th, td { padding: 5px 7px !important; }
+  .sub-table-row td { padding: 0 !important; }
+
+  /* page breaks */
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  .card { page-break-inside: avoid; }
+
+  /* print-only title line */
+  #print-meta { display: flex !important; }
+}
+/* hide print-only element on screen */
+#print-meta { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <button class="btn-export-pdf" onclick="exportPDF()" id="btnExportPDF">
+    <span>📄</span> Export PDF
+  </button>
+  <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+    <span class="tgl-icon" id="themeIcon">🌙</span>
+    <span id="themeLabel">Dark Mode</span>
+  </button>
+  <div class="header-inner">
+    <h1><span class="emoji">🎯</span><span id="header-title">Redeem Reward Report</span></h1>
+    <div class="period">ข้อมูล: Cabal Mobile, Cabal PC, Tales Runner (TR), WarZ &nbsp;·&nbsp; <span style="opacity:.8">📆 แสดงข้อมูลย้อนหลัง 2 เดือน</span></div>
+    <div class="gen-time" id="gen-time-el">📅 ดึงข้อมูลเมื่อ —</div>
+  </div>
+  <!-- print-only metadata bar -->
+  <div id="print-meta" style="align-items:center;gap:16px;margin-top:10px;font-size:11px;opacity:.85;">
+    <span id="print-meta-count"></span>
+    <span>|</span>
+    <span id="print-meta-date"></span>
+    <span>|</span>
+    <span>Confidential — สำหรับผู้บริหารเท่านั้น</span>
+  </div>
+</div>
+
+<!-- Tab Nav -->
+<div class="tab-nav">
+  <button class="tab-btn" id="tab-btn-overview" onclick="switchTab('overview')"><span class="tab-ic">📊</span> Overview</button>
+  <button class="tab-btn active" id="tab-btn-event" onclick="switchTab('event')"><span class="tab-ic">🎯</span> Redeem Reward<span id="badge-event" class="elig-warn-wrap" data-warn="จำนวนกิจกรรมที่มียอดผู้รับต่ำกว่า 60%" style="display:none;background:#ef4444;color:#fff;font-size:.62rem;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:6px;vertical-align:middle;cursor:help"></span></button>
+  <button class="tab-btn" id="tab-btn-shop" onclick="switchTab('shop')"><span class="tab-ic">🛒</span> Shop Spend Report<span id="badge-shop" class="elig-warn-wrap" data-warn="จำนวนสินค้าที่มียอดซื้อน้อยกว่า 10 ครั้ง" style="display:none;background:#ef4444;color:#fff;font-size:.62rem;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:6px;vertical-align:middle;cursor:help"></span></button>
+  <button class="tab-btn" id="tab-btn-itemcode" disabled style="opacity:.4;cursor:not-allowed;pointer-events:none"><span class="tab-ic">🎫</span> Redeem Itemcode <span style="font-size:.65em;background:#f59e0b;color:#000;padding:1px 6px;border-radius:10px;font-weight:700;letter-spacing:.05em;vertical-align:middle;margin-left:4px">SOON</span></button>
+</div>
+
+<div class="content" id="tab-overview" style="display:none">
+  <div style="margin-bottom:20px">
+    <h2 style="margin:0 0 4px;font-size:1.3rem;font-weight:700;color:var(--text)">📊 Overview — ภาพรวมทุกเกม</h2>
+    <div style="font-size:.8rem;color:var(--muted)">อัปเดตอัตโนมัติเมื่อโหลดข้อมูลแต่ละ tab</div>
+  </div>
+  <div id="overview-content">
+    <div style="text-align:center;padding:60px 0;color:var(--muted)">⏳ ยังไม่มีข้อมูล — กรุณาโหลดข้อมูลใน tab Redeem หรือ Shop ก่อน</div>
+  </div>
+</div>
+
+<div class="content" id="tab-event">
+
+  <!-- Game Cards -->
+  <div class="game-cards">
+    <div class="gc gc-mth" onclick="filterGame('Mobile TH')" id="card-mth">
+      <div class="gc-icon">📱</div>
+      <div class="gc-name">Cabal Mobile TH</div>
+      <div class="gc-sub" id="gc-sub-mth">xxx rewards</div>
+      <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+    </div>
+    <div class="gc gc-msea" onclick="filterGame('Mobile SEA')" id="card-msea">
+      <div class="gc-icon">🌏</div>
+      <div class="gc-name">Cabal Mobile SEA</div>
+      <div class="gc-sub" id="gc-sub-msea">xxx rewards</div>
+      <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+    </div>
+    <div class="gc gc-pcth" onclick="filterGame('PC TH')" id="card-pcth">
+      <div class="gc-icon">🖥️</div>
+      <div class="gc-name">Cabal PC TH</div>
+      <div class="gc-sub" id="gc-sub-pcth">xxx rewards</div>
+      <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+    </div>
+    <div class="gc gc-pcsea" onclick="filterGame('PC SEA')" id="card-pcsea">
+      <div class="gc-icon">🌐</div>
+      <div class="gc-name">Cabal PC SEA</div>
+      <div class="gc-sub" id="gc-sub-pcsea">xxx rewards</div>
+      <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+    </div>
+    <div class="gc gc-tr" onclick="filterGame('TR')" id="card-tr">
+      <div class="gc-icon">🏃</div>
+      <div class="gc-name">Tales Runner</div>
+      <div class="gc-sub" id="gc-sub-tr">xxx rewards</div>
+      <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+    </div>
+    <div class="gc gc-warz" onclick="filterGame('WarZ')" id="card-warz">
+      <div class="gc-icon">🧟</div>
+      <div class="gc-name">WarZ</div>
+      <div class="gc-sub" id="gc-sub-warz">xxx rewards</div>
+      <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="fg">
+      <label>🎮 เกม / Server</label>
+      <select id="fSrv">
+        <option value="">ทั้งหมด</option>
+        <option value="Mobile TH">Cabal Mobile TH</option>
+        <option value="Mobile SEA">Cabal Mobile SEA</option>
+        <option value="PC TH">Cabal PC TH</option>
+        <option value="PC SEA">Cabal PC SEA</option>
+        <option value="TR">Tales Runner (TR)</option>
+        <option value="WarZ">WarZ</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>🎁 สถานะของรางวัล</label>
+      <select id="fRwd">
+        <option value="">ทั้งหมด</option>
+        <option value="active">✅ รับได้อยู่</option>
+        <option value="expired">⏰ หมดเวลาแล้ว</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>📅 Redeem เริ่มต้น</label>
+      <input type="date" id="fDateStart">
+    </div>
+    <div class="fg">
+      <label>📅 Redeem สิ้นสุด</label>
+      <input type="date" id="fDateEnd">
+    </div>
+    <div class="fg">
+      <label>🔍 ค้นหาชื่อ Reward</label>
+      <input type="text" id="fNm" placeholder="พิมพ์ชื่อ reward...">
+    </div>
+    <div class="filter-right">
+      <div class="row-count" id="rowCnt">แสดง 203 จาก 203 rewards</div>
+      <button class="btn-reset" onclick="resetFilters()">↺ รีเซ็ต</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="idx">#</th>
+          <th data-k="name">ชื่อ Reward</th>
+          <th data-k="server">เกม</th>
+          <th data-k="rs">ช่วง Redeem</th>
+          <th>สถานะ</th>
+          <th data-k="pct" style="text-align:center;white-space:nowrap;cursor:pointer;user-select:none">ผู้กดรีดีม / ผู้มีสิทธิ์<span id="rd-sort-pct"></span></th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="empty" id="emp" style="display:block">
+      <div id="emp-icon" class="empty-icon">📡</div>
+      <div id="emp-msg">ยังไม่มีข้อมูล — กดปุ่มด้านล่างเพื่อดึงข้อมูลจากระบบ</div>
+      <button id="emp-load-btn" onclick="loadAllGames()" style="margin-top:18px;padding:12px 28px;border-radius:50px;border:none;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:14px;font-weight:600;font-family:'Mitr',sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(102,126,234,.4);transition:transform .15s,box-shadow .15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        📡 โหลดข้อมูลทั้งหมด
+      </button>
+      <div id="emp-progress" style="margin-top:14px;font-size:12px;color:var(--muted)"></div>
+    </div>
+  </div>
+
+  <!-- Load More -->
+  <div id="loadMoreWrap" style="display:none; text-align:center; padding: 20px 0 4px;">
+    <button class="btn-load-more" id="btnLoadMore" onclick="loadMore()">
+      <span id="loadMoreLabel">⬇ Load More</span>
+    </button>
+    <div style="font-size:12px; color:var(--text3); margin-top:8px;" id="loadMoreSub"></div>
+  </div>
+</div>
+
+<!-- ══ Tab 3: Shop Spend Report ══ -->
+<div class="content" id="tab-shop" style="display:none">
+  <div style="margin-bottom:18px">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:1.3rem;font-weight:700;color:var(--text)">🛒 Shop Spend Report</h2>
+      <span class="gc-tag-live">✅ ดึงข้อมูลจาก n8n</span>
+      <span id="shop-updated-time" style="font-size:.78rem;color:var(--muted)"></span>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button onclick="loadAllShopData()" title="โหลดทุกเกม" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.8rem;cursor:pointer;font-family:'Mitr',sans-serif">⬇ โหลดทุกเกม</button>
+        <button onclick="refreshShopData()" title="รีเฟรชข้อมูล" style="padding:5px 10px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.8rem;cursor:pointer">🔄</button>
+      </div>
+    </div>
+  </div>
+  <!-- Game Cards -->
+  <div class="game-cards" id="shop-game-cards">
+    <div class="gc gc-mth" onclick="selectShopGame('MTH')" id="shop-card-mth">
+      <div class="gc-icon">📱</div>
+      <div class="gc-name">Cabal Mobile TH</div>
+      <div class="gc-sub" id="shop-gc-sub-mth">—</div>
+      <div class="gc-tag" id="shop-gc-tag-mth">⏳ ยังไม่โหลด</div>
+    </div>
+    <div class="gc gc-msea" onclick="selectShopGame('MSEA')" id="shop-card-msea">
+      <div class="gc-icon">🌏</div>
+      <div class="gc-name">Cabal Mobile SEA</div>
+      <div class="gc-sub" id="shop-gc-sub-msea">—</div>
+      <div class="gc-tag" id="shop-gc-tag-msea">⏳ ยังไม่โหลด</div>
+    </div>
+    <div class="gc gc-pcth" onclick="selectShopGame('PCTH')" id="shop-card-pcth">
+      <div class="gc-icon">🖥️</div>
+      <div class="gc-name">Cabal PC TH</div>
+      <div class="gc-sub" id="shop-gc-sub-pcth">—</div>
+      <div class="gc-tag" id="shop-gc-tag-pcth">⏳ ยังไม่โหลด</div>
+    </div>
+    <div class="gc gc-pcsea" onclick="selectShopGame('PCSEA')" id="shop-card-pcsea">
+      <div class="gc-icon">🌐</div>
+      <div class="gc-name">Cabal PC SEA</div>
+      <div class="gc-sub" id="shop-gc-sub-pcsea">—</div>
+      <div class="gc-tag" id="shop-gc-tag-pcsea">⏳ ยังไม่โหลด</div>
+    </div>
+    <div class="gc gc-tr" onclick="selectShopGame('TR')" id="shop-card-tr">
+      <div class="gc-icon">🏃</div>
+      <div class="gc-name">Tales Runner</div>
+      <div class="gc-sub" id="shop-gc-sub-tr">—</div>
+      <div class="gc-tag" id="shop-gc-tag-tr">⏳ ยังไม่โหลด</div>
+    </div>
+    <div class="gc gc-warz" onclick="selectShopGame('WarZ')" id="shop-card-warz">
+      <div class="gc-icon">🧟</div>
+      <div class="gc-name">WarZ</div>
+      <div class="gc-sub" id="shop-gc-sub-warz">—</div>
+      <div class="gc-tag" id="shop-gc-tag-warz">⏳ ยังไม่โหลด</div>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div id="shop-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px"></div>
+  <!-- Filters -->
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+
+    <!-- Custom Shop Dropdown -->
+    <div id="shop-dd-wrap" style="position:relative;user-select:none">
+      <div id="shop-dd-btn" onclick="toggleShopDd(event)"
+        style="display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.85rem;cursor:pointer;min-width:160px;white-space:nowrap">
+        <span id="shop-dd-label">ทุก Shop</span>
+        <span style="margin-left:auto;opacity:.5;font-size:.7rem">▼</span>
+      </div>
+      <div id="shop-dd-menu" style="display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:999;overflow:hidden;backdrop-filter:none">
+        <div class="shop-dd-opt" data-val="" onclick="selectShopDd(this)" style="padding:9px 14px;cursor:pointer;font-size:.85rem;color:var(--text)">ทุก Shop</div>
+        <div class="shop-dd-opt" data-val="Main Shop" onclick="selectShopDd(this)" style="padding:9px 14px;cursor:pointer;font-size:.85rem;color:var(--text)">Main Shop</div>
+        <div class="shop-dd-opt" data-val="Bonus Shop" onclick="selectShopDd(this)" style="padding:9px 14px;cursor:pointer;font-size:.85rem;color:var(--text)">Bonus Shop</div>
+        <div class="shop-dd-opt" data-val="Celestial Shop" onclick="selectShopDd(this)" style="padding:9px 14px;cursor:pointer;font-size:.85rem;color:var(--text)">Celestial Shop</div>
+      </div>
+    </div>
+
+    <!-- Custom Month Dropdown -->
+    <div id="month-dd-wrap" style="position:relative;user-select:none">
+      <div id="month-dd-btn" onclick="toggleMonthDd(event)"
+        style="display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.85rem;cursor:pointer;min-width:160px;white-space:nowrap">
+        <span id="month-dd-label">ย้อนหลัง 2 เดือน</span>
+        <span style="margin-left:auto;opacity:.5;font-size:.7rem">▼</span>
+      </div>
+      <div id="month-dd-menu" style="display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:999;overflow:hidden;backdrop-filter:none">
+        <div class="month-dd-opt" data-val="" onclick="selectMonthDd(this)" style="padding:9px 14px;cursor:pointer;font-size:.85rem;color:var(--text)">ย้อนหลัง 2 เดือน</div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <input id="shop-search" type="text" placeholder="🔍 ค้นหาชื่อแพ็ค..." oninput="renderShop()"
+      style="flex:1;min-width:180px;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.85rem;outline:none;font-family:inherit"/>
+    <!-- Export -->
+    <button onclick="exportShopCSV()" title="Export CSV" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.85rem;cursor:pointer;white-space:nowrap;font-family:'Mitr',sans-serif">📥 Export CSV</button>
+  </div>
+
+  <style>
+    .shop-dd-opt:hover,.month-dd-opt:hover{background:var(--hover,rgba(255,255,255,.08))}
+    .shop-dd-opt.active,.month-dd-opt.active{background:rgba(59,130,246,.18);color:#60a5fa;font-weight:600}
+  </style>
+  <!-- Table -->
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+      <thead>
+        <tr id="shop-thead-row" style="background:var(--header-bg);color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em">
+          <th style="padding:8px 10px;text-align:left;width:36px">#</th>
+          <th style="padding:8px 10px;text-align:left">Game</th>
+          <th style="padding:8px 10px;text-align:left">Category</th>
+          <th onclick="sortShop('p')" style="padding:8px 10px;text-align:left;cursor:pointer;user-select:none">ชื่อแพ็ค<span id="sh-sort-p"></span></th>
+          <th style="padding:8px 10px;text-align:center">Shop</th>
+          <th onclick="sortShop('n')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none">จำนวนครั้ง<span id="sh-sort-n"> ↓</span></th>
+          <th id="sh-col-wp" onclick="sortShop('w')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none">Wallet Points<span id="sh-sort-w"></span></th>
+          <th id="sh-col-lg" onclick="sortShop('lg')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none;display:none">Leaf Gem<span id="sh-sort-lg"></span></th>
+          <th id="sh-col-ag" onclick="sortShop('ag')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none;display:none">ARK GEM<span id="sh-sort-ag"></span></th>
+        </tr>
+      </thead>
+      <tbody id="shop-tbody"></tbody>
+    </table>
+  </div>
+  <div id="shop-empty" style="display:block;text-align:center;padding:40px">
+    <div id="shop-emp-icon" style="font-size:48px;margin-bottom:12px">🛒</div>
+    <div id="shop-emp-msg" style="color:var(--muted);font-size:.9rem;margin-bottom:16px">ยังไม่มีข้อมูล — กดปุ่มด้านล่างเพื่อดึงข้อมูลจากระบบ</div>
+    <button id="shop-emp-btn" onclick="loadShopData()" style="padding:12px 28px;border-radius:50px;border:none;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:14px;font-weight:600;font-family:'Mitr',sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(102,126,234,.4)">
+      🛒 โหลดข้อมูล Shop Spend
+    </button>
+  </div>
+  <div id="shop-footer" style="margin-top:10px;font-size:.78rem;color:var(--muted);text-align:right"></div>
+  <div id="shop-load-more-wrap" style="display:none;text-align:center;padding:20px 0 4px;">
+    <button class="btn-load-more" onclick="shopLoadMore()">
+      <span id="shop-load-more-label">⬇ Load More</span>
+    </button>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px;" id="shop-load-more-sub"></div>
+  </div>
+</div>
+
+<!-- ══ Tab 2: Itemcode Redeem ══ -->
+<div class="content" id="tab-itemcode" style="display:none">
+
+  <div class="game-cards">
+    <div class="gc gc-mth" onclick="filterGameIC('Mobile TH')" id="ic-card-mth">
+      <div class="gc-icon">📱</div>
+      <div class="gc-name">Cabal Mobile TH</div>
+      <div class="gc-sub" id="ic-sub-mth">— items</div>
+    </div>
+    <div class="gc gc-msea" onclick="filterGameIC('Mobile SEA')" id="ic-card-msea">
+      <div class="gc-icon">🌏</div>
+      <div class="gc-name">Cabal Mobile SEA</div>
+      <div class="gc-sub" id="ic-sub-msea">— items</div>
+    </div>
+    <div class="gc gc-pcth" onclick="filterGameIC('PC TH')" id="ic-card-pcth">
+      <div class="gc-icon">🖥️</div>
+      <div class="gc-name">Cabal PC TH</div>
+      <div class="gc-sub" id="ic-sub-pcth">— items</div>
+    </div>
+    <div class="gc gc-pcsea" onclick="filterGameIC('PC SEA')" id="ic-card-pcsea">
+      <div class="gc-icon">🌐</div>
+      <div class="gc-name">Cabal PC SEA</div>
+      <div class="gc-sub" id="ic-sub-pcsea">— items</div>
+    </div>
+    <div class="gc gc-tr" onclick="filterGameIC('TR')" id="ic-card-tr">
+      <div class="gc-icon">🏃</div>
+      <div class="gc-name">Tales Runner</div>
+      <div class="gc-sub" id="ic-sub-tr">— items</div>
+    </div>
+    <div class="gc gc-warz" onclick="filterGameIC('WarZ')" id="ic-card-warz">
+      <div class="gc-icon">🧟</div>
+      <div class="gc-name">WarZ</div>
+      <div class="gc-sub" id="ic-sub-warz">— items</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="fg">
+      <label>🎮 เกม / Server</label>
+      <select id="ic-fSrv">
+        <option value="">ทั้งหมด</option>
+        <option value="Mobile TH">Cabal Mobile TH</option>
+        <option value="Mobile SEA">Cabal Mobile SEA</option>
+        <option value="PC TH">Cabal PC TH</option>
+        <option value="PC SEA">Cabal PC SEA</option>
+        <option value="TR">Tales Runner (TR)</option>
+        <option value="WarZ">WarZ</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>🎁 สถานะของรางวัล</label>
+      <select id="ic-fRwd">
+        <option value="">ทั้งหมด</option>
+        <option value="active">✅ รับได้อยู่</option>
+        <option value="expired">⏰ หมดเวลาแล้ว</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>📅 Redeem เริ่มต้น</label>
+      <input type="date" id="ic-fDateStart">
+    </div>
+    <div class="fg">
+      <label>📅 Redeem สิ้นสุด</label>
+      <input type="date" id="ic-fDateEnd">
+    </div>
+    <div class="fg">
+      <label>🔍 ค้นหาชื่อ Itemcode</label>
+      <input type="text" id="ic-fNm" placeholder="พิมพ์ชื่อ itemcode...">
+    </div>
+    <div class="filter-right">
+      <div class="row-count" id="ic-rowCnt">แสดง 0 จาก 0 itemcodes</div>
+      <button class="btn-reset" onclick="resetFiltersIC()">↺ รีเซ็ต</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="idx">#</th>
+          <th data-ic="name">ชื่อ Itemcode</th>
+          <th data-ic="server">เกม</th>
+          <th data-ic="count" class="ic-sd" style="text-align:right">Redeem Count</th>
+          <th data-ic="limit" style="text-align:center">Limit/Player</th>
+          <th data-ic="rs">ช่วง Redeem</th>
+          <th>สถานะของรางวัล</th>
+        </tr>
+      </thead>
+      <tbody id="ic-tb"></tbody>
+    </table>
+    <div class="empty" id="ic-emp" style="display:block">
+      <div class="empty-icon">📋</div>
+      ยังไม่มีข้อมูล Itemcode สำหรับช่วงเวลานี้
+    </div>
+  </div>
+
+  <div id="ic-loadMoreWrap" style="display:none; text-align:center; padding: 20px 0 4px;">
+    <button class="btn-load-more" id="ic-btnLoadMore" onclick="loadMoreIC()">⬇ Load More</button>
+    <div style="font-size:12px; color:var(--text3); margin-top:8px;" id="ic-loadMoreSub"></div>
+  </div>
+</div>
+
+<div class="footer">🎮 Redeem Reward Report &nbsp;|&nbsp; Combo Interactive &nbsp;|&nbsp; Cabal Mobile TH/SEA · Cabal PC TH/SEA · Tales Runner · WarZ</div>
+
+<script>
+const DATA = [];
+
+let maxCount = DATA.length ? Math.max(...DATA.map(d => d.count)) : 1;
+
+const srvBadge = {
+  "Mobile TH":"b-mth","Mobile SEA":"b-msea",
+  "PC TH":"b-pcth","PC SEA":"b-pcsea",
+  "TR":"b-tr","WarZ":"b-warz"
+};
+const srvColor = {
+  "Mobile TH":"#22c55e","Mobile SEA":"#3b82f6",
+  "PC TH":"#f97316","PC SEA":"#a855f7",
+  "TR":"#ec4899","WarZ":"#ef4444"
+};
+const cardMap = {
+  "Mobile TH":"card-mth","Mobile SEA":"card-msea",
+  "PC TH":"card-pcth","PC SEA":"card-pcsea",
+  "TR":"card-tr","WarZ":"card-warz"
+};
+const srvLabel = {
+  "Mobile TH":"Cabal Mobile TH","Mobile SEA":"Cabal Mobile SEA",
+  "PC TH":"Cabal PC TH","PC SEA":"Cabal PC SEA",
+  "TR":"Tales Runner","WarZ":"WarZ"
+};
+
+const SRV_SLUG = {
+  "Mobile TH":"cabalm","Mobile SEA":"cabalmsea",
+  "PC TH":"cabalpc","PC SEA":"cabalpcsea"
+};
+
+const REWARD_DETAILS = {};
+
+
+const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function fmtD(s) {
+  if(!s) return '-';
+  const [y,m,d] = s.split('-');
+  return d+' '+months[+m-1]+' '+(+y+543);
+}
+
+const PAGE_SIZE = 10;
+let sortKey='rs', sortDir=-1;
+let activeGame = '';
+let visibleCount = PAGE_SIZE;
+let _lastFiltered = [];
+
+// ── n8n Live Data ─────────────────────────────────────────────────────
+const N8N_BASE  = 'https://n8n-crazysprout.exservice.io/webhook/redeem-game';
+const N8N_BASE2 = 'https://n8n-crazysprout.exservice.io/webhook/redeem-game-2';
+const N8N_GAMES = {
+  'Mobile TH':  { url: `${N8N_BASE}?game=mth`,   loaded: false },
+  'Mobile SEA': { url: `${N8N_BASE}?game=msea`,  loaded: false },
+  'PC TH':      { url: `${N8N_BASE}?game=pcth`,  loaded: false },
+  'PC SEA':     { url: `${N8N_BASE}?game=pcsea`, loaded: false },
+  'TR':         { url: `${N8N_BASE2}?game=tr`,   loaded: false },
+  'WarZ':       { url: `${N8N_BASE2}?game=warz`, loaded: false },
+};
+
+// Load all 6 games sequentially with progress feedback
+function loadAllGames() {
+  const btn = document.getElementById('emp-load-btn');
+  const prog = document.getElementById('emp-progress');
+  const msgEl = document.getElementById('emp-msg');
+  if (btn) btn.style.display = 'none';
+  // hide empty state, show progress in tbody
+  const empDiv = document.getElementById('emp');
+  if (empDiv) empDiv.style.display = 'none';
+  const games = Object.keys(N8N_GAMES);
+  let idx = 0;
+  function next() {
+    if (idx >= games.length) {
+      maxCount = DATA.length ? Math.max(...DATA.map(d => d.count)) : 1;
+      render();
+      return;
+    }
+    const srv = games[idx++];
+    const tb = document.getElementById('tb');
+    if (tb) tb.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted)">⏳ กำลังโหลด <strong>${srv}</strong>… (${idx}/${games.length})</td></tr>`;
+    loadGameFromN8N(srv, next);
+  }
+  next();
+}
+
+function updateGenTime() {
+  const el = document.getElementById('gen-time-el');
+  if (!el) return;
+  const now = new Date();
+  const str = now.toLocaleDateString('th-TH', { year:'numeric', month:'long', day:'numeric' })
+             + ' เวลา ' + now.toLocaleTimeString('th-TH', { hour:'2-digit', minute:'2-digit' });
+  el.textContent = '📅 ดึงข้อมูลเมื่อ ' + str;
+}
+updateGenTime(); // ตั้งค่าทันทีที่ page โหลด
+
+function loadGameFromN8N(server, callback) {
+  const cfg = N8N_GAMES[server];
+  if (!cfg) { callback(); return; }
+  const tbody = document.getElementById('tb');
+  if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--muted)">⏳ กำลังโหลดข้อมูล ${server} จาก n8n...</td></tr>`;
+  fetch(cfg.url)
+    .then(r => r.json())
+    .then(res => {
+      if (!res.ok || !res.data) throw new Error('bad response');
+      // กรองเฉพาะ event ที่ระยะเวลา redeem เริ่มต้นภายใน 2 เดือนย้อนหลังจากวันที่ดึงข้อมูล
+      const _cutoff = new Date();
+      _cutoff.setMonth(_cutoff.getMonth() - 2);
+      _cutoff.setHours(0, 0, 0, 0);
+      const _cutoffStr = _cutoff.toISOString().slice(0, 10);
+      const _filtered = (res.data || []).filter(r => !r.rs || r.rs >= _cutoffStr);
+      const others = DATA.filter(d => d.server !== server);
+      DATA.length = 0;
+      others.forEach(d => DATA.push(d));
+      _filtered.forEach(d => DATA.push(d));
+      Object.assign(REWARD_DETAILS, res.reward_details || {});
+      cfg.loaded = true;
+      updateTabBadges();
+      // อัปเดตตัวเลขบน game card
+      const slugMap = { 'Mobile TH':'mth', 'Mobile SEA':'msea', 'PC TH':'pcth', 'PC SEA':'pcsea', 'TR':'tr', 'WarZ':'warz' };
+      const slug = slugMap[server];
+      if (slug) {
+        const cnt = DATA.filter(d => d.server === server).length;
+        const el = document.getElementById('gc-sub-' + slug);
+        if (el) el.textContent = cnt + ' rewards';
+      }
+      // อัปเดตวันเวลาดึงข้อมูล
+      updateGenTime();
+      callback();
+    })
+    .catch(err => {
+      console.error(`n8n fetch error (${server}):`, err);
+      if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:#ef4444">❌ โหลดข้อมูล ${server} จาก n8n ไม่สำเร็จ — แสดงข้อมูล static แทน</td></tr>`;
+      cfg.loaded = true;
+      setTimeout(callback, 1500);
+    });
+}
+// ─────────────────────────────────────────────────────────────────────
+
+function filterGame(g) {
+  activeGame = (activeGame === g) ? '' : g;
+  document.getElementById('fSrv').value = activeGame;
+  Object.values(cardMap).forEach(id => {
+    document.getElementById(id)?.classList.remove('active');
+  });
+  if(activeGame && cardMap[activeGame]) {
+    document.getElementById(cardMap[activeGame])?.classList.add('active');
+  }
+  visibleCount = PAGE_SIZE;
+  const cfg = N8N_GAMES[activeGame];
+  if (activeGame && cfg && !cfg.loaded) { loadGameFromN8N(activeGame, render); } else { render(); }
+}
+
+function resetFilters() {
+  activeGame = '';
+  document.getElementById('fSrv').value = '';
+  document.getElementById('fRwd').value = '';
+  document.getElementById('fDateStart').value = '';
+  document.getElementById('fDateEnd').value = '';
+  document.getElementById('fNm').value = '';
+  Object.values(cardMap).forEach(id => document.getElementById(id)?.classList.remove('active'));
+  visibleCount = PAGE_SIZE;
+  render();
+}
+
+function loadMore() {
+  visibleCount += PAGE_SIZE;
+  renderRows();
+}
+
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+
+function rewardStatus(re) {
+  return isExpired(re)
+    ? '<span class="reward-expired">⏰ หมดเวลารับของรางวัลแล้ว</span>'
+    : '<span class="reward-active">✅ รับได้อยู่</span>';
+}
+
+function makeRow(r, i) {
+  const slug = SRV_SLUG[r.server];
+  // Use per-event UUID for collision-safe reward lookup
+  const rDetails = r.event_id && REWARD_DETAILS[r.event_id]
+    ? [REWARD_DETAILS[r.event_id]]
+    : (r.eligible != null ? [{rewards: [{name: r.name, eligible: r.eligible, redeemed: r.redeemed_players || 0}]}] : null);
+  const hasDetails = !!(rDetails && rDetails.length > 0);
+  const uid = `${i}_${(r.rs||'').replace(/-/g,'')}`;
+  const expandIcon = hasDetails ? `<span class="expand-icon">▶</span> ` : '';
+
+  let html = `<tr class="ev-row${hasDetails?' has-sub':''}"${hasDetails?` onclick="toggleSub('sub_${uid}',this)"`:''}>
+    <td class="idx">${expandIcon}${i+1}</td>
+    <td class="ev-name">${r.name}</td>
+    <td><span class="badge ${srvBadge[r.server]||''}">${srvLabel[r.server]||r.server}</span></td>
+    <td class="date-cell">${fmtD(r.rs)}<br><span class="dt-end">ถึง ${fmtD(r.re)}</span></td>
+    <td>${rewardStatus(r.re)}</td>
+    <td class="elig-cell">${eligCell(r)}</td>
+  </tr>`;
+
+  if (hasDetails) {
+    const color = srvColor[r.server] || '#667eea';
+    const missingDetail = r.server === 'Mobile SEA' && !(r.event_id && REWARD_DETAILS[r.event_id]);
+    html += `<tr class="sub-container" id="sub_${uid}" style="display:none"><td colspan="6" style="padding:0">
+      <div class="sub-inner">
+        ${missingDetail ? `<div style="font-size:11px;color:var(--muted);padding:6px 12px 4px;opacity:.8">⚠️ ไม่แสดงรายละเอียดรางวัลย่อยของ Mobile SEA เนื่องจากข้อมูลมีปริมาณมาก ทำให้ query timeout — แสดงเฉพาะยอดรวม</div>` : ''}
+        ${rDetails.map((grp, gi) => `
+          ${rDetails.length > 1 ? `<div class="grp-label">📦 ชุดรางวัล ${gi+1}</div>` : ''}
+          <table class="sub-table">
+            <thead><tr>
+              <th class="sub-th-name">ชื่อรางวัล</th>
+              <th class="sub-th-nums">
+                <span class="tip-wrap">
+                  ผู้กดรีดีม / ผู้มีสิทธิ์
+                  <span class="tip-icon">i</span>
+                  <span class="tip-box">ยอดย่อยอาจบวกไม่เท่ากับยอดรวม เพราะผู้เล่น 1 คนอาจได้หลายรางวัล — ยอดรวมนับแบบ DISTINCT และไม่รวม Test Account</span>
+                </span>
+              </th>
+            </tr></thead>
+            <tbody>
+              ${grp.rewards.map(rw => {
+                const pct = rw.eligible > 0 ? Math.round(rw.redeemed/rw.eligible*100) : 0;
+                return `<tr class="sub-rw-row">
+                  <td class="sub-rw-name">${rw.name}</td>
+                  <td class="sub-rw-nums">
+                    <div class="sub-nums-row">
+                      <span class="sub-r">${rw.redeemed.toLocaleString()}</span>
+                      <span class="sub-sep">/</span>
+                      <span class="sub-e">${rw.eligible.toLocaleString()} คน</span>
+                    </div>
+                    <div class="sub-bar-wrap"><div class="sub-bar" style="width:${pct}%;background:${color}"></div></div>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        `).join('')}
+      </div>
+    </td></tr>`;
+  }
+  return html;
+}
+
+function toggleSub(id, row) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : 'table-row';
+  const icon = row.querySelector('.expand-icon');
+  if (icon) icon.textContent = open ? '▶' : '▼';
+  row.classList.toggle('sub-open', !open);
+}
+
+function eligCell(r) {
+  let eligible = r.eligible != null ? r.eligible : null;
+  let redeemed_players = r.redeemed_players != null ? r.redeemed_players : null;
+  // Fallback for TR/WarZ: aggregate from REWARD_DETAILS
+  if (eligible == null && r.event_id && REWARD_DETAILS[r.event_id]) {
+    const rws = REWARD_DETAILS[r.event_id].rewards;
+    eligible = rws.reduce((s, rw) => s + rw.eligible, 0);
+    redeemed_players = rws.reduce((s, rw) => s + rw.redeemed, 0);
+  }
+  if (eligible == null) return '<span class="elig-dash">—</span>';
+  const pct = eligible > 0 ? Math.round(redeemed_players / eligible * 100) : 0;
+  const color = srvColor[r.server] || '#667eea';
+  // indicator เทียบค่าเฉลี่ยของเกมนั้น
+  let cmpBadge = '';
+  if (eligible > 0) {
+    const pctColor = pct >= 80 ? '#4ade80' : pct >= 60 ? '#fbbf24' : '#f87171';
+    cmpBadge = `<span style="font-size:.72rem;font-weight:700;color:${pctColor};margin-left:6px">${pct}%</span>`;
+  }
+  const lowWarn = eligible > 0 && pct < 60
+    ? `<span class="elig-warn-wrap" data-warn="ยอดผู้รับต่ำกว่า 60% ของผู้มีสิทธิ์ (${pct}%) — อาจมีผู้ยังไม่ได้กดรับ กรุณาติดต่อทีมสีเหลืองเพื่อตรวจสอบเพิ่มเติม"><span class="elig-warn-icon">⚠️</span></span>`
+    : '';
+  const safeName = (r.name||'').replace(/"/g,'&quot;');
+  const discordBtn = pct < 60 && eligible > 0
+    ? `<div><button class="discord-notify-btn"
+        data-name="${safeName}"
+        data-server="${r.server||''}"
+        data-pct="${pct}"
+        data-redeemed="${redeemed_players}"
+        data-eligible="${eligible}"
+        onclick="openDiscordModal(this)"><span class="dc-icon">🔔</span> แจ้งเตือน Discord</button></div>`
+    : '';
+  return `<div class="elig-nums" style="display:flex;align-items:center;gap:6px">
+    <div>
+      <span class="elig-r">${redeemed_players.toLocaleString()}</span>
+      <span class="elig-sep">/</span>
+      <span class="elig-e">${eligible.toLocaleString()} คน</span>
+    </div>
+    ${cmpBadge}${lowWarn}
+  </div>
+  <div class="elig-bar-wrap"><div class="elig-bar" style="width:${pct}%;background:${color}"></div></div>
+  ${discordBtn}`;
+}
+
+function renderRows() {
+  const rows = _lastFiltered;
+  const tb = document.getElementById('tb');
+  const emp = document.getElementById('emp');
+  const wrap = document.getElementById('loadMoreWrap');
+  const sub  = document.getElementById('loadMoreSub');
+
+  if(rows.length === 0) {
+    tb.innerHTML=''; wrap.style.display='none';
+    const allLoaded = Object.values(N8N_GAMES).every(g => g.loaded);
+    if (allLoaded || DATA.length > 0) {
+      // loaded but no matching rows
+      document.getElementById('emp-icon').textContent = '🔍';
+      document.getElementById('emp-msg').textContent = 'ไม่พบข้อมูลที่ตรงกับเงื่อนไข';
+      document.getElementById('emp-load-btn').style.display = 'none';
+      document.getElementById('emp-progress').textContent = '';
+    } else {
+      // not loaded yet — show the load button
+      document.getElementById('emp-icon').textContent = '📡';
+      document.getElementById('emp-msg').textContent = 'ยังไม่มีข้อมูล — กดปุ่มด้านล่างเพื่อดึงข้อมูลจากระบบ';
+      document.getElementById('emp-load-btn').style.display = '';
+    }
+    emp.style.display='block';
+    return;
+  }
+  emp.style.display='none';
+  const shown = Math.min(visibleCount, rows.length);
+  tb.innerHTML = rows.slice(0, shown).map((r,i) => makeRow(r,i)).join('');
+
+  if(shown < rows.length) {
+    wrap.style.display='block';
+    const remaining = rows.length - shown;
+    document.getElementById('loadMoreSub').textContent =
+      `แสดง ${shown} จาก ${rows.length} rewards (เหลืออีก ${remaining} รายการ)`;
+  } else {
+    wrap.style.display = rows.length > PAGE_SIZE ? 'block' : 'none';
+    if(rows.length > PAGE_SIZE) {
+      document.getElementById('loadMoreSub').textContent = `แสดงครบทั้ง ${rows.length} rewards แล้ว ✅`;
+      document.getElementById('btnLoadMore').style.display='none';
+    }
+  }
+  document.getElementById('rowCnt').textContent = `แสดง ${shown} จาก ${rows.length} rewards`;
+}
+
+function isExpired(re) {
+  if(!re || re === '-') return false;
+  const end = new Date(re); end.setHours(0,0,0,0);
+  return end < TODAY;
+}
+
+function render() {
+  const srv = document.getElementById('fSrv').value;
+  const rwd = document.getElementById('fRwd').value;
+  const ds  = document.getElementById('fDateStart').value;
+  const de  = document.getElementById('fDateEnd').value;
+  const nm  = document.getElementById('fNm').value.toLowerCase().trim();
+  _lastFiltered = DATA.filter(r => {
+    if(srv && r.server !== srv) return false;
+    if(rwd === 'active'  &&  isExpired(r.re)) return false;
+    if(rwd === 'expired' && !isExpired(r.re)) return false;
+    if(ds && r.re && r.re < ds) return false;   // event ended before filter start
+    if(de && r.rs && r.rs > de) return false;   // event started after filter end
+    if(nm && !r.name.toLowerCase().includes(nm)) return false;
+    return true;
+  });
+  // คำนวณค่าเฉลี่ย % รับ แยกตาม server สำหรับ indicator
+  const _srvPcts = {};
+  _lastFiltered.forEach(r => {
+    let eligible = r.eligible, redeemed = r.redeemed_players;
+    if (eligible == null && r.event_id && REWARD_DETAILS[r.event_id]) {
+      const rws = REWARD_DETAILS[r.event_id].rewards;
+      eligible = rws.reduce((s,rw)=>s+rw.eligible,0);
+      redeemed = rws.reduce((s,rw)=>s+rw.redeemed,0);
+    }
+    if (eligible > 0) {
+      if (!_srvPcts[r.server]) _srvPcts[r.server] = [];
+      _srvPcts[r.server].push(Math.min(1, redeemed / eligible));
+    }
+  });
+  window._redeemAvgPct = {};
+  Object.entries(_srvPcts).forEach(([srv, vals]) => {
+    window._redeemAvgPct[srv] = vals.reduce((s,v)=>s+v,0) / vals.length;
+  });
+
+  function _getPct(r) {
+    let eligible = r.eligible, redeemed = r.redeemed_players;
+    if (eligible == null && r.event_id && REWARD_DETAILS[r.event_id]) {
+      const rws = REWARD_DETAILS[r.event_id].rewards;
+      eligible = rws.reduce((s,rw)=>s+rw.eligible,0);
+      redeemed = rws.reduce((s,rw)=>s+rw.redeemed,0);
+    }
+    return eligible > 0 ? redeemed / eligible : -1;
+  }
+  _lastFiltered.sort((a,b)=>{
+    let av, bv;
+    if (sortKey === 'pct') { av = _getPct(a); bv = _getPct(b); }
+    else {
+      av=a[sortKey]; bv=b[sortKey];
+      if(typeof av==='string') av=av.toLowerCase();
+      if(typeof bv==='string') bv=bv.toLowerCase();
+    }
+    return av<bv?-sortDir:av>bv?sortDir:0;
+  });
+  document.getElementById('btnLoadMore').style.display='';
+  renderRows();
+}
+
+// Sort on header click
+document.querySelectorAll('thead th[data-k]').forEach(th => {
+  th.addEventListener('click', () => {
+    const k = th.dataset.k;
+    sortKey = (sortKey===k) ? sortKey : k;
+    if(sortKey===k && th.classList.contains('sa')) { sortDir=1; }
+    else if(sortKey===k && th.classList.contains('sd')) { sortDir=-1; }
+    else { sortDir = -1; }
+    if(sortKey!==k) { sortKey=k; sortDir=-1; }
+    document.querySelectorAll('thead th').forEach(t=>t.classList.remove('sa','sd'));
+    th.classList.add(sortDir===1?'sa':'sd');
+    const pctEl = document.getElementById('rd-sort-pct');
+    if (pctEl) pctEl.textContent = sortKey==='pct' ? (sortDir===1?' ↑':' ↓') : '';
+    visibleCount = PAGE_SIZE;
+    render();
+  });
+});
+
+// ── Theme Toggle ──
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  document.getElementById('themeIcon').textContent  = next === 'dark' ? '☀️' : '🌙';
+  document.getElementById('themeLabel').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+  try { localStorage.setItem('theme', next); } catch(e) {}
+}
+// Load saved theme — default: dark
+(function() {
+  let saved = 'dark';
+  try { saved = localStorage.getItem('theme') || 'dark'; } catch(e) {}
+  if(saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeIcon').textContent  = '☀️';
+    document.getElementById('themeLabel').textContent = 'Light Mode';
+  }
+})();
+
+document.getElementById('fSrv').addEventListener('change', e => {
+  activeGame = e.target.value;
+  Object.values(cardMap).forEach(id=>document.getElementById(id)?.classList.remove('active'));
+  if(activeGame && cardMap[activeGame]) document.getElementById(cardMap[activeGame])?.classList.add('active');
+  visibleCount = PAGE_SIZE;
+  const cfg2 = N8N_GAMES[activeGame];
+  if (activeGame && cfg2 && !cfg2.loaded) { loadGameFromN8N(activeGame, render); } else { render(); }
+});
+document.getElementById('fRwd').addEventListener('change', () => { visibleCount = PAGE_SIZE; render(); });
+document.getElementById('fDateStart').addEventListener('change', () => { visibleCount = PAGE_SIZE; render(); });
+document.getElementById('fDateEnd').addEventListener('change', () => { visibleCount = PAGE_SIZE; render(); });
+document.getElementById('fNm').addEventListener('input', () => { visibleCount = PAGE_SIZE; render(); });
+
+render();
+
+// ══ Overview Tab — silent fetch helpers (parallel, no DOM side-effects on other tabs) ══
+
+function _fetchGameDataSilent(server) {
+  const cfg = N8N_GAMES[server];
+  if (!cfg || cfg.loaded) return Promise.resolve();
+  // Match loadGameFromN8N exactly: no r.ok check, same JSON parsing
+  return fetch(cfg.url)
+    .then(r => r.json())
+    .then(res => {
+      if (!res.ok || !res.data) throw new Error('bad response');
+      const _cutoff = new Date();
+      _cutoff.setMonth(_cutoff.getMonth() - 2);
+      _cutoff.setHours(0,0,0,0);
+      const _cutoffStr = _cutoff.toISOString().slice(0,10);
+      const _filtered = (res.data||[]).filter(r => !r.rs || r.rs >= _cutoffStr);
+      // safe merge: remove old records for this server, push fresh ones
+      const others = DATA.filter(d => d.server !== server);
+      DATA.length = 0;
+      others.forEach(d => DATA.push(d));
+      _filtered.forEach(d => DATA.push(d));
+      Object.assign(REWARD_DETAILS, res.reward_details || {});
+      cfg.loaded = true;
+      window._ovFailed.delete('r:'+server); // clear any previous failure flag
+      updateTabBadges();
+      updateGenTime();
+      // update redeem game card sub count if Redeem tab was previously rendered
+      const slugMap = {'Mobile TH':'mth','Mobile SEA':'msea','PC TH':'pcth','PC SEA':'pcsea','TR':'tr','WarZ':'warz'};
+      const slug = slugMap[server];
+      if (slug) {
+        const cnt = DATA.filter(d => d.server === server).length;
+        const gcSub = document.getElementById('gc-sub-'+slug);
+        if (gcSub) gcSub.textContent = cnt + ' rewards';
+      }
+    })
+    .catch(err => {
+      console.error('Overview: Redeem fetch error ('+server+'):', err);
+      // IMPORTANT: do NOT set cfg.loaded = true here.
+      // This lets Redeem tab retry via loadGameFromN8N independently.
+      // Use _ovFailed to prevent infinite retry in Overview only.
+      window._ovFailed.add('r:'+server);
+    });
+}
+
+function _fetchShopSilent() {
+  if (shopLoaded) return Promise.resolve();
+  return fetch(N8N_SHOP_URL)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(res => {
+      const raw = Array.isArray(res) ? res : (res.data || []);
+      const rows = _pivotShopRows(raw, SHOP_CAT_MAP);
+      const others = SHOP_DATA.filter(d => !['MTH','MSEA','PCTH','PCSEA'].includes(d.g));
+      SHOP_DATA.length = 0;
+      others.forEach(d => SHOP_DATA.push(d));
+      rows.forEach(d => SHOP_DATA.push(d));
+      shopLoaded = true;
+      updateTabBadges();
+      _shopLastUpdated = new Date();
+      _updateShopCardTags(['MTH','MSEA','PCTH','PCSEA']);
+      updateGenTime();
+    })
+    .catch(err => { console.error('Overview: Shop Cabal fetch error:', err); });
+}
+
+function _fetchShopTRWarZSilent() {
+  if (shopTRWarZLoaded) return Promise.resolve();
+  return fetch(N8N_SHOP_TRWARZ_URL)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(res => {
+      const raw = Array.isArray(res) ? res : (res.data || []);
+      const rows = _pivotShopRows(raw, SHOP_TRWARZ_CAT_MAP);
+      const others = SHOP_DATA.filter(d => !['TR','WarZ'].includes(d.g));
+      SHOP_DATA.length = 0;
+      others.forEach(d => SHOP_DATA.push(d));
+      rows.forEach(d => SHOP_DATA.push(d));
+      shopTRWarZLoaded = true;
+      updateTabBadges();
+      _shopLastUpdated = new Date();
+      _updateShopCardTags(['TR','WarZ']);
+      updateGenTime();
+    })
+    .catch(err => { console.error('Overview: Shop TR/WarZ fetch error:', err); });
+}
+
+// ── loading state: tracks which fetches are in-flight (prevents duplicate calls) ──
+window._ovLoading = window._ovLoading || new Set();
+// ── failed fetches: prevents infinite retry in Overview, but does NOT touch cfg.loaded ──
+// (so Redeem tab can still retry via loadGameFromN8N independently)
+window._ovFailed = window._ovFailed || new Set();
+
+// ══ Overview Tab ══
+function renderOverview() {
+  const el = document.getElementById('overview-content');
+  if (!el) return;
+
+  const GAMES = ['Mobile TH','Mobile SEA','PC TH','PC SEA','TR','WarZ'];
+  const GAME_SLUG = {'Mobile TH':'MTH','Mobile SEA':'MSEA','PC TH':'PCTH','PC SEA':'PCSEA','TR':'TR','WarZ':'WarZ'};
+  const GAME_EMOJI = {'Mobile TH':'📱','Mobile SEA':'🌏','PC TH':'🖥️','PC SEA':'🌐','TR':'🏃','WarZ':'🧟'};
+  const GAME_CSS = {'Mobile TH':'gc-mth','Mobile SEA':'gc-msea','PC TH':'gc-pcth','PC SEA':'gc-pcsea','TR':'gc-tr','WarZ':'gc-warz'};
+
+  // ── kick off parallel loads for anything not yet fetched ──
+  GAMES.forEach(g => {
+    const cfg = N8N_GAMES[g];
+    // If Redeem tab loaded this game successfully, clear any stale Overview failure flag
+    if (cfg && cfg.loaded) window._ovFailed.delete('r:'+g);
+    if (cfg && !cfg.loaded && !window._ovLoading.has('r:'+g) && !window._ovFailed.has('r:'+g)) {
+      window._ovLoading.add('r:'+g);
+      _fetchGameDataSilent(g).then(() => {
+        window._ovLoading.delete('r:'+g);
+        renderOverview();
+      });
+    }
+  });
+  if (!shopLoaded && !window._ovLoading.has('shop-cabal')) {
+    window._ovLoading.add('shop-cabal');
+    _fetchShopSilent().then(() => {
+      window._ovLoading.delete('shop-cabal');
+      renderOverview();
+    });
+  }
+  if (!shopTRWarZLoaded && !window._ovLoading.has('shop-trwarz')) {
+    window._ovLoading.add('shop-trwarz');
+    _fetchShopTRWarZSilent().then(() => {
+      window._ovLoading.delete('shop-trwarz');
+      renderOverview();
+    });
+  }
+
+  // ── Redeem summary per server ──
+  const redeemByServer = {};
+  GAMES.forEach(g => { redeemByServer[g] = {total:0, warn:0}; });
+  DATA.forEach(r => {
+    const s = r.server;
+    if (!redeemByServer[s]) return;
+    redeemByServer[s].total++;
+    let eligible = r.eligible, redeemed = r.redeemed_players;
+    if (eligible == null && r.event_id && REWARD_DETAILS[r.event_id]) {
+      const rws = REWARD_DETAILS[r.event_id].rewards;
+      eligible = rws.reduce((x,rw)=>x+rw.eligible,0);
+      redeemed = rws.reduce((x,rw)=>x+rw.redeemed,0);
+    }
+    if (eligible > 0 && redeemed / eligible < 0.6) redeemByServer[s].warn++;
+  });
+
+  // ── Shop summary per game ──
+  const shopByGame = {};
+  GAMES.forEach(g => { shopByGame[g] = {spend:0, warnProd:0}; });
+  SHOP_DATA.forEach(d => {
+    const slug = d.g;
+    const srv = Object.keys(GAME_SLUG).find(k => GAME_SLUG[k] === slug);
+    if (!srv || !shopByGame[srv]) return;
+    shopByGame[srv].spend += (d.w||0);
+    if ((d.n||0) < 10) shopByGame[srv].warnProd++;
+  });
+
+  const totalRedeemWarn = Object.values(redeemByServer).reduce((s,v)=>s+v.warn,0);
+  const totalShopWarn   = Object.values(shopByGame).reduce((s,v)=>s+v.warnProd,0);
+  const totalEvents     = DATA.length;
+  const totalSpend      = SHOP_DATA.reduce((s,d)=>s+(d.w||0),0);
+  const loadingCount    = window._ovLoading.size;
+
+  const bb = (n,label,color) => `<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:14px 20px;text-align:center">
+    <div style="font-size:1.6rem;font-weight:700;color:${color}">${n}</div>
+    <div style="font-size:.75rem;color:var(--muted);margin-top:2px">${label}</div>
+  </div>`;
+
+  const isCabal  = g => ['Mobile TH','Mobile SEA','PC TH','PC SEA'].includes(g);
+  const isTRWarZ = g => ['TR','WarZ'].includes(g);
+
+  const gameCards = GAMES.map(g => {
+    const rd  = redeemByServer[g];
+    const sh  = shopByGame[g];
+    const cfg = N8N_GAMES[g];
+    const rdLoading  = window._ovLoading.has('r:'+g);
+    const shLoading  = (isCabal(g) && window._ovLoading.has('shop-cabal')) ||
+                       (isTRWarZ(g) && window._ovLoading.has('shop-trwarz'));
+    const rdLoaded   = !!cfg?.loaded;
+    const shLoaded   = isCabal(g) ? shopLoaded : shopTRWarZLoaded;
+
+    const rdCell = rdLoading
+      ? `<div style="color:var(--muted);font-size:.8rem">⏳</div>`
+      : `<div style="font-weight:700;color:var(--text)">${rd.total||'—'}</div>
+         ${rd.warn>0?`<div style="color:#f87171;font-size:.65rem">⚠️ ${rd.warn} ต่ำกว่า 60%</div>`:''}`;
+
+    const shCell = shLoading
+      ? `<div style="color:var(--muted);font-size:.8rem">⏳</div>`
+      : `<div style="font-weight:700;color:var(--text)">${sh.spend>0?sh.spend.toLocaleString():'—'}</div>
+         ${sh.warnProd>0?`<div style="color:#f87171;font-size:.65rem">⚠️ ${sh.warnProd} สินค้า</div>`:''}`;
+
+    const tagHtml = (rdLoading || shLoading)
+      ? `<div class="gc-tag" style="margin-top:8px">⏳ กำลังโหลด...</div>`
+      : (rdLoaded || shLoaded)
+        ? `<div class="gc-tag-live" style="margin-top:8px">✅ มีข้อมูล</div>`
+        : `<div class="gc-tag" style="margin-top:8px">⏳ ยังไม่โหลด</div>`;
+
+    return `<div class="gc ${GAME_CSS[g]}" style="cursor:default">
+      <div class="gc-icon">${GAME_EMOJI[g]}</div>
+      <div class="gc-name">${g}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:.78rem">
+        <div style="background:rgba(0,0,0,.2);border-radius:6px;padding:6px 8px">
+          <div style="color:var(--muted);font-size:.65rem;margin-bottom:2px">EVENTS</div>
+          ${rdCell}
+        </div>
+        <div style="background:rgba(0,0,0,.2);border-radius:6px;padding:6px 8px">
+          <div style="color:var(--muted);font-size:.65rem;margin-bottom:2px">SPEND</div>
+          ${shCell}
+        </div>
+      </div>
+      ${tagHtml}
+    </div>`;
+  }).join('');
+
+  const loadingBar = loadingCount > 0
+    ? `<div style="text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:12px;padding:8px;background:var(--surface);border-radius:8px;border:1px solid var(--border)">⏳ กำลังดึงข้อมูล ${loadingCount} รายการแบบ parallel...</div>`
+    : '';
+
+  el.innerHTML = `
+    ${loadingBar}
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px">
+      ${bb(totalEvents||'—','กิจกรรมทั้งหมด','var(--text)')}
+      ${bb(totalRedeemWarn,'⚠️ Redeem ต่ำกว่า 60%','#f87171')}
+      ${bb(totalSpend>0?totalSpend.toLocaleString():'—','Shop Spend รวม (WP/DP/GP)','#60a5fa')}
+      ${bb(totalShopWarn,'⚠️ สินค้าซื้อน้อย (<10 ครั้ง)','#fbbf24')}
+    </div>
+    <div class="game-cards">${gameCards}</div>`;
+}
+
+// ══ Tab Badges ══
+function updateTabBadges() {
+  // Redeem: นับ event ที่ pct < 60%
+  let redeemWarn = 0;
+  DATA.forEach(r => {
+    let eligible = r.eligible, redeemed = r.redeemed_players;
+    if (eligible == null && r.event_id && REWARD_DETAILS[r.event_id]) {
+      const rws = REWARD_DETAILS[r.event_id].rewards;
+      eligible = rws.reduce((s,rw)=>s+rw.eligible,0);
+      redeemed = rws.reduce((s,rw)=>s+rw.redeemed,0);
+    }
+    if (eligible > 0 && redeemed / eligible < 0.6) redeemWarn++;
+  });
+  const eb = document.getElementById('badge-event');
+  if (eb) { eb.textContent = redeemWarn; eb.style.display = redeemWarn > 0 ? '' : 'none'; }
+  // Shop: นับ product ที่ซื้อน้อยกว่า 10 ครั้ง
+  const shopWarn = SHOP_DATA.filter(d => (d.n||0) < 10).length;
+  const sb = document.getElementById('badge-shop');
+  if (sb) { sb.textContent = shopWarn; sb.style.display = shopWarn > 0 ? '' : 'none'; }
+}
+
+// ══ Tab Switching ══
+function switchTab(tab) {
+  ['overview','event','itemcode','shop'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===tab ? 'block' : 'none';
+    document.getElementById('tab-btn-'+t).classList.toggle('active', t===tab);
+  });
+  const titles  = { overview:'Overview Report', event:'Redeem Reward Report', itemcode:'Redeem Itemcode Report', shop:'Shop Spend Report' };
+  const emojis  = { overview:'📊', event:'🎯', itemcode:'🎫', shop:'🛒' };
+  document.getElementById('header-title').textContent = titles[tab];
+  document.querySelector('.header h1 .emoji').textContent = emojis[tab];
+  if(tab==='shop') renderShop();
+  if(tab==='overview') renderOverview();
+}
+
+// ══ Itemcode Tab ══
+const ITEMCODE_DATA = [
+  // ── Mobile TH (19 codes) ──
+  {server:"Mobile TH",name:"WAYTOGO",count:93091,limit:1,rs:"2024-06-04",re:"2029-06-14"},
+  {server:"Mobile TH",name:"MTHCELEBRATE2Y",count:5149,limit:1,rs:"2026-06-03",re:"2026-06-03"},
+  {server:"Mobile TH",name:"MTHMAGIC2YEARS",count:4457,limit:1,rs:"2026-06-07",re:"2026-06-07"},
+  {server:"Mobile TH",name:"MTHPARTY2YTIME",count:4087,limit:1,rs:"2026-06-06",re:"2026-06-06"},
+  {server:"Mobile TH",name:"CHEERSTO2YMTH",count:3972,limit:1,rs:"2026-06-05",re:"2026-06-05"},
+  {server:"Mobile TH",name:"MTHLEVELUP2Y",count:3344,limit:1,rs:"2026-06-02",re:"2026-06-02"},
+  {server:"Mobile TH",name:"MTH2NDANNIV",count:3065,limit:1,rs:"2026-06-01",re:"2026-06-01"},
+  {server:"Mobile TH",name:"MTHAWESOME2Y",count:2920,limit:1,rs:"2026-06-04",re:"2026-06-04"},
+  {server:"Mobile TH",name:"S5S88KARN",count:2131,limit:1,rs:"2026-03-24",re:"2030-03-24"},
+  {server:"Mobile TH",name:"MLTYBAGH",count:1993,limit:1,rs:"2026-05-01",re:"2026-06-30"},
+  {server:"Mobile TH",name:"MELEEORRANGE2ND",count:1502,limit:1,rs:"2026-06-26",re:"2026-07-03"},
+  {server:"Mobile TH",name:"VK5N2C",count:308,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  {server:"Mobile TH",name:"SONGKRAN101",count:7,limit:1,rs:"2026-03-24",re:"2030-03-24"},
+  {server:"Mobile TH",name:"QJXWZKRP",count:4,limit:1,rs:"2026-05-01",re:"2026-06-30"},
+  {server:"Mobile TH",name:"CBSANTIBW",count:1,limit:1,rs:"2025-12-01",re:"2035-11-24"},
+  {server:"Mobile TH",name:"CBMLOVEDAD",count:1,limit:1,rs:"2025-12-04",re:"2035-11-24"},
+  {server:"Mobile TH",name:"KRBZMXPQ",count:1,limit:1,rs:"2026-06-01",re:"2026-07-31"},
+  {server:"Mobile TH",name:"TFWNYGLV",count:1,limit:1,rs:"2026-06-01",re:"2026-07-31"},
+  {server:"Mobile TH",name:"HELLOCOMBO",count:1,limit:1,rs:"2024-08-07",re:"2054-12-31"},
+  // ── Mobile SEA (6 codes) ──
+  {server:"Mobile SEA",name:"WELCOMETOCBMSEA",count:139393,limit:1,rs:"2024-10-29",re:"2054-12-31"},
+  {server:"Mobile SEA",name:"ALAB",count:13480,limit:1,rs:"2026-06-12",re:"2026-06-12"},
+  {server:"Mobile SEA",name:"VW8N7B",count:125,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  {server:"Mobile SEA",name:"SIKLAB",count:2,limit:1,rs:"2026-06-12",re:"2026-06-12"},
+  {server:"Mobile SEA",name:"VW8R4C",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  {server:"Mobile SEA",name:"VW8L1E",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  // ── PC TH (9 codes) ──
+  {server:"PC TH",name:"WELCOMETOCABALTH",count:19123,limit:1,rs:"2024-11-21",re:"2054-12-31"},
+  {server:"PC TH",name:"GMBLESSINGEP3",count:3379,limit:1,rs:"2025-10-07",re:"2030-10-15"},
+  {server:"PC TH",name:"KXTZRMQP",count:2997,limit:1,rs:"2026-06-04",re:"2026-06-04"},
+  {server:"PC TH",name:"4FOFWKH7",count:1728,limit:1,rs:"2026-06-17",re:"2026-06-17"},
+  {server:"PC TH",name:"S5UFV18J",count:1714,limit:1,rs:"2026-06-17",re:"2026-06-17"},
+  {server:"PC TH",name:"GMBLESSINGEP4PCTH",count:1651,limit:1,rs:"2025-10-27",re:"2045-10-27"},
+  {server:"PC TH",name:"VX7N4D",count:61,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  {server:"PC TH",name:"VX7L8B",count:9,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  {server:"PC TH",name:"VX7R1A",count:2,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  // ── PC SEA (9 codes) ──
+  {server:"PC SEA",name:"WELCOMETOCBPCSEA",count:23541,limit:1,rs:"2025-03-27",re:"2035-03-27"},
+  {server:"PC SEA",name:"MTE1AS2",count:582,limit:1,rs:"2026-06-23",re:"2026-06-23"},
+  {server:"PC SEA",name:"NJ89EAA",count:557,limit:1,rs:"2026-06-23",re:"2026-06-23"},
+  {server:"PC SEA",name:"SA8WET1",count:484,limit:1,rs:"2026-06-23",re:"2026-06-23"},
+  {server:"PC SEA",name:"LABAN",count:33,limit:1,rs:"2026-06-12",re:"2026-06-12"},
+  {server:"PC SEA",name:"VZ2N0F",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  {server:"PC SEA",name:"VZ2R6E",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  {server:"PC SEA",name:"VZ2L3A",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
+  {server:"PC SEA",name:"TATAG",count:1,limit:1,rs:"2026-06-12",re:"2026-06-12"},
+  // ── Tales Runner (132 codes) ──
+  {server:"TR",name:"XFWRNJYT",count:9634,limit:1,rs:"2026-06-17",re:"2026-06-24"},
+  {server:"TR",name:"TRPRIDFREEDOM",count:8217,limit:1,rs:"2026-06-08",re:"2026-06-30"},
+  {server:"TR",name:"C4TRPNT2026M",count:4391,limit:1,rs:"2026-06-02",re:"2026-06-03"},
+  {server:"TR",name:"TRF5K2Q7XWIN",count:4201,limit:1,rs:"2026-06-02",re:"2026-06-03"},
+  {server:"TR",name:"C6TRMAT2026M",count:4173,limit:1,rs:"2026-06-03",re:"2026-06-04"},
+  {server:"TR",name:"ZINC4Q1X7MUB",count:4149,limit:1,rs:"2026-06-10",re:"2026-06-11"},
+  {server:"TR",name:"SOLE8X2M5KGO",count:4136,limit:1,rs:"2026-06-07",re:"2026-06-08"},
+  {server:"TR",name:"MNTL8Q1X7MIT",count:4070,limit:1,rs:"2026-06-08",re:"2026-06-09"},
+  {server:"TR",name:"7X2DQK5HOE05",count:4068,limit:1,rs:"2026-06-08",re:"2026-06-09"},
+  {server:"TR",name:"Z9TRCOSMOSPL",count:4023,limit:1,rs:"2026-06-22",re:"2026-06-23"},
+  {server:"TR",name:"TRP9M40J77P3",count:3977,limit:1,rs:"2026-06-17",re:"2026-06-18"},
+  {server:"TR",name:"GOLD5K7Q2XWI",count:3943,limit:1,rs:"2026-06-10",re:"2026-06-11"},
+  {server:"TR",name:"DNMWRZZI6XJ",count:3906,limit:1,rs:"2026-06-20",re:"2026-06-21"},
+  {server:"TR",name:"HUNT4TRPNT26",count:3896,limit:1,rs:"2026-06-21",re:"2026-06-22"},
+  {server:"TR",name:"D2TRPNT2026M",count:3864,limit:1,rs:"2026-06-16",re:"2026-06-17"},
+  {server:"TR",name:"PACEA8M20K55",count:3857,limit:1,rs:"2026-06-06",re:"2026-06-07"},
+  {server:"TR",name:"TRF3K6Q1XWIN",count:3833,limit:1,rs:"2026-06-16",re:"2026-06-17"},
+  {server:"TR",name:"TRP5Q7X2MACE",count:3826,limit:1,rs:"2026-06-05",re:"2026-06-06"},
+  {server:"TR",name:"E2TRPNT2026M",count:3812,limit:1,rs:"2026-06-23",re:"2026-06-24"},
+  {server:"TR",name:"ZEPH5K7Q3XWI",count:3792,limit:1,rs:"2026-06-21",re:"2026-06-22"},
+  {server:"TR",name:"B1TRKNXXO9PL",count:3790,limit:1,rs:"2026-06-01",re:"2026-06-02"},
+  {server:"TR",name:"BOUND8NL6ZST",count:3790,limit:1,rs:"2026-06-20",re:"2026-06-21"},
+  {server:"TR",name:"SUIT8NL5ZSTP",count:3765,limit:1,rs:"2026-06-06",re:"2026-06-07"},
+  {server:"TR",name:"TRP2XT7Q2XWIN",count:3763,limit:1,rs:"2026-06-18",re:"2026-06-19"},
+  {server:"TR",name:"NEBULA9NL7SD",count:3727,limit:1,rs:"2026-06-22",re:"2026-06-23"},
+  {server:"TR",name:"TRM4M9K2QDEV",count:3724,limit:1,rs:"2026-06-25",re:"2026-06-26"},
+  {server:"TR",name:"METEOR7X2M5K",count:3722,limit:1,rs:"2026-06-06",re:"2026-06-07"},
+  {server:"TR",name:"RECO4TRPNT20",count:3701,limit:1,rs:"2026-06-12",re:"2026-06-13"},
+  {server:"TR",name:"CAMP5K7Q2XWI",count:3683,limit:1,rs:"2026-06-12",re:"2026-06-13"},
+  {server:"TR",name:"TRV8M30J66P2",count:3667,limit:1,rs:"2026-06-24",re:"2026-06-25"},
+  {server:"TR",name:"HEAL4KM2MXP7",count:3642,limit:1,rs:"2026-06-14",re:"2026-06-15"},
+  {server:"TR",name:"ROOT2026KMAT",count:3629,limit:1,rs:"2026-06-13",re:"2026-06-14"},
+  {server:"TR",name:"TRQ1X7M2KBEAT",count:3610,limit:1,rs:"2026-06-03",re:"2026-06-04"},
+  {server:"TR",name:"COSWRZZI5XJ",count:3610,limit:1,rs:"2026-06-06",re:"2026-06-07"},
+  {server:"TR",name:"E4TRMAT2026M",count:3596,limit:1,rs:"2026-06-24",re:"2026-06-25"},
+  {server:"TR",name:"VVVIP9NL2ZST",count:3581,limit:1,rs:"2026-06-01",re:"2026-06-02"},
+  {server:"TR",name:"TRF1SISH7KXP5",count:3576,limit:1,rs:"2026-06-03",re:"2026-06-04"},
+  {server:"TR",name:"WILD4TRPNT20",count:3551,limit:1,rs:"2026-06-14",re:"2026-06-15"},
+  {server:"TR",name:"GEAR5KM2MXP8",count:3523,limit:1,rs:"2026-06-20",re:"2026-06-21"},
+  {server:"TR",name:"PETWRZZI5XJ",count:3511,limit:1,rs:"2026-06-13",re:"2026-06-14"},
+  {server:"TR",name:"BRNZ2K5Q7XDE",count:3498,limit:1,rs:"2026-06-10",re:"2026-06-11"},
+  {server:"TR",name:"TRF1K8Q3XWIN",count:3491,limit:1,rs:"2026-06-23",re:"2026-06-24"},
+  {server:"TR",name:"TRF2K5Q7XGD",count:3482,limit:1,rs:"2026-06-05",re:"2026-06-06"},
+  {server:"TR",name:"LANDWRZZI5XJ",count:3463,limit:1,rs:"2026-06-11",re:"2026-06-12"},
+  {server:"TR",name:"PATH8NL5ZSTP",count:3458,limit:1,rs:"2026-06-11",re:"2026-06-12"},
+  {server:"TR",name:"ROYAL5Q2X8MU",count:3434,limit:1,rs:"2026-06-16",re:"2026-06-17"},
+  {server:"TR",name:"X0TRSTARS9PL",count:3420,limit:1,rs:"2026-06-15",re:"2026-06-16"},
+  {server:"TR",name:"TRF4M7K5QGDB",count:3412,limit:1,rs:"2026-06-18",re:"2026-06-19"},
+  {server:"TR",name:"ROYAL8NL4ZSD",count:3408,limit:1,rs:"2026-06-15",re:"2026-06-16"},
+  {server:"TR",name:"FORMWRZZI5XJ",count:3399,limit:1,rs:"2026-06-09",re:"2026-06-10"},
+  {server:"TR",name:"TRF2X8M3KGD5",count:3396,limit:1,rs:"2026-06-19",re:"2026-06-20"},
+  {server:"TR",name:"SITE4KM2MXP7",count:3388,limit:1,rs:"2026-06-11",re:"2026-06-12"},
+  {server:"TR",name:"NEBULA5KM4XP",count:3377,limit:1,rs:"2026-06-22",re:"2026-06-23"},
+  {server:"TR",name:"SONK4M7K3QBE",count:3353,limit:1,rs:"2026-06-20",re:"2026-06-21"},
+  {server:"TR",name:"VVIP4KM2MXP7",count:3350,limit:1,rs:"2026-06-01",re:"2026-06-02"},
+  {server:"TR",name:"VVIP4Q1X7MUB",count:3324,limit:1,rs:"2026-06-02",re:"2026-06-03"},
+  {server:"TR",name:"CURE8NL5ZSTP",count:3322,limit:1,rs:"2026-06-09",re:"2026-06-10"},
+  {server:"TR",name:"TRS1X4M7KGIFT",count:3300,limit:1,rs:"2026-06-19",re:"2026-06-20"},
+  {server:"TR",name:"TRM1X9M2KALCH",count:3296,limit:1,rs:"2026-06-25",re:"2026-06-26"},
+  {server:"TR",name:"OVERA8NL7ZSPD",count:3286,limit:1,rs:"2026-06-27",re:"2026-06-28"},
+  {server:"TR",name:"BEAS5K7Q2XWI",count:3263,limit:1,rs:"2026-06-14",re:"2026-06-15"},
+  {server:"TR",name:"TRP3K6Q1XBEAT",count:3261,limit:1,rs:"2026-06-15",re:"2026-06-16"},
+  {server:"TR",name:"GALE7X3M4KPL",count:3254,limit:1,rs:"2026-06-28",re:"2026-06-29"},
+  {server:"TR",name:"BLASTWRZZI1Y",count:3253,limit:1,rs:"2026-06-28",re:"2026-06-29"},
+  {server:"TR",name:"DRIVE6KM2MXP",count:3237,limit:1,rs:"2026-06-27",re:"2026-06-28"},
+  {server:"TR",name:"TRS4M7K2QGIFT",count:3235,limit:1,rs:"2026-06-05",re:"2026-06-06"},
+  {server:"TR",name:"TRF2MXP7KGD",count:3232,limit:1,rs:"2026-06-05",re:"2026-06-06"},
+  {server:"TR",name:"ROCK1X7M2KBE",count:3213,limit:1,rs:"2026-06-13",re:"2026-06-14"},
+  {server:"TR",name:"TRH3NY2M8XVIP",count:3202,limit:1,rs:"2026-06-24",re:"2026-06-25"},
+  {server:"TR",name:"TRV2K7Q4XBEAT",count:3194,limit:1,rs:"2026-06-22",re:"2026-06-23"},
+  {server:"TR",name:"PLAY2M5K7QBE",count:3192,limit:1,rs:"2026-06-14",re:"2026-06-15"},
+  {server:"TR",name:"NEO4S70K99T3",count:3189,limit:1,rs:"2026-06-29",re:"2026-06-30"},
+  {server:"TR",name:"BAND2M5K7QBO",count:3177,limit:1,rs:"2026-06-07",re:"2026-06-08"},
+  {server:"TR",name:"TRQ7M2K5QBEAT",count:3149,limit:1,rs:"2026-06-01",re:"2026-06-02"},
+  {server:"TR",name:"WEARGIFT2026O",count:3139,limit:1,rs:"2026-06-29",re:"2026-06-30"},
+  {server:"TR",name:"MASK1X7M2KBE",count:3121,limit:1,rs:"2026-06-08",re:"2026-06-09"},
+  {server:"TR",name:"NEBULA8K3Q1XD",count:3116,limit:1,rs:"2026-06-23",re:"2026-06-24"},
+  {server:"TR",name:"TRS3UL7K2QGIFT",count:3112,limit:1,rs:"2026-06-17",re:"2026-06-18"},
+  {server:"TR",name:"MERC1X7M2KBE",count:3074,limit:1,rs:"2026-06-10",re:"2026-06-11"},
+  {server:"TR",name:"TRP1S40I92K31",count:3069,limit:1,rs:"2026-06-18",re:"2026-06-19"},
+  {server:"TR",name:"NEBULA7Q3X4MU",count:3066,limit:1,rs:"2026-06-23",re:"2026-06-24"},
+  {server:"TR",name:"CAVE4Q1X7MUB",count:3063,limit:1,rs:"2026-06-12",re:"2026-06-13"},
+  {server:"TR",name:"FLY4Q1X7MUBJ",count:3001,limit:1,rs:"2026-06-21",re:"2026-06-22"},
+  {server:"TR",name:"BEAM2K5Q8XDE",count:2992,limit:1,rs:"2026-06-21",re:"2026-06-22"},
+  {server:"TR",name:"ROYAL7KM2MXP",count:2985,limit:1,rs:"2026-06-15",re:"2026-06-16"},
+  {server:"TR",name:"VVIP2K5Q7XDEV",count:2966,limit:1,rs:"2026-06-02",re:"2026-06-03"},
+  {server:"TR",name:"ROYAL3K6Q1XD",count:2951,limit:1,rs:"2026-06-16",re:"2026-06-17"},
+  {server:"TR",name:"VEIL2TRNLT6Z",count:2936,limit:1,rs:"2026-06-29",re:"2026-06-30"},
+  {server:"TR",name:"BOND8NL5ZSTP",count:2912,limit:1,rs:"2026-06-13",re:"2026-06-14"},
+  {server:"TR",name:"TRFBERRY8KXP",count:2902,limit:1,rs:"2026-06-24",re:"2026-06-25"},
+  {server:"TR",name:"HYPR4M7K4QBE",count:2880,limit:1,rs:"2026-06-27",re:"2026-06-28"},
+  {server:"TR",name:"TRS2UL8K5QGIFT",count:2878,limit:1,rs:"2026-06-03",re:"2026-06-04"},
+  {server:"TR",name:"BASE4KM2MXP7",count:2870,limit:1,rs:"2026-06-09",re:"2026-06-10"},
+  {server:"TR",name:"TRP3K6Q1XACE",count:2810,limit:1,rs:"2026-06-19",re:"2026-06-20"},
+  {server:"TR",name:"ESSN2K5Q7XAC",count:2742,limit:1,rs:"2026-06-09",re:"2026-06-10"},
+  {server:"TR",name:"TIAR2026KMAT",count:2674,limit:1,rs:"2026-06-08",re:"2026-06-09"},
+  {server:"TR",name:"WALL2M5K7QBE",count:2660,limit:1,rs:"2026-06-11",re:"2026-06-12"},
+  {server:"TR",name:"TRH4K3Q1XITEM",count:2647,limit:1,rs:"2026-06-25",re:"2026-06-26"},
+  {server:"TR",name:"TRF5M8K3QGDB",count:2639,limit:1,rs:"2026-06-19",re:"2026-06-20"},
+  {server:"TR",name:"TRP1NT5Q7XWIN",count:2633,limit:1,rs:"2026-06-04",re:"2026-06-05"},
+  {server:"TR",name:"SHOR2K5Q7XDE",count:2615,limit:1,rs:"2026-06-12",re:"2026-06-13"},
+  {server:"TR",name:"PUSH4M7K4QBO",count:2555,limit:1,rs:"2026-06-28",re:"2026-06-29"},
+  {server:"TR",name:"FLUID2M5K9QBO",count:2542,limit:1,rs:"2026-06-27",re:"2026-06-28"},
+  {server:"TR",name:"GLOWWRZZI9YK",count:2539,limit:1,rs:"2026-06-07",re:"2026-06-08"},
+  {server:"TR",name:"SHAD5K7Q4XWI",count:2525,limit:1,rs:"2026-06-30",re:"2026-07-01"},
+  {server:"TR",name:"TRM2K7Q4XALC",count:2502,limit:1,rs:"2026-06-26",re:"2026-06-27"},
+  {server:"TR",name:"SASH4Q2X8MUB",count:2295,limit:1,rs:"2026-06-30",re:"2026-07-01"},
+  {server:"TR",name:"TRM8X3M4KGO2",count:2283,limit:1,rs:"2026-06-25",re:"2026-06-26"},
+  {server:"TR",name:"PIERORUNRUN",count:2169,limit:1,rs:"2026-06-18",re:"2026-06-30"},
+  {server:"TR",name:"TRP8M30A99X6",count:2094,limit:1,rs:"2026-06-04",re:"2026-06-05"},
+  {server:"TR",name:"TINT2TRNZXXO",count:1961,limit:1,rs:"2026-06-29",re:"2026-06-30"},
+  {server:"TR",name:"CAPE2K6Q1XDE",count:1749,limit:1,rs:"2026-06-30",re:"2026-07-01"},
+  {server:"TR",name:"CARDWRZZI3XJ",count:1089,limit:1,rs:"2026-05-31",re:"2026-06-01"},
+  {server:"TR",name:"COS1S40I88T9",count:1016,limit:1,rs:"2026-05-31",re:"2026-06-01"},
+  {server:"TR",name:"SKIRT1X7M4KB",count:1000,limit:1,rs:"2026-06-30",re:"2026-07-01"},
+  {server:"TR",name:"DASHWRZZI3XJ",count:681,limit:1,rs:"2026-05-31",re:"2026-06-01"},
+  {server:"TR",name:"TRF3K6Q1XGD",count:517,limit:1,rs:"2026-05-31",re:"2026-06-01"},
+  {server:"TR",name:"WELCOMEGIFT",count:207,limit:1,rs:"2026-03-11",re:"2060-01-19"},
+  {server:"TR",name:"WELCOMERUNNER",count:180,limit:1,rs:"2026-03-11",re:"2060-01-19"},
+  {server:"TR",name:"WELCOMERUNNERTOFB",count:169,limit:1,rs:"2026-03-11",re:"2060-01-19"},
+  {server:"TR",name:"TRR715B2W",count:143,limit:1,rs:"2026-05-12",re:"2026-06-30"},
+  {server:"TR",name:"TRS1X4M7KPLUS",count:4,limit:1,rs:"2026-06-18",re:"2026-06-19"},
+  {server:"TR",name:"TRF1X7M2KGD",count:3,limit:1,rs:"2026-06-04",re:"2026-06-05"},
+  {server:"TR",name:"TRS7X2M5KHUB",count:3,limit:1,rs:"2026-06-04",re:"2026-06-05"},
+  {server:"TR",name:"TRH3K6Q1XITEMS",count:3,limit:1,rs:"2026-06-18",re:"2026-06-19"},
+  {server:"TR",name:"ROBE7X2M5KPL",count:2,limit:1,rs:"2026-06-07",re:"2026-06-08"},
+  {server:"TR",name:"D4TRMAT2026M",count:2,limit:1,rs:"2026-06-17",re:"2026-06-18"},
+  {server:"TR",name:"TRFCAKE7KXP9",count:2,limit:1,rs:"2026-06-17",re:"2026-06-18"},
+  {server:"TR",name:"TRM2K7Q4XWIN",count:1,limit:1,rs:"2026-06-26",re:"2026-06-27"},
+  {server:"TR",name:"TRH6Q3X9MVIP",count:1,limit:1,rs:"2026-06-26",re:"2026-06-27"},
+  {server:"TR",name:"TRM6K4Q1XDEV",count:1,limit:1,rs:"2026-06-26",re:"2026-06-27"},
+  {server:"TR",name:"BOLT8Q2X8MIT",count:1,limit:1,rs:"2026-06-28",re:"2026-06-29"},
+  // ── WarZ (4 codes) ──
+  {server:"WarZ",name:"FBWARZZA",count:13467,limit:1,rs:"2026-05-27",re:"2036-05-27"},
+  {server:"WarZ",name:"THEHOFWARZTH",count:12701,limit:1,rs:"2026-05-27",re:"2036-05-27"},
+  {server:"WarZ",name:"WARZINWZA",count:12443,limit:1,rs:"2026-05-27",re:"2036-05-27"},
+  {server:"WarZ",name:"ZELFURXWARZTH",count:7534,limit:1,rs:"2026-06-09",re:"2026-06-17"},
+];
+
+let icSortKey='count', icSortDir=-1;
+let icActiveGame = '';
+let icVisibleCount = PAGE_SIZE;
+let _icLastFiltered = [];
+
+const icCardMap = {
+  "Mobile TH":"ic-card-mth","Mobile SEA":"ic-card-msea",
+  "PC TH":"ic-card-pcth","PC SEA":"ic-card-pcsea",
+  "TR":"ic-card-tr","WarZ":"ic-card-warz"
+};
+
+function filterGameIC(g) {
+  icActiveGame = (icActiveGame===g) ? '' : g;
+  document.getElementById('ic-fSrv').value = icActiveGame;
+  Object.values(icCardMap).forEach(id => document.getElementById(id)?.classList.remove('active'));
+  if(icActiveGame && icCardMap[icActiveGame]) document.getElementById(icCardMap[icActiveGame])?.classList.add('active');
+  icVisibleCount = PAGE_SIZE;
+  renderIC();
+}
+
+function resetFiltersIC() {
+  icActiveGame = '';
+  document.getElementById('ic-fSrv').value = '';
+  document.getElementById('ic-fRwd').value = '';
+  document.getElementById('ic-fDateStart').value = '';
+  document.getElementById('ic-fDateEnd').value = '';
+  document.getElementById('ic-fNm').value = '';
+  Object.values(icCardMap).forEach(id => document.getElementById(id)?.classList.remove('active'));
+  icVisibleCount = PAGE_SIZE;
+  renderIC();
+}
+
+function loadMoreIC() {
+  icVisibleCount += PAGE_SIZE;
+  renderRowsIC();
+}
+
+function renderRowsIC() {
+  const rows = _icLastFiltered;
+  const tb   = document.getElementById('ic-tb');
+  const emp  = document.getElementById('ic-emp');
+  const wrap = document.getElementById('ic-loadMoreWrap');
+  if(rows.length === 0) {
+    tb.innerHTML=''; emp.style.display='block'; wrap.style.display='none'; return;
+  }
+  emp.style.display='none';
+  const localMax = Math.max(...rows.map(r=>r.count));
+  const shown = Math.min(icVisibleCount, rows.length);
+  tb.innerHTML = rows.slice(0, shown).map((r,i) => makeRow(r,i,localMax)).join('');
+  if(shown < rows.length) {
+    wrap.style.display='block';
+    document.getElementById('ic-loadMoreSub').textContent = `แสดง ${shown} จาก ${rows.length} itemcodes (เหลืออีก ${rows.length-shown} รายการ)`;
+  } else {
+    wrap.style.display = rows.length > PAGE_SIZE ? 'block' : 'none';
+    if(rows.length > PAGE_SIZE) {
+      document.getElementById('ic-loadMoreSub').textContent = `แสดงครบทั้ง ${rows.length} itemcodes แล้ว ✅`;
+      document.getElementById('ic-btnLoadMore').style.display='none';
+    }
+  }
+  document.getElementById('ic-rowCnt').textContent = `แสดง ${shown} จาก ${rows.length} itemcodes`;
+}
+
+function renderIC() {
+  const srv = document.getElementById('ic-fSrv').value;
+  const rwd = document.getElementById('ic-fRwd').value;
+  const ds  = document.getElementById('ic-fDateStart').value;
+  const de  = document.getElementById('ic-fDateEnd').value;
+  const nm  = document.getElementById('ic-fNm').value.toLowerCase().trim();
+  _icLastFiltered = ITEMCODE_DATA.filter(r => {
+    if(srv && r.server !== srv) return false;
+    if(rwd==='active'  &&  isExpired(r.re)) return false;
+    if(rwd==='expired' && !isExpired(r.re)) return false;
+    if(ds && r.re && r.re < ds) return false;
+    if(de && r.rs && r.rs > de) return false;
+    if(nm && !r.name.toLowerCase().includes(nm)) return false;
+    return true;
+  });
+  _icLastFiltered.sort((a,b) => {
+    let av=a[icSortKey], bv=b[icSortKey];
+    if(typeof av==='string') av=av.toLowerCase();
+    if(typeof bv==='string') bv=bv.toLowerCase();
+    return av<bv?-icSortDir:av>bv?icSortDir:0;
+  });
+  // update game card counts
+  ['Mobile TH','Mobile SEA','PC TH','PC SEA','TR','WarZ'].forEach(srv => {
+    const rows = ITEMCODE_DATA.filter(r=>r.server===srv);
+    const keyMap = {'Mobile TH':'mth','Mobile SEA':'msea','PC TH':'pcth','PC SEA':'pcsea','TR':'tr','WarZ':'warz'};
+    const k = keyMap[srv];
+    document.getElementById('ic-sub-'+k).textContent = rows.length ? rows.length+' items' : '— items';
+  });
+  document.getElementById('ic-btnLoadMore').style.display='';
+  renderRowsIC();
+}
+
+// Sort on IC header click
+document.querySelectorAll('thead th[data-ic]').forEach(th => {
+  th.addEventListener('click', () => {
+    const k = th.dataset.ic;
+    if(icSortKey===k) { icSortDir *= -1; }
+    else { icSortKey=k; icSortDir=-1; }
+    document.querySelectorAll('thead th[data-ic]').forEach(t=>t.classList.remove('sa','sd'));
+    th.classList.add(icSortDir===1?'sa':'sd');
+    icVisibleCount = PAGE_SIZE;
+    renderIC();
+  });
+});
+
+document.getElementById('ic-fSrv').addEventListener('change', e => {
+  icActiveGame = e.target.value;
+  Object.values(icCardMap).forEach(id=>document.getElementById(id)?.classList.remove('active'));
+  if(icActiveGame && icCardMap[icActiveGame]) document.getElementById(icCardMap[icActiveGame])?.classList.add('active');
+  icVisibleCount = PAGE_SIZE; renderIC();
+});
+document.getElementById('ic-fRwd').addEventListener('change', () => { icVisibleCount = PAGE_SIZE; renderIC(); });
+document.getElementById('ic-fDateStart').addEventListener('change', () => { icVisibleCount = PAGE_SIZE; renderIC(); });
+document.getElementById('ic-fDateEnd').addEventListener('change', () => { icVisibleCount = PAGE_SIZE; renderIC(); });
+document.getElementById('ic-fNm').addEventListener('input', () => { icVisibleCount = PAGE_SIZE; renderIC(); });
+
+renderIC();
+
+// ─── SHOP SPEND REPORT ──────────────────────────────────────────────────────
+const SHOP_DATA = [];
+let shopLoaded = false;
+const N8N_SHOP_URL = 'https://n8n-crazysprout.exservice.io/webhook/redeem-shop';
+
+// Map category_id → {g, s} for all 64 shop categories
+const SHOP_CAT_MAP = {
+  // MTH Main Shop (813a708e-*)
+  '018fe2af-0c55-75e6-bba8-09237cc0d01a':{g:'MTH',s:'Main Shop'},
+  '018fe2af-0c55-761c-ac67-ed8ee7cdab55':{g:'MTH',s:'Main Shop'},
+  '018fe2af-0c55-7a31-861c-474eba04350a':{g:'MTH',s:'Main Shop'},
+  '018fe2af-0c55-7a99-b887-771aa924544c':{g:'MTH',s:'Main Shop'},
+  '018fe2af-0c55-7af5-b55d-a408d2e4cdbd':{g:'MTH',s:'Main Shop'},
+  '018fe2af-0c55-7af5-b55d-a408d2e4cdbe':{g:'MTH',s:'Main Shop'},
+  '018fe2af-0c55-7af5-b55d-a408d2e4cdbf':{g:'MTH',s:'Main Shop'},
+  '02ccaed0-61b6-422f-bea3-52e6473d2ef9':{g:'MTH',s:'Main Shop'},
+  '02ccaed0-61b6-423f-bea3-52e6473d2ef9':{g:'MTH',s:'Main Shop'},
+  '02ccaed0-61b6-424f-bea3-52e6473d2ef9':{g:'MTH',s:'Main Shop'},
+  '02ccaed0-61b6-425f-bea3-52e6473d2ef9':{g:'MTH',s:'Main Shop'},
+  // MTH Bonus Shop (823a708e-*)
+  '018fe2af-0c55-71bc-8e45-c5b78f8c2e94':{g:'MTH',s:'Bonus Shop'},
+  '018fe2af-0c55-76a2-8537-d9e41c3d808c':{g:'MTH',s:'Bonus Shop'},
+  '018fe2af-0c55-7f07-867e-d1229073632a':{g:'MTH',s:'Bonus Shop'},
+  '03ccaed0-61b6-422f-bea3-52e6473d2ef9':{g:'MTH',s:'Bonus Shop'},
+  // MTH Celestial Shop (833a708e-*)
+  '018fe2af-0c55-703c-aa4e-7da70ba6fbdd':{g:'MTH',s:'Celestial Shop'},
+  '018fe2af-0c55-752c-9b9b-0333dd2f23c4':{g:'MTH',s:'Celestial Shop'},
+  '018fe2af-0c55-7607-b8ab-d539a7a40f6a':{g:'MTH',s:'Celestial Shop'},
+  '018fe2af-0c55-781d-a66d-080b32f7f485':{g:'MTH',s:'Celestial Shop'},
+  '04ccaed0-61b6-422f-bea3-52e6473d2ef9':{g:'MTH',s:'Celestial Shop'},
+  // MSEA Main Shop (913e18dc-*)
+  '0245cb48-64a1-43ba-98b8-c9a5e0a87be6':{g:'MSEA',s:'Main Shop'},
+  '0245cb48-64a2-43ba-98b8-c9a5e0a87be6':{g:'MSEA',s:'Main Shop'},
+  '0245cb48-64a3-43ba-98b8-c9a5e0a87be6':{g:'MSEA',s:'Main Shop'},
+  '0245cb48-64a4-43ba-98b8-c9a5e0a87be6':{g:'MSEA',s:'Main Shop'},
+  '0245cb48-64a5-43ba-98b8-c9a5e0a87be6':{g:'MSEA',s:'Main Shop'},
+  '0245cb48-64a6-43ba-98b8-c9a5e0a87be6':{g:'MSEA',s:'Main Shop'},
+  '0245cb48-64a7-43ba-98b8-c9a5e0a87be6':{g:'MSEA',s:'Main Shop'},
+  // MSEA Bonus Shop (923e18dc-*)
+  '65326fcb-4da1-4b3d-b5f1-edabbc28c1a8':{g:'MSEA',s:'Bonus Shop'},
+  '65326fcb-4da2-4b3d-b5f1-edabbc28c1a8':{g:'MSEA',s:'Bonus Shop'},
+  '65326fcb-4da3-4b3d-b5f1-edabbc28c1a8':{g:'MSEA',s:'Bonus Shop'},
+  // MSEA Celestial Shop (933e18dc-*)
+  '729da926-c101-4fbb-9f09-a49e952188da':{g:'MSEA',s:'Celestial Shop'},
+  '729da926-c102-4fbb-9f09-a49e952188da':{g:'MSEA',s:'Celestial Shop'},
+  '729da926-c103-4fbb-9f09-a49e952188da':{g:'MSEA',s:'Celestial Shop'},
+  '729da926-c104-4fbb-9f09-a49e952188da':{g:'MSEA',s:'Celestial Shop'},
+  // PCTH Main Shop (711c83cd-*)
+  '469173bf-e4d1-4855-b669-12c6f01b5391':{g:'PCTH',s:'Main Shop'},
+  '469173bf-e4d2-4855-b669-12c6f01b5391':{g:'PCTH',s:'Main Shop'},
+  '469173bf-e4d3-4855-b669-12c6f01b5391':{g:'PCTH',s:'Main Shop'},
+  '469173bf-e4d4-4855-b669-12c6f01b5391':{g:'PCTH',s:'Main Shop'},
+  '469173bf-e4d5-4855-b669-12c6f01b5391':{g:'PCTH',s:'Main Shop'},
+  '469173bf-e4d6-4855-b669-12c6f01b5391':{g:'PCTH',s:'Main Shop'},
+  '469173bf-e4d7-4855-b669-12c6f01b5391':{g:'PCTH',s:'Main Shop'},
+  '469173bf-e4d8-4855-b669-12c6f01b5391':{g:'PCTH',s:'Main Shop'},
+  // PCTH Bonus Shop (712c83cd-*)
+  '5014ad1c-5ef1-478b-98e9-083ea00b7ead':{g:'PCTH',s:'Bonus Shop'},
+  '5014ad1c-5ef2-478b-98e9-083ea00b7ead':{g:'PCTH',s:'Bonus Shop'},
+  '5014ad1c-5ef3-478b-98e9-083ea00b7ead':{g:'PCTH',s:'Bonus Shop'},
+  // PCTH Celestial Shop (713c83cd-*)
+  '6e5790bd-5841-4a09-b171-9ea8c46b0fb8':{g:'PCTH',s:'Celestial Shop'},
+  '6e5790bd-5842-4a09-b171-9ea8c46b0fb8':{g:'PCTH',s:'Celestial Shop'},
+  '6e5790bd-5843-4a09-b171-9ea8c46b0fb8':{g:'PCTH',s:'Celestial Shop'},
+  '6e5790bd-5844-4a09-b171-9ea8c46b0fb8':{g:'PCTH',s:'Celestial Shop'},
+  // PCSEA Main Shop (dfa984c6-*)
+  '28a8133f-b216-48af-81d0-f006b8bfec58':{g:'PCSEA',s:'Main Shop'},
+  '51e3c8c0-4c91-4803-a789-ee7cd630ed38':{g:'PCSEA',s:'Main Shop'},
+  '70db0f50-6758-5968-83e3-5a83f62edaf1':{g:'PCSEA',s:'Main Shop'},
+  '77d4d6f7-377f-4c19-83e7-825bd989756e':{g:'PCSEA',s:'Main Shop'},
+  'b53e0ba3-974f-41b2-8c1a-5a1f866038e0':{g:'PCSEA',s:'Main Shop'},
+  'c1db51af-df75-55d5-8bd1-9b0cae5be3a3':{g:'PCSEA',s:'Main Shop'},
+  'd6d1bde8-9790-4de4-b707-f2274977f6d1':{g:'PCSEA',s:'Main Shop'},
+  'f1c4dacd-2a85-4248-b85c-329267b95c13':{g:'PCSEA',s:'Main Shop'},
+  // PCSEA Bonus Shop (36e34320-*)
+  '6309eec0-f419-46b4-b42c-2d5b08f94a92':{g:'PCSEA',s:'Bonus Shop'},
+  '83d333b6-702d-4a19-99ba-c68e19dabc2a':{g:'PCSEA',s:'Bonus Shop'},
+  'aac8629e-5471-4380-a5ac-7d0ad8f636e6':{g:'PCSEA',s:'Bonus Shop'},
+  // PCSEA Celestial Shop (f1c9307f-*)
+  '213852e2-6bd2-43fb-a428-1a2bce440b8b':{g:'PCSEA',s:'Celestial Shop'},
+  '474e529c-10a9-4c44-b6ae-0fcedc252151':{g:'PCSEA',s:'Celestial Shop'},
+  '539fb05f-efde-4e23-8428-1272a4469c28':{g:'PCSEA',s:'Celestial Shop'},
+  'ac74e891-5f06-4d13-92e5-2381f5b899a0':{g:'PCSEA',s:'Celestial Shop'},
+};
+
+// TR/WarZ shop data
+const N8N_SHOP_TRWARZ_URL = 'https://n8n-crazysprout.exservice.io/webhook/redeem-shop-trwarz';
+let shopTRWarZLoaded = false;
+
+const SHOP_TRWARZ_CAT_MAP = {
+  // TR: Dream Up
+  'a101b1de-30ef-4984-9b55-e011f0fd00e6':{g:'TR',s:'Dream Up'},
+  'a22f93aa-74a8-4552-a2ce-9c16b79ac3cb':{g:'TR',s:'Dream Up'},
+  // TR: Main Shop
+  'a12d7972-ba78-41f0-a565-d09a8c635314':{g:'TR',s:'Main Shop'},
+  'a12d798a-0264-4892-92e0-a8cc016990f2':{g:'TR',s:'Main Shop'},
+  'a12d79a9-486b-4535-a1b4-a2fec836c82a':{g:'TR',s:'Main Shop'},
+  'a12d79ba-b8bd-4833-b188-3b7a228769e0':{g:'TR',s:'Main Shop'},
+  'a12d79da-abc8-41b9-9cdf-3e8fe7081fd8':{g:'TR',s:'Main Shop'},
+  'a153c2d4-ec21-4815-8adf-c7e7b2063976':{g:'TR',s:'Main Shop'},
+  // TR: Top up Bonus
+  'a1518ad7-359e-4f2a-9eb8-a8dc72b72613':{g:'TR',s:'Top up Bonus'},
+  'a1d053cd-7df7-4126-bfcb-89e1c8e43a5e':{g:'TR',s:'Top up Bonus'},
+  // TR: Fame Shop
+  'a19e83c3-c872-45e2-9d1c-b8c3c69ae30a':{g:'TR',s:'Fame Shop'},
+  'a19e83ec-b5a3-49b9-8ce0-5212a36363e6':{g:'TR',s:'Fame Shop'},
+  'a19e8470-1b44-4833-a840-8c7dc121b89f':{g:'TR',s:'Fame Shop'},
+  'f01f8b85-64d8-44e1-a7b8-4f520fbe8e4f':{g:'TR',s:'Fame Shop'},
+  // TR: Pirate Shop
+  'a1b4893b-49b6-4ee9-9ca8-916bbfe8e50d':{g:'TR',s:'Pirate Shop'},
+  // TR: Daily Ticket MAY
+  'a1b67795-6a4c-4c4d-a5c6-605a3616d6b2':{g:'TR',s:'Daily Ticket'},
+  'a1b698ab-3013-4d81-b766-0944b2dfc751':{g:'TR',s:'Daily Ticket'},
+  // TR: Pirate Event
+  'a1b8bf6a-cca2-45e8-91ec-dfd1c4415259':{g:'TR',s:'Pirate Event'},
+  'a1b8bf7d-a432-4a83-958b-6f257fdaf081':{g:'TR',s:'Pirate Event'},
+  // WarZ: Survival Shop
+  'a1d05de8-9f9e-441d-8aac-b7c1394961f7':{g:'WarZ',s:'Survival Shop'},
+  'a1d05e2e-3dcf-4cee-8e22-e0007b647500':{g:'WarZ',s:'Survival Shop'},
+  'a1d05e42-90a2-4cae-b756-7b314509de8c':{g:'WarZ',s:'Survival Shop'},
+  'a1d05e55-9049-4ec3-be35-144c86e609f8':{g:'WarZ',s:'Survival Shop'},
+  'a1d05e65-8e1a-4f89-bfc4-cd876e1f6e3d':{g:'WarZ',s:'Survival Shop'},
+  // TR: Oung Machine
+  'a1f3070a-0c8d-4b7b-9c6e-083d51b97ed9':{g:'TR',s:'Oung Machine'},
+  'a1f3071d-5721-4d20-a1b5-971ed0c92502':{g:'TR',s:'Oung Machine'},
+  'a1f3076e-c8d1-4e82-9543-1f6c19db6549':{g:'TR',s:'Oung Machine'},
+  // TR: Daily Ticket July
+  'a218b46d-b046-4138-a98b-af75907c7370':{g:'TR',s:'Daily Ticket'},
+  'a218b484-9008-4b83-88ab-f2b8da8a841f':{g:'TR',s:'Daily Ticket'},
+  // TR: Abel Mileage
+  'a236e530-8139-49e0-b45f-24e902889a0e':{g:'TR',s:'Abel Mileage'},
+};
+
+// Primary currency per game (for column header)
+const SHOP_GAME_CURRENCY = {
+  MTH:'Wallet Points', MSEA:'Wallet Points', PCTH:'Wallet Points', PCSEA:'Wallet Points',
+  TR:'Dream Point', WarZ:'Gold Point',
+};
+
+function _pivotShopRows(raw, catMap) {
+  const map = {};
+  raw.forEach(row => {
+    const gs = catMap[row.category_id];
+    if (!gs) return;
+    const key = row.category_id + '|' + row.p;
+    if (!map[key]) map[key] = {g:gs.g, s:gs.s, c:row.c||'', p:row.p||'', n:+(row.n||0)};
+    const cur = (row.cur||'').toLowerCase();
+    const amt = +(row.total_spent||0);
+    if (cur === 'wallet point') map[key].w = (map[key].w||0) + amt;
+    else if (cur === 'leaf gem') map[key].lg = (map[key].lg||0) + amt;
+    else if (cur.startsWith('ark gem')) map[key].ag = (map[key].ag||0) + amt;
+    else if (cur === 'dream point') map[key].w = (map[key].w||0) + amt;
+    else if (cur === 'gold point') map[key].w = (map[key].w||0) + amt;
+  });
+  return Object.values(map);
+}
+
+function loadShopData() {
+  const msgEl = document.getElementById('shop-emp-msg');
+  const btnEl = document.getElementById('shop-emp-btn');
+  const iconEl = document.getElementById('shop-emp-icon');
+  if (msgEl) msgEl.textContent = '⏳ กำลังดึงข้อมูล Shop Spend (Cabal) จากระบบ...';
+  if (btnEl) btnEl.style.display = 'none';
+  if (iconEl) iconEl.textContent = '⏳';
+
+  fetch(N8N_SHOP_URL)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(res => {
+      const raw = Array.isArray(res) ? res : (res.data || []);
+      const rows = _pivotShopRows(raw, SHOP_CAT_MAP);
+      // Remove Cabal records, then re-add
+      const others = SHOP_DATA.filter(d => !['MTH','MSEA','PCTH','PCSEA'].includes(d.g));
+      SHOP_DATA.length = 0;
+      others.forEach(d => SHOP_DATA.push(d));
+      rows.forEach(d => SHOP_DATA.push(d));
+      shopLoaded = true;
+      updateTabBadges();
+      _shopLastUpdated = new Date();
+      _updateShopCardTags(['MTH','MSEA','PCTH','PCSEA']);
+      _updateShopTimestamp();
+      updateGenTime();
+      const monthLabel = document.getElementById('month-dd-label');
+      if (monthLabel) monthLabel.textContent = 'ย้อนหลัง 2 เดือน';
+      window._shopVisible = 50;
+      renderShop();
+    })
+    .catch(err => {
+      console.error('Shop load error:', err);
+      if (msgEl) msgEl.textContent = '❌ ดึงข้อมูลไม่สำเร็จ — ' + err.message;
+      if (iconEl) iconEl.textContent = '❌';
+      if (btnEl) { btnEl.style.display = ''; btnEl.textContent = '🔄 ลองอีกครั้ง'; }
+    });
+}
+
+function loadShopTRWarZ(afterLoad) {
+  const msgEl = document.getElementById('shop-emp-msg');
+  const btnEl = document.getElementById('shop-emp-btn');
+  const iconEl = document.getElementById('shop-emp-icon');
+  const _trwarzLabel = _gameVal === 'TR' ? 'Tales Runner' : _gameVal === 'WarZ' ? 'WarZ' : 'TR/WarZ';
+  if (msgEl) msgEl.textContent = `⏳ กำลังดึงข้อมูล Shop Spend (${_trwarzLabel}) จากระบบ...`;
+  if (btnEl) btnEl.style.display = 'none';
+  if (iconEl) iconEl.textContent = '⏳';
+  const empDiv = document.getElementById('shop-empty');
+  if (empDiv) empDiv.style.display = 'block';
+
+  fetch(N8N_SHOP_TRWARZ_URL)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(res => {
+      const raw = Array.isArray(res) ? res : (res.data || []);
+      const rows = _pivotShopRows(raw, SHOP_TRWARZ_CAT_MAP);
+      // Remove TR/WarZ records, then re-add
+      const others = SHOP_DATA.filter(d => !['TR','WarZ'].includes(d.g));
+      SHOP_DATA.length = 0;
+      others.forEach(d => SHOP_DATA.push(d));
+      rows.forEach(d => SHOP_DATA.push(d));
+      shopTRWarZLoaded = true;
+      updateTabBadges();
+      _shopLastUpdated = new Date();
+      _updateShopCardTags(['TR','WarZ']);
+      _updateShopTimestamp();
+      updateGenTime();
+      window._shopVisible = 50;
+      renderShop();
+      if (afterLoad) afterLoad();
+    })
+    .catch(err => {
+      console.error('Shop TR/WarZ load error:', err);
+      if (msgEl) msgEl.textContent = '❌ ดึงข้อมูลไม่สำเร็จ — ' + err.message;
+      if (iconEl) iconEl.textContent = '❌';
+      if (btnEl) { btnEl.style.display = ''; btnEl.textContent = '🔄 ลองอีกครั้ง'; }
+    });
+}
+
+// ─── Shop tab JS ────────────────────────────────────────────────────────────
+const GAME_LABELS = {MTH:'Cabal Mobile TH', MSEA:'Cabal Mobile SEA', PCTH:'Cabal PC TH', PCSEA:'Cabal PC SEA', TR:'Tales Runner', WarZ:'WarZ'};
+
+let _gameVal = '';
+let _shopLastUpdated = null;
+let _shopSort = {col:'n', asc:false};
+
+function _updateShopTimestamp() {
+  const el = document.getElementById('shop-updated-time');
+  if (!el || !_shopLastUpdated) return;
+  el.textContent = 'อัปเดต ' + _shopLastUpdated.toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'});
+}
+
+function sortShop(col) {
+  if (_shopSort.col === col) _shopSort.asc = !_shopSort.asc;
+  else { _shopSort.col = col; _shopSort.asc = false; }
+  ['p','n','w','lg','ag'].forEach(c => {
+    const el = document.getElementById('sh-sort-' + c);
+    if (el) el.textContent = _shopSort.col === c ? (_shopSort.asc ? ' ↑' : ' ↓') : '';
+  });
+  window._shopVisible = 50;
+  renderShop();
+}
+
+function refreshShopData() {
+  function resetCards(games) {
+    games.forEach(g => {
+      const key = g.toLowerCase();
+      const tagEl = document.getElementById('shop-gc-tag-' + key);
+      const subEl = document.getElementById('shop-gc-sub-' + key);
+      if (tagEl) { tagEl.className = 'gc-tag'; tagEl.textContent = '⏳ ยังไม่โหลด'; }
+      if (subEl) subEl.textContent = '—';
+    });
+  }
+  const isTRWarZ = _gameVal === 'TR' || _gameVal === 'WarZ';
+  if (!_gameVal || !isTRWarZ) {
+    shopLoaded = false;
+    resetCards(['MTH','MSEA','PCTH','PCSEA']);
+    loadShopData();
+  }
+  if (!_gameVal || isTRWarZ) {
+    shopTRWarZLoaded = false;
+    resetCards(['TR','WarZ']);
+    loadShopTRWarZ();
+  }
+}
+
+function loadAllShopData() {
+  if (!shopLoaded) loadShopData();
+  if (!shopTRWarZLoaded) loadShopTRWarZ();
+}
+
+function exportShopCSV() {
+  const gameVal   = _gameVal;
+  const shopFilter = _shopVal;
+  const search = (document.getElementById('shop-search')||{value:''}).value.toLowerCase().trim();
+  const data = SHOP_DATA.filter(d => {
+    if (gameVal && d.g !== gameVal) return false;
+    if (shopFilter && d.s !== shopFilter) return false;
+    if (search && !d.p.toLowerCase().includes(search) && !(d.c||'').toLowerCase().includes(search)) return false;
+    return true;
+  });
+  if (!data.length) { alert('ไม่มีข้อมูลที่จะ export'); return; }
+  const headers = ['#','Game','Category','Product','Shop','จำนวนครั้ง','Wallet/Dream/Gold Points','Leaf Gem','ARK GEM'];
+  const rows = data.map((d,i) => [i+1, GAME_LABELS[d.g]||d.g, d.c||'', d.p||'', d.s||'', d.n||0, d.w||0, d.lg||0, d.ag||0]);
+  const csv = [headers,...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['﻿'+csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'shop-spend-' + (gameVal||'all') + '-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+function toggleGameDd(e) {
+  e && e.stopPropagation();
+  const m = document.getElementById('game-dd-menu');
+  m.style.display = m.style.display==='none' ? 'block' : 'none';
+}
+function updateShopDropdown(gameVal) {
+  const menu = document.getElementById('shop-dd-menu');
+  if (!menu) return;
+  // Build shop options based on game
+  let opts;
+  if (gameVal === 'TR') {
+    opts = [
+      {val:'', label:'ทุก Shop'},
+      {val:'Main Shop',    label:'Main Shop'},
+      {val:'Fame Shop',    label:'Fame Shop'},
+      {val:'Pirate Shop',  label:'Pirate Shop'},
+      {val:'Pirate Event', label:'Pirate Event'},
+      {val:'Oung Machine', label:'Oung Machine'},
+      {val:'Top up Bonus', label:'Top up Bonus'},
+      {val:'Dream Up',     label:'Dream Up'},
+      {val:'Daily Ticket', label:'Daily Ticket'},
+      {val:'Abel Mileage', label:'Abel Mileage'},
+    ];
+  } else if (gameVal === 'WarZ') {
+    opts = [
+      {val:'', label:'ทุก Shop'},
+      {val:'Survival Shop', label:'Survival Shop'},
+    ];
+  } else {
+    opts = [
+      {val:'', label:'ทุก Shop'},
+      {val:'Main Shop',      label:'Main Shop'},
+      {val:'Bonus Shop',     label:'Bonus Shop'},
+      {val:'Celestial Shop', label:'Celestial Shop'},
+    ];
+  }
+  const style = 'padding:9px 14px;cursor:pointer;font-size:.85rem;color:var(--text)';
+  menu.innerHTML = opts.map(o =>
+    `<div class="shop-dd-opt${o.val===_shopVal?' active':''}" data-val="${o.val}" onclick="selectShopDd(this)" style="${style}">${o.label}</div>`
+  ).join('');
+  // Reset shop filter if current value not valid for this game
+  const valid = opts.some(o => o.val === _shopVal);
+  if (!valid) {
+    _shopVal = '';
+    document.getElementById('shop-dd-label').textContent = 'ทุก Shop';
+  }
+}
+
+function selectGameDd(el) {
+  _gameVal = el.dataset.val;
+  const wpCol = document.getElementById('sh-col-wp');
+  if (wpCol) wpCol.textContent = SHOP_GAME_CURRENCY[_gameVal] || 'Wallet Points';
+  updateShopDropdown(_gameVal);
+  if ((_gameVal === 'TR' || _gameVal === 'WarZ') && !shopTRWarZLoaded) {
+    loadShopTRWarZ();
+    return;
+  }
+  renderShop();
+}
+
+function selectShopGame(g) {
+  // Toggle: click active card again to deselect
+  if (_gameVal === g) {
+    _gameVal = '';
+    document.querySelectorAll('#shop-game-cards .gc').forEach(c => c.classList.remove('active'));
+    const wpCol = document.getElementById('sh-col-wp');
+    if (wpCol) wpCol.textContent = 'Wallet Points';
+    updateShopDropdown('');
+    renderShop();
+    return;
+  }
+  _gameVal = g;
+  // Highlight selected card
+  document.querySelectorAll('#shop-game-cards .gc').forEach(c => c.classList.remove('active'));
+  const cardMap = {MTH:'shop-card-mth', MSEA:'shop-card-msea', PCTH:'shop-card-pcth', PCSEA:'shop-card-pcsea', TR:'shop-card-tr', WarZ:'shop-card-warz'};
+  const card = document.getElementById(cardMap[g]);
+  if (card) card.classList.add('active');
+  // Update currency column header + shop dropdown
+  const wpCol = document.getElementById('sh-col-wp');
+  if (wpCol) wpCol.textContent = SHOP_GAME_CURRENCY[g] || 'Wallet Points';
+  updateShopDropdown(g);
+  // Auto-load if needed
+  if ((g === 'TR' || g === 'WarZ') && !shopTRWarZLoaded) {
+    loadShopTRWarZ();
+    return;
+  }
+  if (!shopLoaded && g !== 'TR' && g !== 'WarZ') {
+    loadShopData();
+    return;
+  }
+  renderShop();
+}
+
+function _updateShopCardTags(games) {
+  games.forEach(g => {
+    const key = g.toLowerCase();
+    const tagEl = document.getElementById('shop-gc-tag-' + key);
+    const subEl = document.getElementById('shop-gc-sub-' + key);
+    if (tagEl) { tagEl.className = 'gc-tag-live'; tagEl.textContent = '✅ ดึงข้อมูลจาก n8n'; }
+    if (subEl) { const rows = SHOP_DATA.filter(d=>d.g===g); const totalN = rows.reduce((s,d)=>s+(d.n||0),0); subEl.textContent = totalN.toLocaleString() + ' ครั้ง'; }
+  });
+}
+
+let _shopVal = '';
+function toggleShopDd(e) {
+  e && e.stopPropagation();
+  const m = document.getElementById('shop-dd-menu');
+  m.style.display = m.style.display==='none' ? 'block' : 'none';
+}
+function selectShopDd(el) {
+  _shopVal = el.dataset.val;
+  document.getElementById('shop-dd-label').textContent = el.textContent.trim();
+  document.querySelectorAll('.shop-dd-opt').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('shop-dd-menu').style.display = 'none';
+  renderShop();
+}
+
+let _monthVal = '2026-06';
+function toggleMonthDd(e) {
+  e && e.stopPropagation();
+  const m = document.getElementById('month-dd-menu');
+  m.style.display = m.style.display==='none' ? 'block' : 'none';
+}
+function selectMonthDd(el) {
+  _monthVal = el.dataset.val;
+  document.getElementById('month-dd-label').textContent = el.textContent.trim();
+  document.getElementById('month-dd-menu').style.display = 'none';
+  renderShop();
+}
+
+function closeAllDd(e) {
+  ['game-dd-wrap','shop-dd-wrap','month-dd-wrap'].forEach(id => {
+    const wrap = document.getElementById(id);
+    if(wrap && !wrap.contains(e.target)) {
+      const menu = wrap.querySelector('[id$="-menu"]');
+      if(menu) menu.style.display = 'none';
+    }
+  });
+}
+document.addEventListener('click', closeAllDd);
+
+function renderShop() {
+  const gameVal    = _gameVal;
+  const shopFilter = _shopVal;
+  const search     = (document.getElementById('shop-search')||{value:''}).value.toLowerCase().trim();
+
+  let sourceData = SHOP_DATA.filter(d => {
+    if(gameVal && d.g !== gameVal) return false;
+    if(shopFilter && d.s !== shopFilter) return false;
+    if(search && !d.p.toLowerCase().includes(search) && !(d.c||'').toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  // Determine which currency columns to show
+  const isTRWarZ = gameVal === 'TR' || gameVal === 'WarZ';
+  const hasWP = isTRWarZ ? true : (!shopFilter || shopFilter === 'Main Shop' || shopFilter === 'Celestial Shop');
+  const hasLG = isTRWarZ ? false : (!shopFilter || shopFilter === 'Bonus Shop');
+  const hasAG = isTRWarZ ? false : (!shopFilter || shopFilter === 'Celestial Shop');
+
+  // Show/hide column headers
+  const thWP = document.getElementById('sh-col-wp');
+  const thLG = document.getElementById('sh-col-lg');
+  const thAG = document.getElementById('sh-col-ag');
+  if(thWP) thWP.style.display = hasWP ? '' : 'none';
+  if(thLG) thLG.style.display = hasLG ? '' : 'none';
+  if(thAG) thAG.style.display = hasAG ? '' : 'none';
+
+  // Sort: by _shopSort state
+  sourceData.sort((a,b) => {
+    const col = _shopSort.col;
+    const asc = _shopSort.asc;
+    if (col === 'p') {
+      const av = (a.p||'').toLowerCase(), bv = (b.p||'').toLowerCase();
+      return asc ? av.localeCompare(bv,'th') : bv.localeCompare(av,'th');
+    }
+    const av = a[col]||0, bv = b[col]||0;
+    return asc ? av-bv : bv-av;
+  });
+
+  // Summary cards
+  const totalN  = sourceData.reduce((s,d)=>s+(d.n||0), 0);
+  const totalW  = sourceData.reduce((s,d)=>s+(d.w||0), 0);
+  const totalLG = sourceData.reduce((s,d)=>s+(d.lg||0), 0);
+  const totalAG = sourceData.reduce((s,d)=>s+(d.ag||0), 0);
+  const packs   = new Set(sourceData.map(d=>d.g+'|'+d.p)).size;
+  const cards   = document.getElementById('shop-cards');
+  if(cards) {
+    let currCard = '';
+    const wpLabel = SHOP_GAME_CURRENCY[gameVal] || 'Wallet Points';
+    if(hasWP && totalW) currCard += `<div class="sc sc-wp"><div class="sc-icon">💰</div><div class="sc-label">${wpLabel} รวม</div><div class="sc-value">${totalW.toLocaleString()}</div></div>`;
+    if(hasLG && totalLG) currCard += `<div class="sc sc-lg"><div class="sc-icon">🍃</div><div class="sc-label">Leaf Gem รวม</div><div class="sc-value">${totalLG.toLocaleString()}</div></div>`;
+    if(hasAG && totalAG) currCard += `<div class="sc sc-ag"><div class="sc-icon">🔴</div><div class="sc-label">ARK GEM รวม</div><div class="sc-value">${totalAG.toLocaleString()}</div></div>`;
+    cards.innerHTML = `
+      <div class="sc sc-pack"><div class="sc-icon">📦</div><div class="sc-label">Pack ทั้งหมด</div><div class="sc-value">${packs.toLocaleString()}</div></div>
+      <div class="sc sc-count"><div class="sc-icon">🛒</div><div class="sc-label">ยอดซื้อรวม</div><div class="sc-value">${totalN.toLocaleString()}</div></div>
+      ${currCard}
+    `;
+  }
+
+  const tbody = document.getElementById('shop-tbody');
+  if(!tbody) return;
+  if(sourceData.length===0) {
+    tbody.innerHTML='';
+    document.getElementById('shop-load-more-wrap').style.display='none';
+    const empDiv = document.getElementById('shop-empty');
+    if (empDiv) {
+      empDiv.style.display = 'block';
+      const iconEl = document.getElementById('shop-emp-icon');
+      const msgEl  = document.getElementById('shop-emp-msg');
+      const btnEl  = document.getElementById('shop-emp-btn');
+      const isTRWarZSel = gameVal === 'TR' || gameVal === 'WarZ';
+      const notLoaded = (!shopLoaded && SHOP_DATA.length === 0) || (isTRWarZSel && !shopTRWarZLoaded);
+      if (!gameVal) {
+        // No game selected yet
+        if (iconEl) iconEl.textContent = '🎮';
+        if (msgEl)  msgEl.textContent  = 'เลือกเกมด้านบนเพื่อดูข้อมูล Shop Spend';
+        if (btnEl)  btnEl.style.display = 'none';
+      } else if (notLoaded) {
+        // Not yet loaded
+        if (iconEl) iconEl.textContent = '🛒';
+        const gName = gameVal === 'TR' ? 'Tales Runner' : gameVal === 'WarZ' ? 'WarZ' : '';
+        if (msgEl)  msgEl.textContent  = 'ยังไม่มีข้อมูล' + (gName ? ` (${gName})` : '') + ' — กดปุ่มด้านล่างเพื่อดึงข้อมูลจากระบบ';
+        if (btnEl) {
+          btnEl.style.display = '';
+          if (isTRWarZSel) {
+            btnEl.textContent = `🛒 โหลดข้อมูล ${gameVal === 'TR' ? 'Tales Runner' : 'WarZ'} Shop`;
+            btnEl.onclick = () => loadShopTRWarZ();
+          } else {
+            btnEl.textContent = '🛒 โหลดข้อมูล Shop Spend';
+            btnEl.onclick = loadShopData;
+          }
+        }
+      } else {
+        // Loaded but no match for current filters
+        if (iconEl) iconEl.textContent = '🔍';
+        if (msgEl)  msgEl.textContent  = 'ไม่พบข้อมูลที่ตรงกับเงื่อนไข';
+        if (btnEl)  btnEl.style.display = 'none';
+      }
+    }
+    return;
+  }
+  const empDiv2 = document.getElementById('shop-empty');
+  if (empDiv2) empDiv2.style.display = 'none';
+  const GAME_BADGE = {
+    MTH:  'background:#1e3a5f;color:#60a5fa',
+    MSEA: 'background:#14432a;color:#4ade80',
+    PCTH: 'background:#431407;color:#fb923c',
+    PCSEA:'background:#3b0764;color:#c084fc',
+    TR:   'background:#1a3a1a;color:#86efac',
+    WarZ: 'background:#3a1a1a;color:#fca5a5'
+  };
+  const SHOP_BADGE = {
+    'Main Shop':      'background:#164e63;color:#67e8f9',
+    'Bonus Shop':     'background:#14532d;color:#4ade80',
+    'Celestial Shop': 'background:#450a0a;color:#f87171',
+    'Dream Up':       'background:#3b1f6b;color:#c4b5fd',
+    'Fame Shop':      'background:#1e3a5f;color:#93c5fd',
+    'Pirate Shop':    'background:#422006;color:#fdba74',
+    'Pirate Event':   'background:#431407;color:#fca5a5',
+    'Oung Machine':   'background:#1a3a1a;color:#86efac',
+    'Top up Bonus':   'background:#1c2d40;color:#7dd3fc',
+    'Daily Ticket':   'background:#2d1f1f;color:#fcd34d',
+    'Abel Mileage':   'background:#1f2d1f;color:#6ee7b7',
+    'Survival Shop':  'background:#3a1a1a;color:#fca5a5',
+  };
+  const bb = 'font-size:11px;padding:2px 8px;border-radius:4px;white-space:nowrap;font-weight:500';
+
+  // คำนวณ median spend (w) ของ sourceData สำหรับ indicator
+  const _spendVals = sourceData.map(d=>d.w||0).filter(v=>v>0).sort((a,b)=>a-b);
+  const _medianSpend = _spendVals.length ? _spendVals[Math.floor(_spendVals.length/2)] : 0;
+  window._shopMedianSpend = _medianSpend;
+
+  window._shopLastData = sourceData;
+  window._shopHasWP = hasWP; window._shopHasLG = hasLG; window._shopHasAG = hasAG;
+  window._shopVisible = window._shopVisible || 10;
+
+  function renderShopRows() {
+    const shown = Math.min(window._shopVisible, window._shopLastData.length);
+    tbody.innerHTML = window._shopLastData.slice(0, shown).map((d,i)=>{
+      const gStyle = GAME_BADGE[d.g] || 'background:var(--surface2);color:var(--muted)';
+      const sStyle = SHOP_BADGE[d.s] || 'background:var(--surface2);color:var(--muted)';
+      const _med = window._shopMedianSpend || 0;
+      let _cmp = '';
+      if (_med > 0 && (d.w||0) > 0) {
+        const _pctDiff = Math.round(((d.w||0) - _med) / _med * 100);
+        if (_pctDiff > 0) _cmp = `<span style="font-size:.65rem;font-weight:700;color:#4ade80"> ▲+${_pctDiff}%</span>`;
+        else if (_pctDiff < 0) _cmp = `<span style="font-size:.65rem;font-weight:700;color:#f87171"> ▼${_pctDiff}%</span>`;
+      }
+      let wpCell = window._shopHasWP ? `<td style="padding:7px 10px;text-align:right">${d.w?(d.w).toLocaleString():'-'}${_cmp}</td>` : '';
+      let lgCell = window._shopHasLG ? `<td style="padding:7px 10px;text-align:right">${d.lg?(d.lg).toLocaleString():'-'}</td>` : '';
+      let agCell = window._shopHasAG ? `<td style="padding:7px 10px;text-align:right">${d.ag?(d.ag).toLocaleString():'-'}</td>` : '';
+      return `<tr>
+      <td style="padding:7px 10px">${i+1}</td>
+      <td style="padding:7px 10px"><span style="${bb};${gStyle}">${GAME_LABELS[d.g]||d.g}</span></td>
+      <td style="padding:7px 10px;font-size:.8rem;color:var(--text2)">${d.c||''}</td>
+      <td style="padding:7px 10px">${d.p}</td>
+      <td style="padding:7px 10px;text-align:center"><span style="${bb};${sStyle}">${d.s}</span></td>
+      <td style="padding:7px 10px;text-align:right">${(d.n||0).toLocaleString()}${(d.n||0)<10?` <span class="elig-warn-wrap" data-warn="จำนวนผู้ซื้อสินค้าค่อนข้างต่ำ"><span class="elig-warn-icon">⚠️</span></span>`:''}</td>
+      ${wpCell}${lgCell}${agCell}
+    </tr>`;
+    }).join('');
+    const wrap = document.getElementById('shop-load-more-wrap');
+    const sub  = document.getElementById('shop-load-more-sub');
+    const footer = document.getElementById('shop-footer');
+    if(shown < window._shopLastData.length) {
+      wrap.style.display = 'block';
+      const rem = window._shopLastData.length - shown;
+      document.getElementById('shop-load-more-label').textContent = `⬇ Load More`;
+      if(sub) sub.textContent = `แสดง ${shown} จาก ${window._shopLastData.length.toLocaleString()} รายการ (เหลืออีก ${rem.toLocaleString()})`;
+    } else {
+      wrap.style.display = 'none';
+      if(footer) footer.textContent = `แสดงทั้งหมด ${shown.toLocaleString()} รายการ`;
+    }
+  }
+
+  window._shopVisible = 10;
+  renderShopRows();
+}
+
+function shopLoadMore() {
+  window._shopVisible = (window._shopVisible || 10) + 10;
+  const tbody = document.getElementById('shop-tbody');
+  const GAME_BADGE = {
+    MTH:'background:#1e3a5f;color:#60a5fa', MSEA:'background:#14432a;color:#4ade80',
+    PCTH:'background:#431407;color:#fb923c', PCSEA:'background:#3b0764;color:#c084fc',
+    TR:'background:#1a3a1a;color:#86efac', WarZ:'background:#3a1a1a;color:#fca5a5'
+  };
+  const SHOP_BADGE = {
+    'Main Shop':'background:#164e63;color:#67e8f9',
+    'Bonus Shop':'background:#14532d;color:#4ade80',
+    'Celestial Shop':'background:#450a0a;color:#f87171'
+  };
+  const bb = 'font-size:11px;padding:2px 8px;border-radius:4px;white-space:nowrap;font-weight:500';
+  const data = window._shopLastData || [];
+  const shown = Math.min(window._shopVisible, data.length);
+  tbody.innerHTML = data.slice(0, shown).map((d,i)=>{
+    const gStyle = GAME_BADGE[d.g]||'background:var(--surface2);color:var(--muted)';
+    const sStyle = SHOP_BADGE[d.s]||'background:var(--surface2);color:var(--muted)';
+    let wpCell = window._shopHasWP ? `<td style="padding:7px 10px;text-align:right">${d.w?(d.w).toLocaleString():'-'}</td>` : '';
+    let lgCell = window._shopHasLG ? `<td style="padding:7px 10px;text-align:right">${d.lg?(d.lg).toLocaleString():'-'}</td>` : '';
+    let agCell = window._shopHasAG ? `<td style="padding:7px 10px;text-align:right">${d.ag?(d.ag).toLocaleString():'-'}</td>` : '';
+    return `<tr>
+    <td style="padding:7px 10px">${i+1}</td>
+    <td style="padding:7px 10px"><span style="${bb};${gStyle}">${GAME_LABELS[d.g]||d.g}</span></td>
+    <td style="padding:7px 10px;font-size:.8rem;color:var(--text2)">${d.c||''}</td>
+    <td style="padding:7px 10px">${d.p}</td>
+    <td style="padding:7px 10px;text-align:center"><span style="${bb};${sStyle}">${d.s}</span></td>
+    <td style="padding:7px 10px;text-align:right">${(d.n||0).toLocaleString()}</td>
+    ${wpCell}${lgCell}${agCell}
+  </tr>`;
+  }).join('');
+  const wrap = document.getElementById('shop-load-more-wrap');
+  const sub  = document.getElementById('shop-load-more-sub');
+  const footer = document.getElementById('shop-footer');
+  if(shown < data.length) {
+    const rem = data.length - shown;
+    document.getElementById('shop-load-more-label').textContent = '⬇ Load More';
+    if(sub) sub.textContent = `แสดง ${shown} จาก ${data.length.toLocaleString()} รายการ (เหลืออีก ${rem.toLocaleString()})`;
+  } else {
+    wrap.style.display = 'none';
+    if(footer) footer.textContent = `แสดงทั้งหมด ${shown.toLocaleString()} รายการ`;
+  }
+}
+
+renderShop();
+
+// Export PDF
+function exportPDF() {
+  // update print-only meta
+  const total = DATA.length;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('th-TH', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+  document.getElementById('print-meta-count').textContent = `ข้อมูลทั้งหมด ${total} รายการ`;
+  document.getElementById('print-meta-date').textContent = `พิมพ์เมื่อ ${dateStr}`;
+  window.print();
+}
+
+// ── Discord Notify Modal ─────────────────────────────────────────────────
+const DISCORD_TEAMS = [
+  { name:'ทีมสีเหลือง', user:'@hazumintt',  color:'#f59e0b' },
+  { name:'ทีมสีฟ้า',    user:'@xx',         color:'#3b82f6' },
+  { name:'ทีมสีม่วง',   user:'@yy',         color:'#a855f7' },
+  { name:'ทีม BD',      user:'@zz',         color:'#22c55e' },
+  { name:'ทีม MKT',     user:'@aaa',        color:'#ec4899' },
+  { name:'ทีม HOF',     user:'@bbb',        color:'#ef4444' },
+];
+
+(function(){
+  // inject modal HTML
+  const overlay = document.createElement('div');
+  overlay.id = 'discord-modal-overlay';
+  overlay.innerHTML = `
+    <div id="discord-modal">
+      <div class="dm-header">
+        <div class="dm-header-title">แจ้งเตือน Discord</div>
+        <div class="dm-event-name" id="dm-event-name">—</div>
+        <div class="dm-event-meta">
+          <span class="dm-pct-badge" id="dm-pct-badge"></span>
+          <span class="dm-game-badge" id="dm-game-badge"></span>
+        </div>
+      </div>
+      <div class="dm-body">
+        <div class="dm-body-label">แจ้งเตือนให้</div>
+        <div class="dm-team-list" id="dm-team-list"></div>
+      </div>
+      <div class="dm-result" id="dm-result"></div>
+      <div class="dm-footer">
+        <button class="dm-btn-cancel" id="dm-cancel">ยกเลิก</button>
+        <button class="dm-btn-send" id="dm-send">
+          🔔 ส่งการแจ้งเตือน
+        </button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  // populate team list
+  const list = document.getElementById('dm-team-list');
+  DISCORD_TEAMS.forEach((t, i) => {
+    const item = document.createElement('label');
+    item.className = 'dm-team-item';
+    item.innerHTML = `
+      <input type="checkbox" id="dmt-${i}">
+      <span class="dm-team-dot" style="background:${t.color}"></span>
+      <span class="dm-team-name">${t.name}</span>
+      <span class="dm-team-user">${t.user}</span>`;
+    item.addEventListener('change', function(){
+      item.classList.toggle('selected', item.querySelector('input').checked);
+    });
+    list.appendChild(item);
+  });
+
+  // close handlers
+  document.getElementById('dm-cancel').addEventListener('click', closeDiscordModal);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeDiscordModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDiscordModal(); });
+
+  // send handler
+  document.getElementById('dm-send').addEventListener('click', async function() {
+    const selectedTeams = [...document.querySelectorAll('#dm-team-list input[type=checkbox]:checked')]
+      .map(cb => cb.closest('.dm-team-item').querySelector('.dm-team-name').textContent.trim());
+
+    if (selectedTeams.length === 0) {
+      showDmResult('err', 'กรุณาเลือกอย่างน้อย 1 ทีม');
+      return;
+    }
+
+    const payload = {
+      eventName:     document.getElementById('dm-event-name').textContent,
+      server:        document.getElementById('dm-game-badge').textContent,
+      pct:           document.getElementById('dm-pct-badge').textContent.replace('รับจริง ','').replace('%','').trim(),
+      redeemed:      _dmCurrentData.redeemed,
+      eligible:      _dmCurrentData.eligible,
+      selectedTeams
+    };
+
+    const btn = document.getElementById('dm-send');
+    btn.disabled = true;
+    btn.classList.add('sending');
+    btn.textContent = '⏳ กำลังส่ง...';
+    hideDmResult();
+
+    try {
+      const N8N_DISCORD_WEBHOOK = 'https://n8n-crazysprout.exservice.io/webhook/discord-notify';
+      const res = await fetch(N8N_DISCORD_WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json().catch(() => ({}));
+      showDmResult('ok', '✅ ส่งการแจ้งเตือนเรียบร้อยแล้ว (' + selectedTeams.join(', ') + ')');
+      setTimeout(closeDiscordModal, 2200);
+    } catch(err) {
+      showDmResult('err', '❌ ส่งไม่สำเร็จ: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove('sending');
+      btn.innerHTML = '🔔 ส่งการแจ้งเตือน';
+    }
+  });
+})();
+
+let _dmCurrentData = {};
+
+function showDmResult(type, msg) {
+  const el = document.getElementById('dm-result');
+  el.className = 'dm-result ' + type;
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function hideDmResult() {
+  const el = document.getElementById('dm-result');
+  el.style.display = 'none';
+}
+
+function openDiscordModal(btn) {
+  const name     = btn.dataset.name;
+  const server   = btn.dataset.server;
+  const pct      = btn.dataset.pct;
+  const redeemed = btn.dataset.redeemed || '';
+  const eligible = btn.dataset.eligible || '';
+  document.getElementById('dm-event-name').textContent = name;
+  document.getElementById('dm-pct-badge').textContent  = 'รับจริง ' + pct + '%';
+  document.getElementById('dm-game-badge').textContent  = server;
+  // store for payload
+  _dmCurrentData = { redeemed, eligible };
+  // reset checkboxes + result
+  document.querySelectorAll('#dm-team-list input[type=checkbox]').forEach(cb => {
+    cb.checked = false;
+    cb.closest('.dm-team-item').classList.remove('selected');
+  });
+  hideDmResult();
+  document.getElementById('discord-modal-overlay').classList.add('open');
+}
+function closeDiscordModal() {
+  document.getElementById('discord-modal-overlay').classList.remove('open');
+}
+
+// Fixed-position warn tooltip (escapes overflow:hidden)
+(function(){
+  const tt = document.createElement('div');
+  tt.id = 'warn-tooltip';
+  document.body.appendChild(tt);
+
+  document.addEventListener('mouseover', function(e){
+    const el = e.target.closest('[data-warn]');
+    if (!el) return;
+    tt.textContent = el.dataset.warn;
+    tt.style.opacity = '0';
+    tt.style.display = 'block';
+    const r = el.getBoundingClientRect();
+    const tw = 240;
+    let left = r.left + r.width/2 - tw/2;
+    left = Math.max(8, Math.min(left, window.innerWidth - tw - 8));
+    const top = r.top - tt.offsetHeight - 8;
+    tt.style.left = left + 'px';
+    tt.style.top = (top < 8 ? r.bottom + 8 : top) + 'px';
+    tt.style.opacity = '1';
+  });
+
+  document.addEventListener('mouseout', function(e){
+    const el = e.target.closest('[data-warn]');
+    if (el) tt.style.opacity = '0';
+  });
+})();
+</script>
+</body>
+</html>
