@@ -64,8 +64,9 @@
 [data-theme="dark"] .b-pcsea{ color: #c084fc; border-color: #4c1d95; }
 [data-theme="dark"] .b-tr   { color: #f472b6; border-color: #831843; }
 [data-theme="dark"] .b-warz { color: #f87171; border-color: #7f1d1d; }
-[data-theme="dark"] .reward-active  { color: #4ade80; }
-[data-theme="dark"] .reward-expired { color: var(--text3); }
+[data-theme="dark"] .reward-active   { color: #4ade80; }
+[data-theme="dark"] .reward-expired  { color: var(--text3); }
+[data-theme="dark"] .reward-upcoming { color: #fbbf24; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Mitr', 'Sarabun', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-weight: 400; transition: background .25s, color .25s; }
@@ -194,6 +195,8 @@ body { font-family: 'Mitr', 'Sarabun', sans-serif; background: var(--bg); color:
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: var(--shadow);
 }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -228,8 +231,9 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
   border: 1px solid var(--border); border-radius: 6px;
   padding: 2px 8px; font-size: 12px; color: var(--text2);
 }
-.reward-active  { color: #16a34a; font-weight: 500; font-size: 12.5px; }
-.reward-expired { color: var(--text3); font-size: 12px; font-style: italic; }
+.reward-active   { color: #16a34a; font-weight: 500; font-size: 12.5px; }
+.reward-expired  { color: var(--text3); font-size: 12px; font-style: italic; }
+.reward-upcoming { color: #f59e0b; font-weight: 500; font-size: 12.5px; }
 .date-cell { font-size: 12px; color: var(--text2); line-height: 1.6; }
 .date-cell .dt-end { color: var(--text3); }
 
@@ -548,9 +552,171 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
 }
 /* hide print-only element on screen */
 #print-meta { display: none; }
+
+/* ── CAPTCHA Gate ── */
+#gate-overlay {
+  position:fixed; inset:0; z-index:99999;
+  background:linear-gradient(135deg,#0d1117 0%,#111827 60%,#1a1040 100%);
+  display:flex; align-items:center; justify-content:center;
+  transition:opacity .5s ease;
+}
+#gate-overlay.fade-out { opacity:0; pointer-events:none; }
+#gate-box {
+  background:#161d2e; border:1px solid #1c2a42;
+  border-radius:20px; padding:40px 48px; max-width:440px; width:90%;
+  box-shadow:0 24px 64px rgba(0,0,0,.7);
+  text-align:center; color:#e2eaff;
+  animation:gateIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes gateIn { from{transform:scale(.88) translateY(20px);opacity:0} to{transform:none;opacity:1} }
+#gate-box .gate-logo { font-size:48px; margin-bottom:12px; }
+#gate-box .gate-title { font-size:20px; font-weight:600; margin-bottom:6px; letter-spacing:.02em; }
+#gate-box .gate-vpn {
+  background:rgba(245,158,11,.10); border:1px solid rgba(245,158,11,.35);
+  border-radius:12px; padding:12px 16px; margin:16px 0 24px;
+  font-size:13px; color:#fbbf24; line-height:1.6;
+}
+#gate-box .gate-vpn .vpn-icon { font-size:18px; display:block; margin-bottom:4px; }
+#gate-box .gate-captcha-label { font-size:13px; color:#5d7ab5; margin-bottom:10px; }
+#gate-box .gate-question {
+  font-size:28px; font-weight:700; color:#fff;
+  background:#0d1117; border-radius:12px; padding:14px;
+  margin-bottom:16px; letter-spacing:.05em;
+  user-select:none;
+}
+#gate-box .gate-input-row { display:flex; gap:10px; justify-content:center; }
+#gate-input {
+  flex:1; max-width:140px; padding:12px 16px;
+  font-size:20px; font-weight:600; text-align:center;
+  background:#0d1117; border:2px solid #1c2a42; border-radius:12px;
+  color:#e2eaff; outline:none; font-family:inherit;
+  transition:border-color .2s;
+}
+#gate-input:focus { border-color:#5865f2; }
+#gate-input.shake { animation:shake .35s ease; border-color:#ef4444 !important; }
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)}
+}
+#gate-submit {
+  padding:12px 22px; background:#5865f2; color:#fff;
+  border:none; border-radius:12px; font-size:15px; font-weight:600;
+  cursor:pointer; font-family:inherit; transition:background .15s,transform .1s;
+}
+#gate-submit:hover { background:#4752c4; transform:translateY(-1px); }
+#gate-submit:active { transform:translateY(0); }
+#gate-error { font-size:12px; color:#ef4444; margin-top:10px; min-height:18px; }
+#gate-box .gate-footer { font-size:11px; color:#2d4070; margin-top:20px; }
+
+
+/* ── VPN Popup Notification ── */
+#vpn-banner {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9500;
+  display: none; align-items: flex-start; gap: 12px;
+  padding: 16px 20px; border-radius: 14px; max-width: 360px;
+  font-size: 13.5px; font-weight: 500; line-height: 1.5;
+  box-shadow: 0 8px 32px rgba(0,0,0,.45);
+  animation: popIn .3s cubic-bezier(.34,1.56,.64,1);
+  transition: opacity .4s;
+}
+@keyframes popIn { from{transform:translateY(20px) scale(.93);opacity:0} to{transform:none;opacity:1} }
+#vpn-banner.loading {
+  display: flex;
+  background: #1e2a4a; border: 1px solid #3b4fd4;
+  color: #c7d2fe;
+}
+#vpn-banner.error {
+  display: flex;
+  background: #2a1a1a; border: 1px solid #dc2626;
+  color: #fca5a5;
+}
+#vpn-banner.success {
+  display: flex;
+  background: #0f2a1a; border: 1px solid #16a34a;
+  color: #86efac;
+  animation: popIn .3s cubic-bezier(.34,1.56,.64,1), popOut .5s ease 2s forwards;
+}
+@keyframes popOut { to { opacity:0; transform:translateY(12px); pointer-events:none; } }
+#vpn-banner .vpn-icon { font-size: 22px; flex-shrink:0; margin-top:1px; }
+#vpn-banner .vpn-body { display:flex; flex-direction:column; gap:3px; }
+#vpn-banner .vpn-title { font-size:14px; font-weight:700; }
+#vpn-banner .vpn-sub { font-size:12px; opacity:.8; }
+#vpn-banner .vpn-spin {
+  width:16px; height:16px; border:2.5px solid currentColor;
+  border-top-color:transparent; border-radius:50%; flex-shrink:0;
+  animation: spin .7s linear infinite; margin-top:3px;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+#vpn-banner .vpn-close {
+  margin-left:auto; cursor:pointer; opacity:.5; font-size:16px;
+  background:none; border:none; color:inherit; padding:0 0 0 8px; align-self:flex-start;
+}
+#vpn-banner .vpn-close:hover { opacity:1; }
+
+
+/* ── Per-game timestamp on card ── */
+.gc-time { font-size: 9px; color: var(--text3); margin-top: 4px; opacity: .75; }
+
+/* ── Mobile Responsive ── */
+@media (max-width: 768px) {
+  .header { padding: 20px 16px 16px; }
+  .header h1 { font-size: 18px; }
+  .content { padding: 16px 12px 32px; }
+  .filter-bar { flex-direction: column; gap: 8px; }
+  .filter-bar .fg { min-width: unset; width: 100%; }
+  .filter-bar .fg input,
+  .filter-bar .fg select { min-width: unset; width: 100%; box-sizing: border-box; }
+  .tab-nav { gap: 4px; padding: 0 8px; }
+  .tab-btn { font-size: .72rem; padding: 10px 10px; }
+  .tab-btn .tab-ic { display: none; }
+  .ev-name { max-width: 160px; font-size: .82rem; }
+  .table-wrap, .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 600px; }
+  .elig-bar-wrap { display: none; }
+  .discord-notify-btn { font-size: .6rem; padding: 2px 7px; }
+  #vpn-banner { bottom: 12px; right: 12px; left: 12px; max-width: unset; }
+  .gate-box { padding: 28px 20px; }
+}
+@media (max-width: 480px) {
+  .game-cards { grid-template-columns: repeat(2, 1fr); }
+  .gc { padding: 14px 10px; }
+  .gc-sub { font-size: 16px; }
+}
+
 </style>
 </head>
 <body>
+<div id="vpn-banner">
+  <span class="vpn-spin" id="vpn-spin" style="display:none"></span>
+  <span class="vpn-icon" id="vpn-icon"></span>
+  <div class="vpn-body">
+    <div class="vpn-title" id="vpn-title"></div>
+    <div class="vpn-sub" id="vpn-msg"></div>
+  </div>
+  <button class="vpn-close" onclick="document.getElementById('vpn-banner').style.display='none'">✕</button>
+</div>
+
+<div id="gate-overlay">
+  <div id="gate-box">
+    <div class="gate-logo">🔐</div>
+    <div class="gate-title">Redeem Reward Report</div>
+    <div style="font-size:13px;color:#5d7ab5;margin-bottom:4px;">Internal Dashboard — Combo Interactive</div>
+    <div class="gate-vpn">
+      <span class="vpn-icon">🛡️</span>
+      กรุณาเชื่อมต่อ <strong>VPN Warp Net</strong> ก่อนเข้าใช้งาน<br>
+      ถึงจะสามารถเห็นและโหลดข้อมูลได้
+    </div>
+    <div class="gate-captcha-label">ยืนยันตัวตน — กรอกคำตอบเพื่อเข้าใช้งาน</div>
+    <div class="gate-question" id="gate-question">? + ? = ?</div>
+    <div class="gate-input-row">
+      <input id="gate-input" type="number" inputmode="numeric" placeholder="คำตอบ" autocomplete="off">
+      <button id="gate-submit" onclick="gateCheck()">เข้าสู่ระบบ →</button>
+    </div>
+    <div id="gate-error"></div>
+    <div class="gate-footer">🔒 ระบบภายในองค์กร · ห้ามเผยแพร่</div>
+  </div>
+</div>
+
 
 <div class="header">
   <button class="btn-export-pdf" onclick="exportPDF()" id="btnExportPDF">
@@ -602,36 +768,42 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
       <div class="gc-name">Cabal Mobile TH</div>
       <div class="gc-sub" id="gc-sub-mth">xxx rewards</div>
       <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+      <div class="gc-time" id="gc-time-mth"></div>
     </div>
     <div class="gc gc-msea" onclick="filterGame('Mobile SEA')" id="card-msea">
       <div class="gc-icon">🌏</div>
       <div class="gc-name">Cabal Mobile SEA</div>
       <div class="gc-sub" id="gc-sub-msea">xxx rewards</div>
       <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+      <div class="gc-time" id="gc-time-msea"></div>
     </div>
     <div class="gc gc-pcth" onclick="filterGame('PC TH')" id="card-pcth">
       <div class="gc-icon">🖥️</div>
       <div class="gc-name">Cabal PC TH</div>
       <div class="gc-sub" id="gc-sub-pcth">xxx rewards</div>
       <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+      <div class="gc-time" id="gc-time-pcth"></div>
     </div>
     <div class="gc gc-pcsea" onclick="filterGame('PC SEA')" id="card-pcsea">
       <div class="gc-icon">🌐</div>
       <div class="gc-name">Cabal PC SEA</div>
       <div class="gc-sub" id="gc-sub-pcsea">xxx rewards</div>
       <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+      <div class="gc-time" id="gc-time-pcsea"></div>
     </div>
     <div class="gc gc-tr" onclick="filterGame('TR')" id="card-tr">
       <div class="gc-icon">🏃</div>
       <div class="gc-name">Tales Runner</div>
       <div class="gc-sub" id="gc-sub-tr">xxx rewards</div>
       <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+      <div class="gc-time" id="gc-time-tr"></div>
     </div>
     <div class="gc gc-warz" onclick="filterGame('WarZ')" id="card-warz">
       <div class="gc-icon">🧟</div>
       <div class="gc-name">WarZ</div>
       <div class="gc-sub" id="gc-sub-warz">xxx rewards</div>
       <div class="gc-tag-live">✅ ข้อมูลจริง ดึงจาก n8n</div>
+      <div class="gc-time" id="gc-time-warz"></div>
     </div>
   </div>
 
@@ -654,6 +826,7 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
       <select id="fRwd">
         <option value="">ทั้งหมด</option>
         <option value="active">✅ รับได้อยู่</option>
+        <option value="upcoming">🕐 ยังไม่ถึงเวลารับ</option>
         <option value="expired">⏰ หมดเวลาแล้ว</option>
       </select>
     </div>
@@ -816,9 +989,10 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
           <th onclick="sortShop('p')" style="padding:8px 10px;text-align:left;cursor:pointer;user-select:none">ชื่อแพ็ค<span id="sh-sort-p"></span></th>
           <th style="padding:8px 10px;text-align:center">Shop</th>
           <th onclick="sortShop('n')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none">จำนวนครั้ง<span id="sh-sort-n"> ↓</span></th>
-          <th id="sh-col-wp" onclick="sortShop('w')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none">Wallet Points<span id="sh-sort-w"></span></th>
+          <th id="sh-col-wp" onclick="sortShop('w')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none;display:none">Wallet Points<span id="sh-sort-w"></span></th>
           <th id="sh-col-lg" onclick="sortShop('lg')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none;display:none">Leaf Gem<span id="sh-sort-lg"></span></th>
           <th id="sh-col-ag" onclick="sortShop('ag')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none;display:none">ARK GEM<span id="sh-sort-ag"></span></th>
+          <th id="sh-col-price" onclick="sortShop('price')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none;display:none">ราคา/ชิ้น<span id="sh-sort-price"></span></th>
         </tr>
       </thead>
       <tbody id="shop-tbody"></tbody>
@@ -945,6 +1119,65 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
 <div class="footer">🎮 Redeem Reward Report &nbsp;|&nbsp; Combo Interactive &nbsp;|&nbsp; Cabal Mobile TH/SEA · Cabal PC TH/SEA · Tales Runner · WarZ</div>
 
 <script>
+// ── fetchWithTimeout + VPN banner logic ────────────────────────────────
+let _activeLoads = 0;
+let _anyError    = false;
+
+function _bannerShow(state, title, sub) {
+  const b = document.getElementById('vpn-banner');
+  const t = document.getElementById('vpn-title');
+  const m = document.getElementById('vpn-msg');
+  const s = document.getElementById('vpn-spin');
+  const ic = document.getElementById('vpn-icon');
+  if (!b) return;
+  b.style.display = '';
+  b.style.opacity = '';
+  // reset animation
+  b.style.animation = 'none';
+  void b.offsetWidth; // reflow
+  b.style.animation = '';
+  b.className = state;
+  if (t) t.textContent = title;
+  if (m) m.textContent = sub || '';
+  if (s) s.style.display = state === 'loading' ? '' : 'none';
+  if (ic) ic.textContent = state === 'loading' ? '' : state === 'error' ? '🛡️' : '✅';
+  if (state === 'success') setTimeout(() => { b.style.display='none'; b.className=''; }, 2600);
+}
+
+function _onLoadStart() {
+  if (_activeLoads === 0) _anyError = false; // reset เมื่อเริ่ม cycle ใหม่
+  _activeLoads++;
+  _bannerShow('loading', 'กำลังโหลดข้อมูล...', 'หากใช้เวลานาน กรุณาตรวจสอบการเชื่อมต่อ VPN Warp Net');
+}
+function _onLoadDone(isError) {
+  if (isError) _anyError = true;
+  _activeLoads = Math.max(0, _activeLoads - 1);
+  if (_activeLoads > 0) return;
+  if (_anyError) {
+    _bannerShow('error', 'โหลดข้อมูลไม่สำเร็จ', 'กรุณาเชื่อมต่อ VPN Warp Net แล้วรีโหลดหน้าใหม่');
+  } else {
+    _anyError = false;
+    _bannerShow('success', 'โหลดข้อมูลสำเร็จ', 'ข้อมูลทั้งหมดพร้อมใช้งานแล้ว');
+  }
+}
+
+function fetchWithTimeout(url, ms) {
+  ms = ms || 300000;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  _onLoadStart();
+  return fetch(url, { signal: ctrl.signal })
+    .finally(() => clearTimeout(timer));
+}
+// silent fetch สำหรับ background load (Overview) — ไม่ trigger banner
+function fetchSilent(url, ms) {
+  ms = ms || 300000;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  return fetch(url, { signal: ctrl.signal })
+    .finally(() => clearTimeout(timer));
+}
+// ────────────────────────────────────────────────────────────────────────
 const DATA = [];
 
 let maxCount = DATA.length ? Math.max(...DATA.map(d => d.count)) : 1;
@@ -1043,7 +1276,7 @@ function loadGameFromN8N(server, callback) {
   if (!cfg) { callback(); return; }
   const tbody = document.getElementById('tb');
   if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--muted)">⏳ กำลังโหลดข้อมูล ${server} จาก n8n...</td></tr>`;
-  fetch(cfg.url)
+  fetchWithTimeout(cfg.url)
     .then(r => r.json())
     .then(res => {
       if (!res.ok || !res.data) throw new Error('bad response');
@@ -1052,12 +1285,13 @@ function loadGameFromN8N(server, callback) {
       _cutoff.setMonth(_cutoff.getMonth() - 2);
       _cutoff.setHours(0, 0, 0, 0);
       const _cutoffStr = _cutoff.toISOString().slice(0, 10);
-      const _filtered = (res.data || []).filter(r => !r.rs || r.rs >= _cutoffStr);
+      const _filtered = (res.data || []).filter(r => (!r.rs || r.rs >= _cutoffStr) && !/test/i.test(r.name || ''));
       const others = DATA.filter(d => d.server !== server);
       DATA.length = 0;
       others.forEach(d => DATA.push(d));
       _filtered.forEach(d => DATA.push(d));
       Object.assign(REWARD_DETAILS, res.reward_details || {});
+      _onLoadDone(false);
       cfg.loaded = true;
       updateTabBadges();
       // อัปเดตตัวเลขบน game card
@@ -1067,14 +1301,22 @@ function loadGameFromN8N(server, callback) {
         const cnt = DATA.filter(d => d.server === server).length;
         const el = document.getElementById('gc-sub-' + slug);
         if (el) el.textContent = cnt + ' rewards';
+        // อัปเดต timestamp บน card
+        const tEl = document.getElementById('gc-time-' + slug);
+        if (tEl) {
+          const _now = new Date();
+          tEl.textContent = 'อัปเดต ' + _now.toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'});
+        }
       }
       // อัปเดตวันเวลาดึงข้อมูล
       updateGenTime();
       callback();
     })
     .catch(err => {
+      _onLoadDone(true);
       console.error(`n8n fetch error (${server}):`, err);
-      if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:#ef4444">❌ โหลดข้อมูล ${server} จาก n8n ไม่สำเร็จ — แสดงข้อมูล static แทน</td></tr>`;
+      const _isTimeout = err && err.name === 'AbortError';
+      if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:#ef4444">❌ ${_isTimeout ? 'หมดเวลา — กรุณาตรวจสอบ VPN Warp Net' : 'โหลดข้อมูล '+server+' ไม่สำเร็จ'}</td></tr>`;
       cfg.loaded = true;
       setTimeout(callback, 1500);
     });
@@ -1114,10 +1356,10 @@ function loadMore() {
 
 const TODAY = new Date(); TODAY.setHours(0,0,0,0);
 
-function rewardStatus(re) {
-  return isExpired(re)
-    ? '<span class="reward-expired">⏰ หมดเวลารับของรางวัลแล้ว</span>'
-    : '<span class="reward-active">✅ รับได้อยู่</span>';
+function rewardStatus(rs, re) {
+  if (isUpcoming(rs)) return '<span class="reward-upcoming">🕐 ยังไม่ถึงเวลารับของ</span>';
+  if (isExpired(re))  return '<span class="reward-expired">⏰ หมดเวลารับของรางวัลแล้ว</span>';
+  return '<span class="reward-active">✅ รับได้อยู่</span>';
 }
 
 function makeRow(r, i) {
@@ -1135,7 +1377,7 @@ function makeRow(r, i) {
     <td class="ev-name">${r.name}</td>
     <td><span class="badge ${srvBadge[r.server]||''}">${srvLabel[r.server]||r.server}</span></td>
     <td class="date-cell">${fmtD(r.rs)}<br><span class="dt-end">ถึง ${fmtD(r.re)}</span></td>
-    <td>${rewardStatus(r.re)}</td>
+    <td>${rewardStatus(r.rs, r.re)}</td>
     <td class="elig-cell">${eligCell(r)}</td>
   </tr>`;
 
@@ -1284,6 +1526,11 @@ function isExpired(re) {
   const end = new Date(re); end.setHours(0,0,0,0);
   return end < TODAY;
 }
+function isUpcoming(rs) {
+  if(!rs || rs === '-') return false;
+  const start = new Date(rs); start.setHours(0,0,0,0);
+  return start > TODAY;
+}
 
 function render() {
   const srv = document.getElementById('fSrv').value;
@@ -1293,8 +1540,9 @@ function render() {
   const nm  = document.getElementById('fNm').value.toLowerCase().trim();
   _lastFiltered = DATA.filter(r => {
     if(srv && r.server !== srv) return false;
-    if(rwd === 'active'  &&  isExpired(r.re)) return false;
-    if(rwd === 'expired' && !isExpired(r.re)) return false;
+    if(rwd === 'active'   && (isExpired(r.re) || isUpcoming(r.rs))) return false;
+    if(rwd === 'expired'  && !isExpired(r.re)) return false;
+    if(rwd === 'upcoming' && !isUpcoming(r.rs)) return false;
     if(ds && r.re && r.re < ds) return false;   // event ended before filter start
     if(de && r.rs && r.rs > de) return false;   // event started after filter end
     if(nm && !r.name.toLowerCase().includes(nm)) return false;
@@ -1401,10 +1649,11 @@ function _fetchGameDataSilent(server) {
   const cfg = N8N_GAMES[server];
   if (!cfg || cfg.loaded) return Promise.resolve();
   // Match loadGameFromN8N exactly: no r.ok check, same JSON parsing
-  return fetch(cfg.url)
+  return fetchSilent(cfg.url)
     .then(r => r.json())
     .then(res => {
       if (!res.ok || !res.data) throw new Error('bad response');
+
       const _cutoff = new Date();
       _cutoff.setMonth(_cutoff.getMonth() - 2);
       _cutoff.setHours(0,0,0,0);
@@ -1431,16 +1680,13 @@ function _fetchGameDataSilent(server) {
     })
     .catch(err => {
       console.error('Overview: Redeem fetch error ('+server+'):', err);
-      // IMPORTANT: do NOT set cfg.loaded = true here.
-      // This lets Redeem tab retry via loadGameFromN8N independently.
-      // Use _ovFailed to prevent infinite retry in Overview only.
       window._ovFailed.add('r:'+server);
     });
 }
 
 function _fetchShopSilent() {
   if (shopLoaded) return Promise.resolve();
-  return fetch(N8N_SHOP_URL)
+  return fetchSilent(N8N_SHOP_URL)
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(res => {
       const raw = Array.isArray(res) ? res : (res.data || []);
@@ -1460,7 +1706,7 @@ function _fetchShopSilent() {
 
 function _fetchShopTRWarZSilent() {
   if (shopTRWarZLoaded) return Promise.resolve();
-  return fetch(N8N_SHOP_TRWARZ_URL)
+  return fetchSilent(N8N_SHOP_TRWARZ_URL)
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(res => {
       const raw = Array.isArray(res) ? res : (res.data || []);
@@ -1470,12 +1716,13 @@ function _fetchShopTRWarZSilent() {
       others.forEach(d => SHOP_DATA.push(d));
       rows.forEach(d => SHOP_DATA.push(d));
       shopTRWarZLoaded = true;
+      _onLoadDone(false);
       updateTabBadges();
       _shopLastUpdated = new Date();
       _updateShopCardTags(['TR','WarZ']);
       updateGenTime();
     })
-    .catch(err => { console.error('Overview: Shop TR/WarZ fetch error:', err); });
+    .catch(err => { _onLoadDone(true); console.error('Overview: Shop TR/WarZ fetch error:', err); });
 }
 
 // ── loading state: tracks which fetches are in-flight (prevents duplicate calls) ──
@@ -1657,193 +1904,7 @@ function switchTab(tab) {
 }
 
 // ══ Itemcode Tab ══
-const ITEMCODE_DATA = [
-  // ── Mobile TH (19 codes) ──
-  {server:"Mobile TH",name:"WAYTOGO",count:93091,limit:1,rs:"2024-06-04",re:"2029-06-14"},
-  {server:"Mobile TH",name:"MTHCELEBRATE2Y",count:5149,limit:1,rs:"2026-06-03",re:"2026-06-03"},
-  {server:"Mobile TH",name:"MTHMAGIC2YEARS",count:4457,limit:1,rs:"2026-06-07",re:"2026-06-07"},
-  {server:"Mobile TH",name:"MTHPARTY2YTIME",count:4087,limit:1,rs:"2026-06-06",re:"2026-06-06"},
-  {server:"Mobile TH",name:"CHEERSTO2YMTH",count:3972,limit:1,rs:"2026-06-05",re:"2026-06-05"},
-  {server:"Mobile TH",name:"MTHLEVELUP2Y",count:3344,limit:1,rs:"2026-06-02",re:"2026-06-02"},
-  {server:"Mobile TH",name:"MTH2NDANNIV",count:3065,limit:1,rs:"2026-06-01",re:"2026-06-01"},
-  {server:"Mobile TH",name:"MTHAWESOME2Y",count:2920,limit:1,rs:"2026-06-04",re:"2026-06-04"},
-  {server:"Mobile TH",name:"S5S88KARN",count:2131,limit:1,rs:"2026-03-24",re:"2030-03-24"},
-  {server:"Mobile TH",name:"MLTYBAGH",count:1993,limit:1,rs:"2026-05-01",re:"2026-06-30"},
-  {server:"Mobile TH",name:"MELEEORRANGE2ND",count:1502,limit:1,rs:"2026-06-26",re:"2026-07-03"},
-  {server:"Mobile TH",name:"VK5N2C",count:308,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  {server:"Mobile TH",name:"SONGKRAN101",count:7,limit:1,rs:"2026-03-24",re:"2030-03-24"},
-  {server:"Mobile TH",name:"QJXWZKRP",count:4,limit:1,rs:"2026-05-01",re:"2026-06-30"},
-  {server:"Mobile TH",name:"CBSANTIBW",count:1,limit:1,rs:"2025-12-01",re:"2035-11-24"},
-  {server:"Mobile TH",name:"CBMLOVEDAD",count:1,limit:1,rs:"2025-12-04",re:"2035-11-24"},
-  {server:"Mobile TH",name:"KRBZMXPQ",count:1,limit:1,rs:"2026-06-01",re:"2026-07-31"},
-  {server:"Mobile TH",name:"TFWNYGLV",count:1,limit:1,rs:"2026-06-01",re:"2026-07-31"},
-  {server:"Mobile TH",name:"HELLOCOMBO",count:1,limit:1,rs:"2024-08-07",re:"2054-12-31"},
-  // ── Mobile SEA (6 codes) ──
-  {server:"Mobile SEA",name:"WELCOMETOCBMSEA",count:139393,limit:1,rs:"2024-10-29",re:"2054-12-31"},
-  {server:"Mobile SEA",name:"ALAB",count:13480,limit:1,rs:"2026-06-12",re:"2026-06-12"},
-  {server:"Mobile SEA",name:"VW8N7B",count:125,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  {server:"Mobile SEA",name:"SIKLAB",count:2,limit:1,rs:"2026-06-12",re:"2026-06-12"},
-  {server:"Mobile SEA",name:"VW8R4C",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  {server:"Mobile SEA",name:"VW8L1E",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  // ── PC TH (9 codes) ──
-  {server:"PC TH",name:"WELCOMETOCABALTH",count:19123,limit:1,rs:"2024-11-21",re:"2054-12-31"},
-  {server:"PC TH",name:"GMBLESSINGEP3",count:3379,limit:1,rs:"2025-10-07",re:"2030-10-15"},
-  {server:"PC TH",name:"KXTZRMQP",count:2997,limit:1,rs:"2026-06-04",re:"2026-06-04"},
-  {server:"PC TH",name:"4FOFWKH7",count:1728,limit:1,rs:"2026-06-17",re:"2026-06-17"},
-  {server:"PC TH",name:"S5UFV18J",count:1714,limit:1,rs:"2026-06-17",re:"2026-06-17"},
-  {server:"PC TH",name:"GMBLESSINGEP4PCTH",count:1651,limit:1,rs:"2025-10-27",re:"2045-10-27"},
-  {server:"PC TH",name:"VX7N4D",count:61,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  {server:"PC TH",name:"VX7L8B",count:9,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  {server:"PC TH",name:"VX7R1A",count:2,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  // ── PC SEA (9 codes) ──
-  {server:"PC SEA",name:"WELCOMETOCBPCSEA",count:23541,limit:1,rs:"2025-03-27",re:"2035-03-27"},
-  {server:"PC SEA",name:"MTE1AS2",count:582,limit:1,rs:"2026-06-23",re:"2026-06-23"},
-  {server:"PC SEA",name:"NJ89EAA",count:557,limit:1,rs:"2026-06-23",re:"2026-06-23"},
-  {server:"PC SEA",name:"SA8WET1",count:484,limit:1,rs:"2026-06-23",re:"2026-06-23"},
-  {server:"PC SEA",name:"LABAN",count:33,limit:1,rs:"2026-06-12",re:"2026-06-12"},
-  {server:"PC SEA",name:"VZ2N0F",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  {server:"PC SEA",name:"VZ2R6E",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  {server:"PC SEA",name:"VZ2L3A",count:1,limit:1,rs:"2026-06-01",re:"2026-06-30"},
-  {server:"PC SEA",name:"TATAG",count:1,limit:1,rs:"2026-06-12",re:"2026-06-12"},
-  // ── Tales Runner (132 codes) ──
-  {server:"TR",name:"XFWRNJYT",count:9634,limit:1,rs:"2026-06-17",re:"2026-06-24"},
-  {server:"TR",name:"TRPRIDFREEDOM",count:8217,limit:1,rs:"2026-06-08",re:"2026-06-30"},
-  {server:"TR",name:"C4TRPNT2026M",count:4391,limit:1,rs:"2026-06-02",re:"2026-06-03"},
-  {server:"TR",name:"TRF5K2Q7XWIN",count:4201,limit:1,rs:"2026-06-02",re:"2026-06-03"},
-  {server:"TR",name:"C6TRMAT2026M",count:4173,limit:1,rs:"2026-06-03",re:"2026-06-04"},
-  {server:"TR",name:"ZINC4Q1X7MUB",count:4149,limit:1,rs:"2026-06-10",re:"2026-06-11"},
-  {server:"TR",name:"SOLE8X2M5KGO",count:4136,limit:1,rs:"2026-06-07",re:"2026-06-08"},
-  {server:"TR",name:"MNTL8Q1X7MIT",count:4070,limit:1,rs:"2026-06-08",re:"2026-06-09"},
-  {server:"TR",name:"7X2DQK5HOE05",count:4068,limit:1,rs:"2026-06-08",re:"2026-06-09"},
-  {server:"TR",name:"Z9TRCOSMOSPL",count:4023,limit:1,rs:"2026-06-22",re:"2026-06-23"},
-  {server:"TR",name:"TRP9M40J77P3",count:3977,limit:1,rs:"2026-06-17",re:"2026-06-18"},
-  {server:"TR",name:"GOLD5K7Q2XWI",count:3943,limit:1,rs:"2026-06-10",re:"2026-06-11"},
-  {server:"TR",name:"DNMWRZZI6XJ",count:3906,limit:1,rs:"2026-06-20",re:"2026-06-21"},
-  {server:"TR",name:"HUNT4TRPNT26",count:3896,limit:1,rs:"2026-06-21",re:"2026-06-22"},
-  {server:"TR",name:"D2TRPNT2026M",count:3864,limit:1,rs:"2026-06-16",re:"2026-06-17"},
-  {server:"TR",name:"PACEA8M20K55",count:3857,limit:1,rs:"2026-06-06",re:"2026-06-07"},
-  {server:"TR",name:"TRF3K6Q1XWIN",count:3833,limit:1,rs:"2026-06-16",re:"2026-06-17"},
-  {server:"TR",name:"TRP5Q7X2MACE",count:3826,limit:1,rs:"2026-06-05",re:"2026-06-06"},
-  {server:"TR",name:"E2TRPNT2026M",count:3812,limit:1,rs:"2026-06-23",re:"2026-06-24"},
-  {server:"TR",name:"ZEPH5K7Q3XWI",count:3792,limit:1,rs:"2026-06-21",re:"2026-06-22"},
-  {server:"TR",name:"B1TRKNXXO9PL",count:3790,limit:1,rs:"2026-06-01",re:"2026-06-02"},
-  {server:"TR",name:"BOUND8NL6ZST",count:3790,limit:1,rs:"2026-06-20",re:"2026-06-21"},
-  {server:"TR",name:"SUIT8NL5ZSTP",count:3765,limit:1,rs:"2026-06-06",re:"2026-06-07"},
-  {server:"TR",name:"TRP2XT7Q2XWIN",count:3763,limit:1,rs:"2026-06-18",re:"2026-06-19"},
-  {server:"TR",name:"NEBULA9NL7SD",count:3727,limit:1,rs:"2026-06-22",re:"2026-06-23"},
-  {server:"TR",name:"TRM4M9K2QDEV",count:3724,limit:1,rs:"2026-06-25",re:"2026-06-26"},
-  {server:"TR",name:"METEOR7X2M5K",count:3722,limit:1,rs:"2026-06-06",re:"2026-06-07"},
-  {server:"TR",name:"RECO4TRPNT20",count:3701,limit:1,rs:"2026-06-12",re:"2026-06-13"},
-  {server:"TR",name:"CAMP5K7Q2XWI",count:3683,limit:1,rs:"2026-06-12",re:"2026-06-13"},
-  {server:"TR",name:"TRV8M30J66P2",count:3667,limit:1,rs:"2026-06-24",re:"2026-06-25"},
-  {server:"TR",name:"HEAL4KM2MXP7",count:3642,limit:1,rs:"2026-06-14",re:"2026-06-15"},
-  {server:"TR",name:"ROOT2026KMAT",count:3629,limit:1,rs:"2026-06-13",re:"2026-06-14"},
-  {server:"TR",name:"TRQ1X7M2KBEAT",count:3610,limit:1,rs:"2026-06-03",re:"2026-06-04"},
-  {server:"TR",name:"COSWRZZI5XJ",count:3610,limit:1,rs:"2026-06-06",re:"2026-06-07"},
-  {server:"TR",name:"E4TRMAT2026M",count:3596,limit:1,rs:"2026-06-24",re:"2026-06-25"},
-  {server:"TR",name:"VVVIP9NL2ZST",count:3581,limit:1,rs:"2026-06-01",re:"2026-06-02"},
-  {server:"TR",name:"TRF1SISH7KXP5",count:3576,limit:1,rs:"2026-06-03",re:"2026-06-04"},
-  {server:"TR",name:"WILD4TRPNT20",count:3551,limit:1,rs:"2026-06-14",re:"2026-06-15"},
-  {server:"TR",name:"GEAR5KM2MXP8",count:3523,limit:1,rs:"2026-06-20",re:"2026-06-21"},
-  {server:"TR",name:"PETWRZZI5XJ",count:3511,limit:1,rs:"2026-06-13",re:"2026-06-14"},
-  {server:"TR",name:"BRNZ2K5Q7XDE",count:3498,limit:1,rs:"2026-06-10",re:"2026-06-11"},
-  {server:"TR",name:"TRF1K8Q3XWIN",count:3491,limit:1,rs:"2026-06-23",re:"2026-06-24"},
-  {server:"TR",name:"TRF2K5Q7XGD",count:3482,limit:1,rs:"2026-06-05",re:"2026-06-06"},
-  {server:"TR",name:"LANDWRZZI5XJ",count:3463,limit:1,rs:"2026-06-11",re:"2026-06-12"},
-  {server:"TR",name:"PATH8NL5ZSTP",count:3458,limit:1,rs:"2026-06-11",re:"2026-06-12"},
-  {server:"TR",name:"ROYAL5Q2X8MU",count:3434,limit:1,rs:"2026-06-16",re:"2026-06-17"},
-  {server:"TR",name:"X0TRSTARS9PL",count:3420,limit:1,rs:"2026-06-15",re:"2026-06-16"},
-  {server:"TR",name:"TRF4M7K5QGDB",count:3412,limit:1,rs:"2026-06-18",re:"2026-06-19"},
-  {server:"TR",name:"ROYAL8NL4ZSD",count:3408,limit:1,rs:"2026-06-15",re:"2026-06-16"},
-  {server:"TR",name:"FORMWRZZI5XJ",count:3399,limit:1,rs:"2026-06-09",re:"2026-06-10"},
-  {server:"TR",name:"TRF2X8M3KGD5",count:3396,limit:1,rs:"2026-06-19",re:"2026-06-20"},
-  {server:"TR",name:"SITE4KM2MXP7",count:3388,limit:1,rs:"2026-06-11",re:"2026-06-12"},
-  {server:"TR",name:"NEBULA5KM4XP",count:3377,limit:1,rs:"2026-06-22",re:"2026-06-23"},
-  {server:"TR",name:"SONK4M7K3QBE",count:3353,limit:1,rs:"2026-06-20",re:"2026-06-21"},
-  {server:"TR",name:"VVIP4KM2MXP7",count:3350,limit:1,rs:"2026-06-01",re:"2026-06-02"},
-  {server:"TR",name:"VVIP4Q1X7MUB",count:3324,limit:1,rs:"2026-06-02",re:"2026-06-03"},
-  {server:"TR",name:"CURE8NL5ZSTP",count:3322,limit:1,rs:"2026-06-09",re:"2026-06-10"},
-  {server:"TR",name:"TRS1X4M7KGIFT",count:3300,limit:1,rs:"2026-06-19",re:"2026-06-20"},
-  {server:"TR",name:"TRM1X9M2KALCH",count:3296,limit:1,rs:"2026-06-25",re:"2026-06-26"},
-  {server:"TR",name:"OVERA8NL7ZSPD",count:3286,limit:1,rs:"2026-06-27",re:"2026-06-28"},
-  {server:"TR",name:"BEAS5K7Q2XWI",count:3263,limit:1,rs:"2026-06-14",re:"2026-06-15"},
-  {server:"TR",name:"TRP3K6Q1XBEAT",count:3261,limit:1,rs:"2026-06-15",re:"2026-06-16"},
-  {server:"TR",name:"GALE7X3M4KPL",count:3254,limit:1,rs:"2026-06-28",re:"2026-06-29"},
-  {server:"TR",name:"BLASTWRZZI1Y",count:3253,limit:1,rs:"2026-06-28",re:"2026-06-29"},
-  {server:"TR",name:"DRIVE6KM2MXP",count:3237,limit:1,rs:"2026-06-27",re:"2026-06-28"},
-  {server:"TR",name:"TRS4M7K2QGIFT",count:3235,limit:1,rs:"2026-06-05",re:"2026-06-06"},
-  {server:"TR",name:"TRF2MXP7KGD",count:3232,limit:1,rs:"2026-06-05",re:"2026-06-06"},
-  {server:"TR",name:"ROCK1X7M2KBE",count:3213,limit:1,rs:"2026-06-13",re:"2026-06-14"},
-  {server:"TR",name:"TRH3NY2M8XVIP",count:3202,limit:1,rs:"2026-06-24",re:"2026-06-25"},
-  {server:"TR",name:"TRV2K7Q4XBEAT",count:3194,limit:1,rs:"2026-06-22",re:"2026-06-23"},
-  {server:"TR",name:"PLAY2M5K7QBE",count:3192,limit:1,rs:"2026-06-14",re:"2026-06-15"},
-  {server:"TR",name:"NEO4S70K99T3",count:3189,limit:1,rs:"2026-06-29",re:"2026-06-30"},
-  {server:"TR",name:"BAND2M5K7QBO",count:3177,limit:1,rs:"2026-06-07",re:"2026-06-08"},
-  {server:"TR",name:"TRQ7M2K5QBEAT",count:3149,limit:1,rs:"2026-06-01",re:"2026-06-02"},
-  {server:"TR",name:"WEARGIFT2026O",count:3139,limit:1,rs:"2026-06-29",re:"2026-06-30"},
-  {server:"TR",name:"MASK1X7M2KBE",count:3121,limit:1,rs:"2026-06-08",re:"2026-06-09"},
-  {server:"TR",name:"NEBULA8K3Q1XD",count:3116,limit:1,rs:"2026-06-23",re:"2026-06-24"},
-  {server:"TR",name:"TRS3UL7K2QGIFT",count:3112,limit:1,rs:"2026-06-17",re:"2026-06-18"},
-  {server:"TR",name:"MERC1X7M2KBE",count:3074,limit:1,rs:"2026-06-10",re:"2026-06-11"},
-  {server:"TR",name:"TRP1S40I92K31",count:3069,limit:1,rs:"2026-06-18",re:"2026-06-19"},
-  {server:"TR",name:"NEBULA7Q3X4MU",count:3066,limit:1,rs:"2026-06-23",re:"2026-06-24"},
-  {server:"TR",name:"CAVE4Q1X7MUB",count:3063,limit:1,rs:"2026-06-12",re:"2026-06-13"},
-  {server:"TR",name:"FLY4Q1X7MUBJ",count:3001,limit:1,rs:"2026-06-21",re:"2026-06-22"},
-  {server:"TR",name:"BEAM2K5Q8XDE",count:2992,limit:1,rs:"2026-06-21",re:"2026-06-22"},
-  {server:"TR",name:"ROYAL7KM2MXP",count:2985,limit:1,rs:"2026-06-15",re:"2026-06-16"},
-  {server:"TR",name:"VVIP2K5Q7XDEV",count:2966,limit:1,rs:"2026-06-02",re:"2026-06-03"},
-  {server:"TR",name:"ROYAL3K6Q1XD",count:2951,limit:1,rs:"2026-06-16",re:"2026-06-17"},
-  {server:"TR",name:"VEIL2TRNLT6Z",count:2936,limit:1,rs:"2026-06-29",re:"2026-06-30"},
-  {server:"TR",name:"BOND8NL5ZSTP",count:2912,limit:1,rs:"2026-06-13",re:"2026-06-14"},
-  {server:"TR",name:"TRFBERRY8KXP",count:2902,limit:1,rs:"2026-06-24",re:"2026-06-25"},
-  {server:"TR",name:"HYPR4M7K4QBE",count:2880,limit:1,rs:"2026-06-27",re:"2026-06-28"},
-  {server:"TR",name:"TRS2UL8K5QGIFT",count:2878,limit:1,rs:"2026-06-03",re:"2026-06-04"},
-  {server:"TR",name:"BASE4KM2MXP7",count:2870,limit:1,rs:"2026-06-09",re:"2026-06-10"},
-  {server:"TR",name:"TRP3K6Q1XACE",count:2810,limit:1,rs:"2026-06-19",re:"2026-06-20"},
-  {server:"TR",name:"ESSN2K5Q7XAC",count:2742,limit:1,rs:"2026-06-09",re:"2026-06-10"},
-  {server:"TR",name:"TIAR2026KMAT",count:2674,limit:1,rs:"2026-06-08",re:"2026-06-09"},
-  {server:"TR",name:"WALL2M5K7QBE",count:2660,limit:1,rs:"2026-06-11",re:"2026-06-12"},
-  {server:"TR",name:"TRH4K3Q1XITEM",count:2647,limit:1,rs:"2026-06-25",re:"2026-06-26"},
-  {server:"TR",name:"TRF5M8K3QGDB",count:2639,limit:1,rs:"2026-06-19",re:"2026-06-20"},
-  {server:"TR",name:"TRP1NT5Q7XWIN",count:2633,limit:1,rs:"2026-06-04",re:"2026-06-05"},
-  {server:"TR",name:"SHOR2K5Q7XDE",count:2615,limit:1,rs:"2026-06-12",re:"2026-06-13"},
-  {server:"TR",name:"PUSH4M7K4QBO",count:2555,limit:1,rs:"2026-06-28",re:"2026-06-29"},
-  {server:"TR",name:"FLUID2M5K9QBO",count:2542,limit:1,rs:"2026-06-27",re:"2026-06-28"},
-  {server:"TR",name:"GLOWWRZZI9YK",count:2539,limit:1,rs:"2026-06-07",re:"2026-06-08"},
-  {server:"TR",name:"SHAD5K7Q4XWI",count:2525,limit:1,rs:"2026-06-30",re:"2026-07-01"},
-  {server:"TR",name:"TRM2K7Q4XALC",count:2502,limit:1,rs:"2026-06-26",re:"2026-06-27"},
-  {server:"TR",name:"SASH4Q2X8MUB",count:2295,limit:1,rs:"2026-06-30",re:"2026-07-01"},
-  {server:"TR",name:"TRM8X3M4KGO2",count:2283,limit:1,rs:"2026-06-25",re:"2026-06-26"},
-  {server:"TR",name:"PIERORUNRUN",count:2169,limit:1,rs:"2026-06-18",re:"2026-06-30"},
-  {server:"TR",name:"TRP8M30A99X6",count:2094,limit:1,rs:"2026-06-04",re:"2026-06-05"},
-  {server:"TR",name:"TINT2TRNZXXO",count:1961,limit:1,rs:"2026-06-29",re:"2026-06-30"},
-  {server:"TR",name:"CAPE2K6Q1XDE",count:1749,limit:1,rs:"2026-06-30",re:"2026-07-01"},
-  {server:"TR",name:"CARDWRZZI3XJ",count:1089,limit:1,rs:"2026-05-31",re:"2026-06-01"},
-  {server:"TR",name:"COS1S40I88T9",count:1016,limit:1,rs:"2026-05-31",re:"2026-06-01"},
-  {server:"TR",name:"SKIRT1X7M4KB",count:1000,limit:1,rs:"2026-06-30",re:"2026-07-01"},
-  {server:"TR",name:"DASHWRZZI3XJ",count:681,limit:1,rs:"2026-05-31",re:"2026-06-01"},
-  {server:"TR",name:"TRF3K6Q1XGD",count:517,limit:1,rs:"2026-05-31",re:"2026-06-01"},
-  {server:"TR",name:"WELCOMEGIFT",count:207,limit:1,rs:"2026-03-11",re:"2060-01-19"},
-  {server:"TR",name:"WELCOMERUNNER",count:180,limit:1,rs:"2026-03-11",re:"2060-01-19"},
-  {server:"TR",name:"WELCOMERUNNERTOFB",count:169,limit:1,rs:"2026-03-11",re:"2060-01-19"},
-  {server:"TR",name:"TRR715B2W",count:143,limit:1,rs:"2026-05-12",re:"2026-06-30"},
-  {server:"TR",name:"TRS1X4M7KPLUS",count:4,limit:1,rs:"2026-06-18",re:"2026-06-19"},
-  {server:"TR",name:"TRF1X7M2KGD",count:3,limit:1,rs:"2026-06-04",re:"2026-06-05"},
-  {server:"TR",name:"TRS7X2M5KHUB",count:3,limit:1,rs:"2026-06-04",re:"2026-06-05"},
-  {server:"TR",name:"TRH3K6Q1XITEMS",count:3,limit:1,rs:"2026-06-18",re:"2026-06-19"},
-  {server:"TR",name:"ROBE7X2M5KPL",count:2,limit:1,rs:"2026-06-07",re:"2026-06-08"},
-  {server:"TR",name:"D4TRMAT2026M",count:2,limit:1,rs:"2026-06-17",re:"2026-06-18"},
-  {server:"TR",name:"TRFCAKE7KXP9",count:2,limit:1,rs:"2026-06-17",re:"2026-06-18"},
-  {server:"TR",name:"TRM2K7Q4XWIN",count:1,limit:1,rs:"2026-06-26",re:"2026-06-27"},
-  {server:"TR",name:"TRH6Q3X9MVIP",count:1,limit:1,rs:"2026-06-26",re:"2026-06-27"},
-  {server:"TR",name:"TRM6K4Q1XDEV",count:1,limit:1,rs:"2026-06-26",re:"2026-06-27"},
-  {server:"TR",name:"BOLT8Q2X8MIT",count:1,limit:1,rs:"2026-06-28",re:"2026-06-29"},
-  // ── WarZ (4 codes) ──
-  {server:"WarZ",name:"FBWARZZA",count:13467,limit:1,rs:"2026-05-27",re:"2036-05-27"},
-  {server:"WarZ",name:"THEHOFWARZTH",count:12701,limit:1,rs:"2026-05-27",re:"2036-05-27"},
-  {server:"WarZ",name:"WARZINWZA",count:12443,limit:1,rs:"2026-05-27",re:"2036-05-27"},
-  {server:"WarZ",name:"ZELFURXWARZTH",count:7534,limit:1,rs:"2026-06-09",re:"2026-06-17"},
-];
+const ITEMCODE_DATA = []; // ข้อมูลจะดึงจาก n8n (coming soon)
 
 let icSortKey='count', icSortDir=-1;
 let icActiveGame = '';
@@ -2103,6 +2164,16 @@ const SHOP_GAME_CURRENCY = {
   MTH:'Wallet Points', MSEA:'Wallet Points', PCTH:'Wallet Points', PCSEA:'Wallet Points',
   TR:'Dream Point', WarZ:'Gold Point',
 };
+function _currencyAbbr(cur) {
+  if (!cur) return 'GP';
+  const c = cur.toLowerCase();
+  if (c.includes('wallet point')) return 'WP';
+  if (c.includes('dream point'))  return 'DP';
+  if (c.includes('gold point'))   return 'GP';
+  if (c.includes('leaf gem'))     return 'LG';
+  if (c.includes('ark gem'))      return 'AG';
+  return cur;
+}
 
 function _pivotShopRows(raw, catMap) {
   const map = {};
@@ -2110,7 +2181,8 @@ function _pivotShopRows(raw, catMap) {
     const gs = catMap[row.category_id];
     if (!gs) return;
     const key = row.category_id + '|' + row.p;
-    if (!map[key]) map[key] = {g:gs.g, s:gs.s, c:row.c||'', p:row.p||'', n:+(row.n||0)};
+    if (!map[key]) map[key] = {g:gs.g, s:gs.s, c:row.c||'', p:row.p||'', n:+(row.n||0), price:+(row.price||0), cur:row.cur||''};
+    if (+(row.price||0) > 0) map[key].price = +(row.price);
     const cur = (row.cur||'').toLowerCase();
     const amt = +(row.total_spent||0);
     if (cur === 'wallet point') map[key].w = (map[key].w||0) + amt;
@@ -2130,7 +2202,7 @@ function loadShopData() {
   if (btnEl) btnEl.style.display = 'none';
   if (iconEl) iconEl.textContent = '⏳';
 
-  fetch(N8N_SHOP_URL)
+  fetchWithTimeout(N8N_SHOP_URL)
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(res => {
       const raw = Array.isArray(res) ? res : (res.data || []);
@@ -2141,6 +2213,7 @@ function loadShopData() {
       others.forEach(d => SHOP_DATA.push(d));
       rows.forEach(d => SHOP_DATA.push(d));
       shopLoaded = true;
+      _onLoadDone(false);
       updateTabBadges();
       _shopLastUpdated = new Date();
       _updateShopCardTags(['MTH','MSEA','PCTH','PCSEA']);
@@ -2152,8 +2225,10 @@ function loadShopData() {
       renderShop();
     })
     .catch(err => {
+      _onLoadDone(true);
       console.error('Shop load error:', err);
-      if (msgEl) msgEl.textContent = '❌ ดึงข้อมูลไม่สำเร็จ — ' + err.message;
+      const _isTO = err && err.name === 'AbortError';
+      if (msgEl) msgEl.textContent = _isTO ? '❌ หมดเวลา — กรุณาตรวจสอบ VPN Warp Net' : '❌ ดึงข้อมูลไม่สำเร็จ — ' + err.message;
       if (iconEl) iconEl.textContent = '❌';
       if (btnEl) { btnEl.style.display = ''; btnEl.textContent = '🔄 ลองอีกครั้ง'; }
     });
@@ -2170,7 +2245,7 @@ function loadShopTRWarZ(afterLoad) {
   const empDiv = document.getElementById('shop-empty');
   if (empDiv) empDiv.style.display = 'block';
 
-  fetch(N8N_SHOP_TRWARZ_URL)
+  fetchWithTimeout(N8N_SHOP_TRWARZ_URL)
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(res => {
       const raw = Array.isArray(res) ? res : (res.data || []);
@@ -2181,6 +2256,7 @@ function loadShopTRWarZ(afterLoad) {
       others.forEach(d => SHOP_DATA.push(d));
       rows.forEach(d => SHOP_DATA.push(d));
       shopTRWarZLoaded = true;
+      _onLoadDone(false);
       updateTabBadges();
       _shopLastUpdated = new Date();
       _updateShopCardTags(['TR','WarZ']);
@@ -2436,9 +2512,11 @@ function renderShop() {
   const thWP = document.getElementById('sh-col-wp');
   const thLG = document.getElementById('sh-col-lg');
   const thAG = document.getElementById('sh-col-ag');
-  if(thWP) thWP.style.display = hasWP ? '' : 'none';
-  if(thLG) thLG.style.display = hasLG ? '' : 'none';
-  if(thAG) thAG.style.display = hasAG ? '' : 'none';
+  if(thWP) thWP.style.display = 'none';
+  if(thLG) thLG.style.display = 'none';
+  if(thAG) thAG.style.display = 'none';
+  const thPrice = document.getElementById('sh-col-price');
+  if(thPrice) thPrice.style.display = '';
 
   // Sort: by _shopSort state
   sourceData.sort((a,b) => {
@@ -2555,15 +2633,12 @@ function renderShop() {
       const gStyle = GAME_BADGE[d.g] || 'background:var(--surface2);color:var(--muted)';
       const sStyle = SHOP_BADGE[d.s] || 'background:var(--surface2);color:var(--muted)';
       const _med = window._shopMedianSpend || 0;
-      let _cmp = '';
-      if (_med > 0 && (d.w||0) > 0) {
-        const _pctDiff = Math.round(((d.w||0) - _med) / _med * 100);
-        if (_pctDiff > 0) _cmp = `<span style="font-size:.65rem;font-weight:700;color:#4ade80"> ▲+${_pctDiff}%</span>`;
-        else if (_pctDiff < 0) _cmp = `<span style="font-size:.65rem;font-weight:700;color:#f87171"> ▼${_pctDiff}%</span>`;
-      }
-      let wpCell = window._shopHasWP ? `<td style="padding:7px 10px;text-align:right">${d.w?(d.w).toLocaleString():'-'}${_cmp}</td>` : '';
-      let lgCell = window._shopHasLG ? `<td style="padding:7px 10px;text-align:right">${d.lg?(d.lg).toLocaleString():'-'}</td>` : '';
-      let agCell = window._shopHasAG ? `<td style="padding:7px 10px;text-align:right">${d.ag?(d.ag).toLocaleString():'-'}</td>` : '';
+      const _cmp = '';
+      let wpCell = '';
+      let lgCell = '';
+      let agCell = '';
+      const _pUnit = _currencyAbbr(d.cur);
+      let priceCell = `<td style="padding:7px 10px;text-align:right;color:var(--text2)">${d.price?(d.price).toLocaleString()+' '+_pUnit:'-'}</td>`;
       return `<tr>
       <td style="padding:7px 10px">${i+1}</td>
       <td style="padding:7px 10px"><span style="${bb};${gStyle}">${GAME_LABELS[d.g]||d.g}</span></td>
@@ -2571,7 +2646,7 @@ function renderShop() {
       <td style="padding:7px 10px">${d.p}</td>
       <td style="padding:7px 10px;text-align:center"><span style="${bb};${sStyle}">${d.s}</span></td>
       <td style="padding:7px 10px;text-align:right">${(d.n||0).toLocaleString()}${(d.n||0)<10?` <span class="elig-warn-wrap" data-warn="จำนวนผู้ซื้อสินค้าค่อนข้างต่ำ"><span class="elig-warn-icon">⚠️</span></span>`:''}</td>
-      ${wpCell}${lgCell}${agCell}
+      ${wpCell}${lgCell}${agCell}${priceCell}
     </tr>`;
     }).join('');
     const wrap = document.getElementById('shop-load-more-wrap');
@@ -2611,17 +2686,18 @@ function shopLoadMore() {
   tbody.innerHTML = data.slice(0, shown).map((d,i)=>{
     const gStyle = GAME_BADGE[d.g]||'background:var(--surface2);color:var(--muted)';
     const sStyle = SHOP_BADGE[d.s]||'background:var(--surface2);color:var(--muted)';
-    let wpCell = window._shopHasWP ? `<td style="padding:7px 10px;text-align:right">${d.w?(d.w).toLocaleString():'-'}</td>` : '';
-    let lgCell = window._shopHasLG ? `<td style="padding:7px 10px;text-align:right">${d.lg?(d.lg).toLocaleString():'-'}</td>` : '';
-    let agCell = window._shopHasAG ? `<td style="padding:7px 10px;text-align:right">${d.ag?(d.ag).toLocaleString():'-'}</td>` : '';
+    let wpCell = '';
+    let lgCell = '';
+    let agCell = '';
+    let priceCell = `<td style="padding:7px 10px;text-align:right;color:var(--text2)">${d.price?(d.price).toLocaleString()+' GP':'-'}</td>`;
     return `<tr>
     <td style="padding:7px 10px">${i+1}</td>
     <td style="padding:7px 10px"><span style="${bb};${gStyle}">${GAME_LABELS[d.g]||d.g}</span></td>
     <td style="padding:7px 10px;font-size:.8rem;color:var(--text2)">${d.c||''}</td>
     <td style="padding:7px 10px">${d.p}</td>
     <td style="padding:7px 10px;text-align:center"><span style="${bb};${sStyle}">${d.s}</span></td>
-    <td style="padding:7px 10px;text-align:right">${(d.n||0).toLocaleString()}</td>
-    ${wpCell}${lgCell}${agCell}
+    <td style="padding:7px 10px;text-align:right">${(d.n||0).toLocaleString()}${(d.n||0)<10?` <span class="elig-warn-wrap" data-warn="จำนวนผู้ซื้อสินค้าค่อนข้างต่ำ"><span class="elig-warn-icon">⚠️</span></span>`:''}</td>
+    ${wpCell}${lgCell}${agCell}${priceCell}
   </tr>`;
   }).join('');
   const wrap = document.getElementById('shop-load-more-wrap');
@@ -2653,11 +2729,6 @@ function exportPDF() {
 // ── Discord Notify Modal ─────────────────────────────────────────────────
 const DISCORD_TEAMS = [
   { name:'ทีมสีเหลือง', user:'@hazumintt',  color:'#f59e0b' },
-  { name:'ทีมสีฟ้า',    user:'@xx',         color:'#3b82f6' },
-  { name:'ทีมสีม่วง',   user:'@yy',         color:'#a855f7' },
-  { name:'ทีม BD',      user:'@zz',         color:'#22c55e' },
-  { name:'ทีม MKT',     user:'@aaa',        color:'#ec4899' },
-  { name:'ทีม HOF',     user:'@bbb',        color:'#ef4444' },
 ];
 
 (function(){
@@ -2816,6 +2887,43 @@ function closeDiscordModal() {
   document.addEventListener('mouseout', function(e){
     const el = e.target.closest('[data-warn]');
     if (el) tt.style.opacity = '0';
+  });
+})();
+</script>
+<script>
+// ── CAPTCHA Gate Logic ──
+(function(){
+  let _ans = 0;
+  function newQ(){
+    const ops=['+','-','×'];
+    const op=ops[Math.floor(Math.random()*2)]; // only + and -
+    let a=Math.floor(Math.random()*20)+5;
+    let b=Math.floor(Math.random()*10)+1;
+    if(op==='-'&&b>a){let t=a;a=b;b=t;}
+    _ans = op==='+'?a+b:op==='-'?a-b:a*b;
+    document.getElementById('gate-question').textContent = a+' '+op+' '+b+' = ?';
+  }
+  window.gateCheck = function(){
+    const val = parseInt(document.getElementById('gate-input').value,10);
+    const errEl = document.getElementById('gate-error');
+    const inp = document.getElementById('gate-input');
+    if(isNaN(val)){errEl.textContent='กรุณากรอกตัวเลข'; return;}
+    if(val===_ans){
+      const ov=document.getElementById('gate-overlay');
+      ov.classList.add('fade-out');
+      setTimeout(()=>{ov.style.display='none';},520);
+    } else {
+      errEl.textContent='คำตอบไม่ถูกต้อง ลองใหม่อีกครั้ง';
+      inp.classList.add('shake');
+      inp.value='';
+      setTimeout(()=>{ inp.classList.remove('shake'); newQ(); errEl.textContent=''; },380);
+    }
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    newQ();
+    const inp=document.getElementById('gate-input');
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')gateCheck();});
+    inp.focus();
   });
 })();
 </script>
