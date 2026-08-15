@@ -14,6 +14,7 @@
   --text: #2d3561;
   --text2: #6b7aab;
   --text3: #a0aac8;
+  --muted: #6b7aab;
   --shadow: 0 2px 12px rgba(80,100,200,.08);
   --shadow-lg: 0 8px 32px rgba(80,100,200,.13);
   --radius: 16px;
@@ -35,6 +36,7 @@
   --text: #e2eaff;
   --text2: #5d7ab5;
   --text3: #2d4070;
+  --muted: #5d7ab5;
   --shadow: 0 2px 12px rgba(0,0,0,.45);
   --shadow-lg: 0 8px 32px rgba(0,0,0,.6);
 
@@ -440,6 +442,31 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
 .grp-label { font-size:.78em; font-weight:600; color:var(--text2); padding:6px 0 3px; border-top:1px dashed var(--border); margin-top:6px; }
 .grp-label:first-child { border-top:none; margin-top:0; }
 .sub-table { width:100%; border-collapse:collapse; font-size:.82em; }
+/* ── KPI Stats Bar ── */
+.kpi-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+.kpi-chip {
+  display:flex; align-items:center; gap:11px;
+  background:var(--surface); border:1.5px solid var(--border);
+  border-radius:12px; padding:12px 16px;
+  flex:1; min-width:120px; box-shadow:var(--shadow);
+  transition:box-shadow .15s;
+}
+.kpi-chip:hover { box-shadow:var(--shadow-lg); }
+.kpi-chip .kc-em { font-size:1.5rem; line-height:1; flex-shrink:0; }
+.kpi-chip .kc-body { display:flex; flex-direction:column; min-width:0; }
+.kpi-chip .kc-num { font-size:1.25rem; font-weight:700; line-height:1.1; color:var(--text); }
+.kpi-chip .kc-lbl { font-size:.67rem; color:var(--text2); margin-top:2px; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
+.kpi-chip.kc-warn { border-color:rgba(248,113,113,.35); background:rgba(248,113,113,.05); }
+.kpi-chip.kc-warn .kc-num { color:#ef4444; }
+.kpi-chip.kc-ok   { border-color:rgba(34,197,94,.3); }
+.kpi-chip.kc-ok .kc-num { color:#16a34a; }
+.kpi-chip.kc-info { border-color:rgba(96,165,250,.3); }
+.kpi-chip.kc-info .kc-num { color:#3b82f6; }
+[data-theme="dark"] .kpi-chip.kc-warn { background:rgba(239,68,68,.07); }
+[data-theme="dark"] .kpi-chip.kc-ok .kc-num  { color:#4ade80; }
+[data-theme="dark"] .kpi-chip.kc-info .kc-num { color:#60a5fa; }
+[data-theme="dark"] .kpi-chip.kc-warn .kc-num { color:#f87171; }
+
 .gc-tag { display:inline-block; margin-top:8px; font-size:9px; font-weight:600; padding:2px 7px; border-radius:20px; background:rgba(245,158,11,.15); color:#f59e0b; border:1px solid rgba(245,158,11,.3); letter-spacing:.02em; white-space:nowrap; }
 [data-theme="dark"] .gc-tag { background:rgba(245,158,11,.12); color:#fbbf24; border-color:rgba(245,158,11,.25); }
 .gc-tag-live { display:inline-block; margin-top:8px; font-size:9px; font-weight:600; padding:2px 7px; border-radius:20px; background:rgba(34,197,94,.15); color:#16a34a; border:1px solid rgba(34,197,94,.3); letter-spacing:.02em; white-space:nowrap; }
@@ -761,6 +788,9 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
 
 <div class="content" id="tab-event">
 
+  <!-- KPI Stats Bar -->
+  <div class="kpi-bar" id="rd-stats-bar"></div>
+
   <!-- Game Cards -->
   <div class="game-cards">
     <div class="gc gc-mth" onclick="filterGame('Mobile TH')" id="card-mth">
@@ -832,11 +862,11 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
     </div>
     <div class="fg">
       <label>📅 Redeem เริ่มต้น</label>
-      <input type="date" id="fDateStart">
+      <input type="date" id="fDateStart" onclick="try{this.showPicker()}catch(e){}">
     </div>
     <div class="fg">
       <label>📅 Redeem สิ้นสุด</label>
-      <input type="date" id="fDateEnd">
+      <input type="date" id="fDateEnd" onclick="try{this.showPicker()}catch(e){}">
     </div>
     <div class="fg">
       <label>🔍 ค้นหาชื่อ Reward</label>
@@ -895,6 +925,9 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
       </div>
     </div>
   </div>
+  <!-- KPI Stats Bar -->
+  <div class="kpi-bar" id="sh-top-stats"></div>
+
   <!-- Game Cards -->
   <div class="game-cards" id="shop-game-cards">
     <div class="gc gc-mth" onclick="selectShopGame('MTH')" id="shop-card-mth">
@@ -938,7 +971,19 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
   <!-- Summary Cards -->
   <div id="shop-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px"></div>
   <!-- Filters -->
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+  <div class="filter-bar" style="gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px">
+
+    <!-- Game Selector Dropdown -->
+    <select id="sh-game-sel" onchange="onShopGameSelChange(this.value)"
+      style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.85rem;cursor:pointer;font-family:'Mitr',sans-serif;min-width:160px">
+      <option value="">ทุก Game</option>
+      <option value="MTH">Cabal Mobile TH</option>
+      <option value="MSEA">Cabal Mobile SEA</option>
+      <option value="PCTH">Cabal PC TH</option>
+      <option value="PCSEA">Cabal PC SEA</option>
+      <option value="TR">Tales Runner</option>
+      <option value="WarZ">WarZ</option>
+    </select>
 
     <!-- Custom Shop Dropdown -->
     <div id="shop-dd-wrap" style="position:relative;user-select:none">
@@ -979,7 +1024,7 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
     .shop-dd-opt.active,.month-dd-opt.active{background:rgba(59,130,246,.18);color:#60a5fa;font-weight:600}
   </style>
   <!-- Table -->
-  <div style="overflow-x:auto">
+  <div class="table-wrap">
     <table style="width:100%;border-collapse:collapse;font-size:.85rem">
       <thead>
         <tr id="shop-thead-row" style="background:var(--header-bg);color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em">
@@ -1073,11 +1118,11 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
     </div>
     <div class="fg">
       <label>📅 Redeem เริ่มต้น</label>
-      <input type="date" id="ic-fDateStart">
+      <input type="date" id="ic-fDateStart" onclick="try{this.showPicker()}catch(e){}">
     </div>
     <div class="fg">
       <label>📅 Redeem สิ้นสุด</label>
-      <input type="date" id="ic-fDateEnd">
+      <input type="date" id="ic-fDateEnd" onclick="try{this.showPicker()}catch(e){}">
     </div>
     <div class="fg">
       <label>🔍 ค้นหาชื่อ Itemcode</label>
@@ -1225,6 +1270,21 @@ let visibleCount = PAGE_SIZE;
 let _lastFiltered = [];
 
 // ── n8n Live Data ─────────────────────────────────────────────────────
+// ── Cache helpers (sessionStorage, 15-min TTL) ────────────────────────────
+const _CACHE_TTL = 15 * 60 * 1000;
+function _cacheGet(k) {
+  try {
+    const raw = sessionStorage.getItem('rd_' + k);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (Date.now() - obj.ts > _CACHE_TTL) { sessionStorage.removeItem('rd_' + k); return null; }
+    return obj.v;
+  } catch(e) { return null; }
+}
+function _cacheSet(k, v) {
+  try { sessionStorage.setItem('rd_' + k, JSON.stringify({ ts: Date.now(), v })); } catch(e) {}
+}
+
 const N8N_BASE  = 'https://n8n-crazysprout.exservice.io/webhook/redeem-game';
 const N8N_BASE2 = 'https://n8n-crazysprout.exservice.io/webhook/redeem-game-2';
 const N8N_GAMES = {
@@ -1236,29 +1296,25 @@ const N8N_GAMES = {
   'WarZ':       { url: `${N8N_BASE2}?game=warz`, loaded: false },
 };
 
-// Load all 6 games sequentially with progress feedback
+// Load all 6 games in PARALLEL
 function loadAllGames() {
   const btn = document.getElementById('emp-load-btn');
-  const prog = document.getElementById('emp-progress');
-  const msgEl = document.getElementById('emp-msg');
   if (btn) btn.style.display = 'none';
-  // hide empty state, show progress in tbody
   const empDiv = document.getElementById('emp');
   if (empDiv) empDiv.style.display = 'none';
+  const tb = document.getElementById('tb');
+  if (tb) tb.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted)">⏳ กำลังโหลดข้อมูลทุกเกม...</td></tr>`;
   const games = Object.keys(N8N_GAMES);
-  let idx = 0;
-  function next() {
-    if (idx >= games.length) {
-      maxCount = DATA.length ? Math.max(...DATA.map(d => d.count)) : 1;
-      render();
-      return;
-    }
-    const srv = games[idx++];
-    const tb = document.getElementById('tb');
-    if (tb) tb.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted)">⏳ กำลังโหลด <strong>${srv}</strong>… (${idx}/${games.length})</td></tr>`;
-    loadGameFromN8N(srv, next);
-  }
-  next();
+  let done = 0;
+  games.forEach(srv => {
+    loadGameFromN8N(srv, () => {
+      done++;
+      if (done === games.length) {
+        maxCount = DATA.length ? Math.max(...DATA.map(d => d.count)) : 1;
+        render();
+      }
+    });
+  });
 }
 
 function updateGenTime() {
@@ -1271,45 +1327,56 @@ function updateGenTime() {
 }
 updateGenTime(); // ตั้งค่าทันทีที่ page โหลด
 
+function _applyGameData(server, res) {
+  const _cutoff = new Date();
+  _cutoff.setMonth(_cutoff.getMonth() - 2);
+  _cutoff.setHours(0, 0, 0, 0);
+  const _cutoffStr = _cutoff.toISOString().slice(0, 10);
+  const _filtered = (res.data || []).filter(r => (!r.rs || r.rs >= _cutoffStr) && !/test|เซ็ตผิด|ทำผิด|ไม่ใช้แล้ว/i.test(r.name || ''));
+  const others = DATA.filter(d => d.server !== server);
+  DATA.length = 0;
+  others.forEach(d => DATA.push(d));
+  _filtered.forEach(d => DATA.push(d));
+  Object.assign(REWARD_DETAILS, res.reward_details || {});
+  N8N_GAMES[server].loaded = true;
+  updateTabBadges();
+  updateRdStatsBar();
+  const slugMap = { 'Mobile TH':'mth', 'Mobile SEA':'msea', 'PC TH':'pcth', 'PC SEA':'pcsea', 'TR':'tr', 'WarZ':'warz' };
+  const slug = slugMap[server];
+  if (slug) {
+    const cnt = DATA.filter(d => d.server === server).length;
+    const el = document.getElementById('gc-sub-' + slug);
+    if (el) el.textContent = cnt + ' rewards';
+    const tEl = document.getElementById('gc-time-' + slug);
+    if (tEl) tEl.textContent = 'อัปเดต ' + new Date().toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'});
+  }
+  updateGenTime();
+}
+
 function loadGameFromN8N(server, callback) {
   const cfg = N8N_GAMES[server];
   if (!cfg) { callback(); return; }
+
+  // ── เช็ค cache ก่อน ──────────────────────────────────────────────────
+  const _cached = _cacheGet('game_' + server);
+  if (_cached) {
+    _applyGameData(server, _cached);
+    _onLoadDone(false);
+    callback();
+    return;
+  }
+
   const tbody = document.getElementById('tb');
+  const emp = document.getElementById('emp');
+  if (emp) emp.style.display = 'none';
   if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--muted)">⏳ กำลังโหลดข้อมูล ${server} จาก n8n...</td></tr>`;
   fetchWithTimeout(cfg.url)
     .then(r => r.json())
     .then(res => {
       if (!res.ok || !res.data) throw new Error('bad response');
-      // กรองเฉพาะ event ที่ระยะเวลา redeem เริ่มต้นภายใน 2 เดือนย้อนหลังจากวันที่ดึงข้อมูล
-      const _cutoff = new Date();
-      _cutoff.setMonth(_cutoff.getMonth() - 2);
-      _cutoff.setHours(0, 0, 0, 0);
-      const _cutoffStr = _cutoff.toISOString().slice(0, 10);
-      const _filtered = (res.data || []).filter(r => (!r.rs || r.rs >= _cutoffStr) && !/test/i.test(r.name || ''));
-      const others = DATA.filter(d => d.server !== server);
-      DATA.length = 0;
-      others.forEach(d => DATA.push(d));
-      _filtered.forEach(d => DATA.push(d));
-      Object.assign(REWARD_DETAILS, res.reward_details || {});
+      _cacheSet('game_' + server, res); // บันทึก cache
+      _applyGameData(server, res);
       _onLoadDone(false);
-      cfg.loaded = true;
-      updateTabBadges();
-      // อัปเดตตัวเลขบน game card
-      const slugMap = { 'Mobile TH':'mth', 'Mobile SEA':'msea', 'PC TH':'pcth', 'PC SEA':'pcsea', 'TR':'tr', 'WarZ':'warz' };
-      const slug = slugMap[server];
-      if (slug) {
-        const cnt = DATA.filter(d => d.server === server).length;
-        const el = document.getElementById('gc-sub-' + slug);
-        if (el) el.textContent = cnt + ' rewards';
-        // อัปเดต timestamp บน card
-        const tEl = document.getElementById('gc-time-' + slug);
-        if (tEl) {
-          const _now = new Date();
-          tEl.textContent = 'อัปเดต ' + _now.toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'});
-        }
-      }
-      // อัปเดตวันเวลาดึงข้อมูล
-      updateGenTime();
       callback();
     })
     .catch(err => {
@@ -1317,7 +1384,7 @@ function loadGameFromN8N(server, callback) {
       console.error(`n8n fetch error (${server}):`, err);
       const _isTimeout = err && err.name === 'AbortError';
       if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:#ef4444">❌ ${_isTimeout ? 'หมดเวลา — กรุณาตรวจสอบ VPN Warp Net' : 'โหลดข้อมูล '+server+' ไม่สำเร็จ'}</td></tr>`;
-      cfg.loaded = true;
+      cfg.loaded = false;
       setTimeout(callback, 1500);
     });
 }
@@ -1456,7 +1523,7 @@ function eligCell(r) {
     ? `<span class="elig-warn-wrap" data-warn="ยอดผู้รับต่ำกว่า 60% ของผู้มีสิทธิ์ (${pct}%) — อาจมีผู้ยังไม่ได้กดรับ กรุณาติดต่อทีมสีเหลืองเพื่อตรวจสอบเพิ่มเติม"><span class="elig-warn-icon">⚠️</span></span>`
     : '';
   const safeName = (r.name||'').replace(/"/g,'&quot;');
-  const discordBtn = pct < 60 && eligible > 0
+  const discordBtn = pct < 60 && eligible > 0 && !isUpcoming(r.rs)
     ? `<div><button class="discord-notify-btn"
         data-name="${safeName}"
         data-server="${r.server||''}"
@@ -1532,6 +1599,49 @@ function isUpcoming(rs) {
   return start > TODAY;
 }
 
+// ── KPI Stats Bars ──────────────────────────────────────────────────
+function updateRdStatsBar() {
+  const el = document.getElementById('rd-stats-bar');
+  if (!el) return;
+  const total    = DATA.length;
+  const active   = DATA.filter(r => !isExpired(r.re) && !isUpcoming(r.rs)).length;
+  const upcoming = DATA.filter(r => isUpcoming(r.rs)).length;
+  const lowRd    = DATA.filter(r => {
+    if (isUpcoming(r.rs)) return false;
+    let eligible = r.eligible, redeemed = r.redeemed_players;
+    if (eligible == null && r.event_id && REWARD_DETAILS[r.event_id]) {
+      const rws = REWARD_DETAILS[r.event_id].rewards;
+      eligible = rws.reduce((s,rw)=>s+rw.eligible,0);
+      redeemed = rws.reduce((s,rw)=>s+rw.redeemed,0);
+    }
+    return eligible > 0 && (redeemed / eligible) < 0.6;
+  }).length;
+  const chip = (em, num, lbl, cls='') =>
+    `<div class="kpi-chip ${cls}"><div class="kc-em">${em}</div><div class="kc-body"><div class="kc-num">${num}</div><div class="kc-lbl">${lbl}</div></div></div>`;
+  el.innerHTML =
+    chip('🎯', total||'—', 'กิจกรรมทั้งหมด') +
+    chip('✅', active||'0', 'รับได้อยู่', 'kc-ok') +
+    chip('🕐', upcoming||'0', 'ยังไม่ถึงเวลา', upcoming>0?'kc-info':'') +
+    chip('⚠️', lowRd||'0', 'Redeem < 60%', lowRd>0?'kc-warn':'kc-ok');
+}
+
+function updateShTopStats() {
+  const el = document.getElementById('sh-top-stats');
+  if (!el) return;
+  if (!SHOP_DATA.length && !shopLoaded && !shopTRWarZLoaded) { el.innerHTML = ''; return; }
+  const packs  = new Set(SHOP_DATA.map(d=>d.g+'|'+d.p)).size;
+  const spend  = SHOP_DATA.reduce((s,d)=>s+(d.w||0),0);
+  const orders = SHOP_DATA.reduce((s,d)=>s+(d.n||0),0);
+  const low    = SHOP_DATA.filter(d=>(d.n||0)<10).length;
+  const chip = (em, num, lbl, cls='') =>
+    `<div class="kpi-chip ${cls}"><div class="kc-em">${em}</div><div class="kc-body"><div class="kc-num">${num}</div><div class="kc-lbl">${lbl}</div></div></div>`;
+  el.innerHTML =
+    chip('📦', packs?packs.toLocaleString():'—', 'Pack ทั้งหมด') +
+    chip('🛒', orders?orders.toLocaleString():'—', 'ยอดซื้อรวม') +
+    chip('💰', spend?spend.toLocaleString():'—', 'Total Spend', 'kc-info') +
+    chip('⚠️', low||'0', 'ซื้อน้อย (<10 ครั้ง)', low>0?'kc-warn':'kc-ok');
+}
+
 function render() {
   const srv = document.getElementById('fSrv').value;
   const rwd = document.getElementById('fRwd').value;
@@ -1588,6 +1698,7 @@ function render() {
   });
   document.getElementById('btnLoadMore').style.display='';
   renderRows();
+  updateRdStatsBar();
 }
 
 // Sort on header click
@@ -1736,136 +1847,149 @@ function renderOverview() {
   const el = document.getElementById('overview-content');
   if (!el) return;
 
-  const GAMES = ['Mobile TH','Mobile SEA','PC TH','PC SEA','TR','WarZ'];
-  const GAME_SLUG = {'Mobile TH':'MTH','Mobile SEA':'MSEA','PC TH':'PCTH','PC SEA':'PCSEA','TR':'TR','WarZ':'WarZ'};
-  const GAME_EMOJI = {'Mobile TH':'📱','Mobile SEA':'🌏','PC TH':'🖥️','PC SEA':'🌐','TR':'🏃','WarZ':'🧟'};
-  const GAME_CSS = {'Mobile TH':'gc-mth','Mobile SEA':'gc-msea','PC TH':'gc-pcth','PC SEA':'gc-pcsea','TR':'gc-tr','WarZ':'gc-warz'};
+  const GAMES    = ['Mobile TH','Mobile SEA','PC TH','PC SEA','TR','WarZ'];
+  const GAME_SLUG= {'Mobile TH':'MTH','Mobile SEA':'MSEA','PC TH':'PCTH','PC SEA':'PCSEA','TR':'TR','WarZ':'WarZ'};
+  const GAME_EMOJI={'Mobile TH':'📱','Mobile SEA':'🌏','PC TH':'🖥️','PC SEA':'🌐','TR':'🏃','WarZ':'🧟'};
+  const GAME_CSS ={'Mobile TH':'gc-mth','Mobile SEA':'gc-msea','PC TH':'gc-pcth','PC SEA':'gc-pcsea','TR':'gc-tr','WarZ':'gc-warz'};
+  const isCabal  = g => ['Mobile TH','Mobile SEA','PC TH','PC SEA'].includes(g);
+  const isTRWarZ = g => ['TR','WarZ'].includes(g);
 
-  // ── kick off parallel loads for anything not yet fetched ──
+  // ── parallel silent loads ────────────────────────────────────────────
   GAMES.forEach(g => {
     const cfg = N8N_GAMES[g];
-    // If Redeem tab loaded this game successfully, clear any stale Overview failure flag
     if (cfg && cfg.loaded) window._ovFailed.delete('r:'+g);
     if (cfg && !cfg.loaded && !window._ovLoading.has('r:'+g) && !window._ovFailed.has('r:'+g)) {
       window._ovLoading.add('r:'+g);
-      _fetchGameDataSilent(g).then(() => {
-        window._ovLoading.delete('r:'+g);
-        renderOverview();
-      });
+      _fetchGameDataSilent(g).then(() => { window._ovLoading.delete('r:'+g); renderOverview(); });
     }
   });
   if (!shopLoaded && !window._ovLoading.has('shop-cabal')) {
     window._ovLoading.add('shop-cabal');
-    _fetchShopSilent().then(() => {
-      window._ovLoading.delete('shop-cabal');
-      renderOverview();
-    });
+    _fetchShopSilent().then(() => { window._ovLoading.delete('shop-cabal'); renderOverview(); });
   }
   if (!shopTRWarZLoaded && !window._ovLoading.has('shop-trwarz')) {
     window._ovLoading.add('shop-trwarz');
-    _fetchShopTRWarZSilent().then(() => {
-      window._ovLoading.delete('shop-trwarz');
-      renderOverview();
-    });
+    _fetchShopTRWarZSilent().then(() => { window._ovLoading.delete('shop-trwarz'); renderOverview(); });
   }
 
-  // ── Redeem summary per server ──
-  const redeemByServer = {};
-  GAMES.forEach(g => { redeemByServer[g] = {total:0, warn:0}; });
+  // ── aggregate Redeem per game ────────────────────────────────────────
+  const rdByGame = {};
+  GAMES.forEach(g => { rdByGame[g] = { total:0, warn:0, upcoming:0 }; });
   DATA.forEach(r => {
-    const s = r.server;
-    if (!redeemByServer[s]) return;
-    redeemByServer[s].total++;
+    const s = r.server; if (!rdByGame[s]) return;
+    rdByGame[s].total++;
+    if (isUpcoming(r.rs)) { rdByGame[s].upcoming++; return; }
     let eligible = r.eligible, redeemed = r.redeemed_players;
     if (eligible == null && r.event_id && REWARD_DETAILS[r.event_id]) {
       const rws = REWARD_DETAILS[r.event_id].rewards;
       eligible = rws.reduce((x,rw)=>x+rw.eligible,0);
       redeemed = rws.reduce((x,rw)=>x+rw.redeemed,0);
     }
-    if (eligible > 0 && redeemed / eligible < 0.6) redeemByServer[s].warn++;
+    if (eligible > 0 && redeemed / eligible < 0.6) rdByGame[s].warn++;
   });
 
-  // ── Shop summary per game ──
-  const shopByGame = {};
-  GAMES.forEach(g => { shopByGame[g] = {spend:0, warnProd:0}; });
+  // ── aggregate Shop per game ──────────────────────────────────────────
+  const shByGame = {};
+  GAMES.forEach(g => { shByGame[g] = { spend:0, warnProd:0 }; });
   SHOP_DATA.forEach(d => {
-    const slug = d.g;
-    const srv = Object.keys(GAME_SLUG).find(k => GAME_SLUG[k] === slug);
-    if (!srv || !shopByGame[srv]) return;
-    shopByGame[srv].spend += (d.w||0);
-    if ((d.n||0) < 10) shopByGame[srv].warnProd++;
+    const srv = Object.keys(GAME_SLUG).find(k => GAME_SLUG[k] === d.g);
+    if (!srv) return;
+    shByGame[srv].spend += (d.w||0);
+    if ((d.n||0) < 10) shByGame[srv].warnProd++;
   });
 
-  const totalRedeemWarn = Object.values(redeemByServer).reduce((s,v)=>s+v.warn,0);
-  const totalShopWarn   = Object.values(shopByGame).reduce((s,v)=>s+v.warnProd,0);
-  const totalEvents     = DATA.length;
-  const totalSpend      = SHOP_DATA.reduce((s,d)=>s+(d.w||0),0);
-  const loadingCount    = window._ovLoading.size;
+  // ── top-line KPIs ────────────────────────────────────────────────────
+  const totalEvents   = DATA.length;
+  const totalRdWarn   = Object.values(rdByGame).reduce((s,v)=>s+v.warn,0);
+  const totalSpend    = SHOP_DATA.reduce((s,d)=>s+(d.w||0),0);
+  const totalShWarn   = Object.values(shByGame).reduce((s,v)=>s+v.warnProd,0);
+  const loadingCount  = window._ovLoading.size;
 
-  const bb = (n,label,color) => `<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:14px 20px;text-align:center">
-    <div style="font-size:1.6rem;font-weight:700;color:${color}">${n}</div>
-    <div style="font-size:.75rem;color:var(--muted);margin-top:2px">${label}</div>
-  </div>`;
+  const kpiCard = (icon, value, label, color, border) => `
+    <div style="background:var(--surface);border:1.5px solid ${border||'var(--border)'};border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px">
+      <div style="font-size:1.8rem;line-height:1">${icon}</div>
+      <div>
+        <div style="font-size:1.5rem;font-weight:700;color:${color};line-height:1.1">${value}</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:3px">${label}</div>
+      </div>
+    </div>`;
 
-  const isCabal  = g => ['Mobile TH','Mobile SEA','PC TH','PC SEA'].includes(g);
-  const isTRWarZ = g => ['TR','WarZ'].includes(g);
-
+  // ── per-game cards ───────────────────────────────────────────────────
   const gameCards = GAMES.map(g => {
-    const rd  = redeemByServer[g];
-    const sh  = shopByGame[g];
-    const cfg = N8N_GAMES[g];
-    const rdLoading  = window._ovLoading.has('r:'+g);
-    const shLoading  = (isCabal(g) && window._ovLoading.has('shop-cabal')) ||
-                       (isTRWarZ(g) && window._ovLoading.has('shop-trwarz'));
-    const rdLoaded   = !!cfg?.loaded;
-    const shLoaded   = isCabal(g) ? shopLoaded : shopTRWarZLoaded;
+    const rd = rdByGame[g], sh = shByGame[g], cfg = N8N_GAMES[g];
+    const rdLoading = window._ovLoading.has('r:'+g);
+    const shLoading = (isCabal(g) && window._ovLoading.has('shop-cabal')) || (isTRWarZ(g) && window._ovLoading.has('shop-trwarz'));
+    const rdLoaded  = !!cfg?.loaded;
+    const shLoaded  = isCabal(g) ? shopLoaded : shopTRWarZLoaded;
 
-    const rdCell = rdLoading
-      ? `<div style="color:var(--muted);font-size:.8rem">⏳</div>`
-      : `<div style="font-weight:700;color:var(--text)">${rd.total||'—'}</div>
-         ${rd.warn>0?`<div style="color:#f87171;font-size:.65rem">⚠️ ${rd.warn} ต่ำกว่า 60%</div>`:''}`;
+    const row = (label, val, color) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <span style="font-size:.72rem;color:var(--muted)">${label}</span>
+        <span style="font-size:.82rem;font-weight:600;color:${color||'var(--text)'}">${val}</span>
+      </div>`;
 
-    const shCell = shLoading
-      ? `<div style="color:var(--muted);font-size:.8rem">⏳</div>`
-      : `<div style="font-weight:700;color:var(--text)">${sh.spend>0?sh.spend.toLocaleString():'—'}</div>
-         ${sh.warnProd>0?`<div style="color:#f87171;font-size:.65rem">⚠️ ${sh.warnProd} สินค้า</div>`:''}`;
+    const rdSection = rdLoading
+      ? row('Redeem', '⏳', 'var(--muted)')
+      : [
+          row('กิจกรรม', rd.total||'—', 'var(--text)'),
+          rd.warn>0     ? row('⚠️ ต่ำกว่า 60%', rd.warn, '#f87171') : '',
+          rd.upcoming>0 ? row('🕐 ยังไม่เริ่ม', rd.upcoming, '#f59e0b') : '',
+        ].join('');
 
-    const tagHtml = (rdLoading || shLoading)
-      ? `<div class="gc-tag" style="margin-top:8px">⏳ กำลังโหลด...</div>`
-      : (rdLoaded || shLoaded)
-        ? `<div class="gc-tag-live" style="margin-top:8px">✅ มีข้อมูล</div>`
-        : `<div class="gc-tag" style="margin-top:8px">⏳ ยังไม่โหลด</div>`;
+    const shSection = shLoading
+      ? row('Shop Spend', '⏳', 'var(--muted)')
+      : [
+          row('Shop Spend', sh.spend>0 ? sh.spend.toLocaleString() : '—', '#60a5fa'),
+          sh.warnProd>0 ? row('⚠️ สินค้าซื้อน้อย', sh.warnProd+' รายการ', '#fbbf24') : '',
+        ].join('');
 
-    return `<div class="gc ${GAME_CSS[g]}" style="cursor:default">
-      <div class="gc-icon">${GAME_EMOJI[g]}</div>
-      <div class="gc-name">${g}</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:.78rem">
-        <div style="background:rgba(0,0,0,.2);border-radius:6px;padding:6px 8px">
-          <div style="color:var(--muted);font-size:.65rem;margin-bottom:2px">EVENTS</div>
-          ${rdCell}
+    const allLoaded = rdLoaded && shLoaded;
+    const anyLoading = rdLoading || shLoading;
+    const statusDot = anyLoading
+      ? `<span style="font-size:.85rem;animation:spin 1.2s linear infinite;display:inline-block">⏳</span>`
+      : allLoaded
+        ? `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px"></span>พร้อม`
+        : `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#6b7280;margin-right:5px"></span>ยังไม่โหลด`;
+
+    return `<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:1.2rem">${GAME_EMOJI[g]}</span>
+          <span style="font-weight:700;font-size:.88rem;color:var(--text)">${g}</span>
         </div>
-        <div style="background:rgba(0,0,0,.2);border-radius:6px;padding:6px 8px">
-          <div style="color:var(--muted);font-size:.65rem;margin-bottom:2px">SPEND</div>
-          ${shCell}
+        <div style="font-size:.65rem;color:var(--muted);display:flex;align-items:center">${statusDot}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <div style="font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:4px;text-transform:uppercase">Redeem</div>
+          ${rdSection}
+        </div>
+        <div>
+          <div style="font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:4px;text-transform:uppercase">Shop</div>
+          ${shSection}
         </div>
       </div>
-      ${tagHtml}
     </div>`;
   }).join('');
 
   const loadingBar = loadingCount > 0
-    ? `<div style="text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:12px;padding:8px;background:var(--surface);border-radius:8px;border:1px solid var(--border)">⏳ กำลังดึงข้อมูล ${loadingCount} รายการแบบ parallel...</div>`
+    ? `<div style="font-size:.78rem;color:var(--muted);margin-bottom:16px;padding:8px 14px;background:var(--surface);border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;gap:8px">
+        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;animation:pulse 1.2s infinite"></span>
+        กำลังดึงข้อมูล ${loadingCount} รายการ...
+      </div>`
     : '';
 
   el.innerHTML = `
     ${loadingBar}
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px">
-      ${bb(totalEvents||'—','กิจกรรมทั้งหมด','var(--text)')}
-      ${bb(totalRedeemWarn,'⚠️ Redeem ต่ำกว่า 60%','#f87171')}
-      ${bb(totalSpend>0?totalSpend.toLocaleString():'—','Shop Spend รวม (WP/DP/GP)','#60a5fa')}
-      ${bb(totalShopWarn,'⚠️ สินค้าซื้อน้อย (<10 ครั้ง)','#fbbf24')}
+      ${kpiCard('🎯', totalEvents||'—', 'กิจกรรมทั้งหมด', 'var(--text)')}
+      ${kpiCard('⚠️', totalRdWarn||'0', 'Redeem ต่ำกว่า 60%', totalRdWarn>0?'#f87171':'#22c55e', totalRdWarn>0?'rgba(248,113,113,.3)':'')}
+      ${kpiCard('💰', totalSpend>0?totalSpend.toLocaleString():'—', 'Shop Spend รวม', '#60a5fa')}
+      ${kpiCard('🛒', totalShWarn||'0', 'สินค้าซื้อน้อย (<10)', totalShWarn>0?'#fbbf24':'#22c55e', totalShWarn>0?'rgba(251,191,36,.25)':'')}
     </div>
-    <div class="game-cards">${gameCards}</div>`;
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      ${gameCards}
+    </div>`;
 }
 
 // ══ Tab Badges ══
@@ -2408,10 +2532,28 @@ function selectGameDd(el) {
   renderShop();
 }
 
+function onShopGameSelChange(val) {
+  const sel = document.getElementById('sh-game-sel');
+  if (val === _gameVal) return; // no change
+  if (!val) {
+    // deselect all cards
+    _gameVal = '';
+    document.querySelectorAll('#shop-game-cards .gc').forEach(c => c.classList.remove('active'));
+    const wpCol = document.getElementById('sh-col-wp');
+    if (wpCol) wpCol.textContent = 'Wallet Points';
+    updateShopDropdown('');
+    renderShop();
+  } else {
+    selectShopGame(val);
+  }
+}
+
 function selectShopGame(g) {
   // Toggle: click active card again to deselect
+  const shSel = document.getElementById('sh-game-sel');
   if (_gameVal === g) {
     _gameVal = '';
+    if (shSel) shSel.value = '';
     document.querySelectorAll('#shop-game-cards .gc').forEach(c => c.classList.remove('active'));
     const wpCol = document.getElementById('sh-col-wp');
     if (wpCol) wpCol.textContent = 'Wallet Points';
@@ -2420,6 +2562,7 @@ function selectShopGame(g) {
     return;
   }
   _gameVal = g;
+  if (shSel) shSel.value = g;
   // Highlight selected card
   document.querySelectorAll('#shop-game-cards .gc').forEach(c => c.classList.remove('active'));
   const cardMap = {MTH:'shop-card-mth', MSEA:'shop-card-msea', PCTH:'shop-card-pcth', PCSEA:'shop-card-pcsea', TR:'shop-card-tr', WarZ:'shop-card-warz'};
@@ -2549,6 +2692,7 @@ function renderShop() {
       ${currCard}
     `;
   }
+  updateShTopStats();
 
   const tbody = document.getElementById('shop-tbody');
   if(!tbody) return;
@@ -2893,6 +3037,36 @@ function closeDiscordModal() {
 <script>
 // ── CAPTCHA Gate Logic ──
 (function(){
+  const CAPTCHA_KEY = 'captcha_passed_at';
+  const CAPTCHA_TTL = 30 * 60 * 1000; // 30 นาที
+
+  function isAlreadyPassed() {
+    try {
+      const ts = sessionStorage.getItem(CAPTCHA_KEY);
+      return ts && (Date.now() - parseInt(ts, 10)) < CAPTCHA_TTL;
+    } catch(e) { return false; }
+  }
+
+  function markPassed() {
+    try { sessionStorage.setItem(CAPTCHA_KEY, Date.now().toString()); } catch(e) {}
+    // Preload ทุกเกม background ทันที
+    setTimeout(() => {
+      Object.entries(N8N_GAMES).forEach(([srv, cfg]) => {
+        if (_cacheGet('game_' + srv)) return; // มี cache แล้ว ข้ามได้เลย
+        fetchSilent(cfg.url).then(r => r.json()).then(res => {
+          if (res.ok && res.data) _cacheSet('game_' + srv, res);
+        }).catch(() => {});
+      });
+    }, 500);
+  }
+
+  function dismissOverlay() {
+    const ov = document.getElementById('gate-overlay');
+    if (!ov) return;
+    ov.classList.add('fade-out');
+    setTimeout(() => { ov.style.display = 'none'; }, 520);
+  }
+
   let _ans = 0;
   function newQ(){
     const ops=['+','-','×'];
@@ -2909,9 +3083,8 @@ function closeDiscordModal() {
     const inp = document.getElementById('gate-input');
     if(isNaN(val)){errEl.textContent='กรุณากรอกตัวเลข'; return;}
     if(val===_ans){
-      const ov=document.getElementById('gate-overlay');
-      ov.classList.add('fade-out');
-      setTimeout(()=>{ov.style.display='none';},520);
+      markPassed();
+      dismissOverlay();
     } else {
       errEl.textContent='คำตอบไม่ถูกต้อง ลองใหม่อีกครั้ง';
       inp.classList.add('shake');
@@ -2920,6 +3093,12 @@ function closeDiscordModal() {
     }
   };
   document.addEventListener('DOMContentLoaded',function(){
+    if(isAlreadyPassed()){
+      // ผ่าน CAPTCHA ไปแล้วใน 30 นาทีนี้ — ซ่อน overlay เลย
+      const ov = document.getElementById('gate-overlay');
+      if(ov) ov.style.display = 'none';
+      return;
+    }
     newQ();
     const inp=document.getElementById('gate-input');
     inp.addEventListener('keydown',function(e){if(e.key==='Enter')gateCheck();});
