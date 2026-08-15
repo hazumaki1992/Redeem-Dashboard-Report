@@ -289,6 +289,18 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
 }
 .discord-notify-btn:hover { background:#5865f2; color:#fff; opacity:1; }
 .discord-notify-btn .dc-icon { font-size:.8rem; line-height:1; }
+.dc-sent-tag {
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:.68rem; font-weight:600;
+  padding:3px 9px; border-radius:20px;
+  border:1px solid rgba(34,197,94,.4); color:#16a34a;
+  background:rgba(34,197,94,.1); white-space:nowrap;
+}
+[data-theme="dark"] .dc-sent-tag { color:#4ade80; border-color:rgba(74,222,128,.3); background:rgba(74,222,128,.08); }
+.discord-notify-btn.dc-resend {
+  font-size:.65rem; padding:2px 8px; opacity:.75;
+}
+.discord-notify-btn.dc-resend:hover { opacity:1; }
 
 /* ── Discord Notify Modal ── */
 #discord-modal-overlay {
@@ -2874,6 +2886,15 @@ function exportPDF() {
 const DISCORD_TEAMS = [
   { name:'ทีมสีเหลือง', user:'@hazumintt',  color:'#f59e0b' },
 ];
+const DISCORD_COOLDOWN = 5 * 60 * 1000; // 5 นาที
+const _dmSentLog = new Map(); // key -> { ts, teams[] }
+
+function _dmKey(name, server) { return name + '__' + server; }
+function _isDmSent(name, server) {
+  const e = _dmSentLog.get(_dmKey(name, server));
+  return e && (Date.now() - e.ts) < DISCORD_COOLDOWN;
+}
+function _dmSentEntry(name, server) { return _dmSentLog.get(_dmKey(name, server)); }
 
 (function(){
   // inject modal HTML
@@ -2892,6 +2913,9 @@ const DISCORD_TEAMS = [
       <div class="dm-body">
         <div class="dm-body-label">แจ้งเตือนให้</div>
         <div class="dm-team-list" id="dm-team-list"></div>
+        <div id="dm-cooldown-warn" style="display:none;margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:#f59e0b;font-size:.78rem"></div>
+        <div class="dm-body-label" style="margin-top:14px">ตัวอย่างข้อความที่จะส่ง</div>
+        <div id="dm-preview" style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:.8rem;line-height:1.7;color:var(--text);font-family:monospace;white-space:pre-wrap;word-break:break-word"></div>
       </div>
       <div class="dm-result" id="dm-result"></div>
       <div class="dm-footer">
@@ -2915,6 +2939,7 @@ const DISCORD_TEAMS = [
       <span class="dm-team-user">${t.user}</span>`;
     item.addEventListener('change', function(){
       item.classList.toggle('selected', item.querySelector('input').checked);
+      _updateDmPreview();
     });
     list.appendChild(item);
   });
@@ -2930,13 +2955,24 @@ const DISCORD_TEAMS = [
       .map(cb => cb.closest('.dm-team-item').querySelector('.dm-team-name').textContent.trim());
 
     if (selectedTeams.length === 0) {
-      showDmResult('err', 'กรุณาเลือกอย่างน้อย 1 ทีม');
+      showDmResult('err', '⚠️ กรุณาเลือกอย่างน้อย 1 ทีม');
+      return;
+    }
+
+    // cooldown check
+    const name   = document.getElementById('dm-event-name').textContent;
+    const server = document.getElementById('dm-game-badge').textContent;
+    const key    = _dmKey(name, server);
+    const prev   = _dmSentLog.get(key);
+    if (prev && (Date.now() - prev.ts) < DISCORD_COOLDOWN) {
+      const minLeft = Math.ceil((DISCORD_COOLDOWN - (Date.now()-prev.ts)) / 60000);
+      showDmResult('err', `⏳ เพิ่งส่งไปแล้ว กรุณารออีก ${minLeft} นาทีก่อนส่งซ้ำ`);
       return;
     }
 
     const payload = {
-      eventName:     document.getElementById('dm-event-name').textContent,
-      server:        document.getElementById('dm-game-badge').textContent,
+      eventName:     name,
+      server:        server,
       pct:           document.getElementById('dm-pct-badge').textContent.replace('รับจริง ','').replace('%','').trim(),
       redeemed:      _dmCurrentData.redeemed,
       eligible:      _dmCurrentData.eligible,
@@ -2956,12 +2992,25 @@ const DISCORD_TEAMS = [
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error('server_' + res.status);
+      await res.json().catch(() => ({}));
+      // mark sent
+      _dmSentLog.set(key, { ts: Date.now(), teams: selectedTeams });
+      _updateDmSentButtons(name, server, selectedTeams);
       showDmResult('ok', '✅ ส่งการแจ้งเตือนเรียบร้อยแล้ว (' + selectedTeams.join(', ') + ')');
-      setTimeout(closeDiscordModal, 2200);
+      setTimeout(closeDiscordModal, 2000);
     } catch(err) {
-      showDmResult('err', '❌ ส่งไม่สำเร็จ: ' + err.message);
+      let msg = '❌ ส่งไม่สำเร็จ — ';
+      if (!navigator.onLine || err.message === 'Failed to fetch') {
+        msg += 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต กรุณาตรวจสอบเน็ตและลองใหม่';
+      } else if (err.message.startsWith('server_5')) {
+        msg += 'เซิร์ฟเวอร์มีปัญหา กรุณารอสักครู่และลองใหม่อีกครั้ง';
+      } else if (err.message.startsWith('server_4')) {
+        msg += 'ข้อมูลที่ส่งไม่ถูกต้อง (HTTP ' + err.message.replace('server_','') + ')';
+      } else {
+        msg += 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง';
+      }
+      showDmResult('err', msg);
     } finally {
       btn.disabled = false;
       btn.classList.remove('sending');
@@ -2971,6 +3020,44 @@ const DISCORD_TEAMS = [
 })();
 
 let _dmCurrentData = {};
+
+function _updateDmPreview() {
+  const el = document.getElementById('dm-preview');
+  if (!el) return;
+  const name    = document.getElementById('dm-event-name').textContent;
+  const server  = document.getElementById('dm-game-badge').textContent;
+  const pctText = document.getElementById('dm-pct-badge').textContent;
+  const rd = _dmCurrentData.redeemed || '—';
+  const eg = _dmCurrentData.eligible || '—';
+  const teams = [...document.querySelectorAll('#dm-team-list input[type=checkbox]:checked')]
+    .map(cb => cb.closest('.dm-team-item').querySelector('.dm-team-name').textContent.trim());
+  const toLine = teams.length ? '📣 แจ้งเตือน: ' + teams.join(', ') : '📣 (ยังไม่ได้เลือกทีม)';
+  el.textContent =
+`🎮 ${server}
+🎁 ${name}
+${pctText}  (${rd} / ${eg} คน)
+${toLine}`;
+}
+
+function _updateDmSentButtons(name, server, teams) {
+  document.querySelectorAll('.discord-notify-btn').forEach(btn => {
+    if (btn.dataset.name === name && btn.dataset.server === server) {
+      // replace button with sent + resend pair
+      const wrap = btn.parentElement;
+      wrap.innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap">
+          <span class="dc-sent-tag">✅ ส่งแล้ว</span>
+          <button class="discord-notify-btn dc-resend"
+            data-name="${(btn.dataset.name||'').replace(/"/g,'&quot;')}"
+            data-server="${btn.dataset.server||''}"
+            data-pct="${btn.dataset.pct||''}"
+            data-redeemed="${btn.dataset.redeemed||''}"
+            data-eligible="${btn.dataset.eligible||''}"
+            onclick="openDiscordModal(this)">🔔 ส่งอีกครั้ง</button>
+        </div>`;
+    }
+  });
+}
 
 function showDmResult(type, msg) {
   const el = document.getElementById('dm-result');
@@ -2992,14 +3079,34 @@ function openDiscordModal(btn) {
   document.getElementById('dm-event-name').textContent = name;
   document.getElementById('dm-pct-badge').textContent  = 'รับจริง ' + pct + '%';
   document.getElementById('dm-game-badge').textContent  = server;
-  // store for payload
   _dmCurrentData = { redeemed, eligible };
-  // reset checkboxes + result
-  document.querySelectorAll('#dm-team-list input[type=checkbox]').forEach(cb => {
+
+  // reset checkboxes
+  const checkboxes = document.querySelectorAll('#dm-team-list input[type=checkbox]');
+  checkboxes.forEach(cb => {
     cb.checked = false;
     cb.closest('.dm-team-item').classList.remove('selected');
   });
+  // auto-select ถ้ามีทีมเดียว
+  if (checkboxes.length === 1) {
+    checkboxes[0].checked = true;
+    checkboxes[0].closest('.dm-team-item').classList.add('selected');
+  }
+
+  // cooldown warning
+  const cwEl = document.getElementById('dm-cooldown-warn');
+  const prev = _dmSentEntry(name, server);
+  if (prev && (Date.now() - prev.ts) < DISCORD_COOLDOWN) {
+    const minLeft = Math.ceil((DISCORD_COOLDOWN - (Date.now()-prev.ts)) / 60000);
+    const timeStr = new Date(prev.ts).toLocaleTimeString('th-TH', { hour:'2-digit', minute:'2-digit' });
+    cwEl.textContent = `⚠️ เคยส่งแจ้งเตือนนี้เมื่อ ${timeStr} แล้ว (${prev.teams.join(', ')}) — สามารถส่งซ้ำได้อีก ${minLeft} นาที`;
+    cwEl.style.display = 'block';
+  } else {
+    cwEl.style.display = 'none';
+  }
+
   hideDmResult();
+  _updateDmPreview();
   document.getElementById('discord-modal-overlay').classList.add('open');
 }
 function closeDiscordModal() {
