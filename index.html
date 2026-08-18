@@ -114,14 +114,14 @@ body { font-family: 'Mitr', 'Sarabun', sans-serif; background: var(--bg); color:
 .total-banner .tb-stat .n { font-size: 20px; font-weight: 500; }
 .total-banner .tb-stat .l { font-size: 12px; opacity: .75; font-weight: 300; }
 
-.game-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 28px; }
+.game-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
 @media (max-width: 900px) { .game-cards { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 520px) { .game-cards { grid-template-columns: repeat(2, 1fr); } }
 
 .gc {
   background: var(--surface);
   border-radius: var(--radius-sm);
-  padding: 16px 16px 14px;
+  padding: 10px 12px 8px;
   border: 1.5px solid var(--border);
   position: relative; overflow: hidden;
   cursor: pointer; transition: all .2s;
@@ -149,18 +149,18 @@ body { font-family: 'Mitr', 'Sarabun', sans-serif; background: var(--bg); color:
 .gc-warz::after { background: var(--warz); }
 .gc-warz.active { border-color: var(--warz); background: var(--warz-soft); }
 
-.gc .gc-icon { font-size: 20px; margin-bottom: 8px; }
-.gc .gc-name { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
-.gc .gc-sub { font-size: 20px; font-weight: 600; color: var(--text); line-height: 1.2; }
+.gc .gc-icon { font-size: 16px; margin-bottom: 4px; }
+.gc .gc-name { font-size: 10px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.gc .gc-sub { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.2; }
 
 /* ── Filters ── */
 .filter-bar {
   background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px 20px;
-  margin-bottom: 20px;
-  display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;
   box-shadow: var(--shadow);
 }
 .fg { display: flex; flex-direction: column; gap: 5px; }
@@ -214,8 +214,12 @@ thead th {
   transition: color .15s;
 }
 thead th:hover { color: #667eea; }
-thead th.sa::after { content: ' ▲'; color: #667eea; }
-thead th.sd::after { content: ' ▼'; color: #667eea; }
+thead th[data-k], thead th[data-ic] { cursor:pointer; user-select:none; }
+thead th[data-k]:hover, thead th[data-ic]:hover { color: var(--text); }
+thead th.sa::after { content: ' ▲'; color: #667eea; font-size:.8em; }
+thead th.sd::after { content: ' ▼'; color: #667eea; font-size:.8em; }
+thead th[data-k]:not(.sa):not(.sd)::after,
+thead th[data-ic]:not(.sa):not(.sd)::after { content: ' ⇅'; color: var(--muted); opacity:.45; font-size:.75em; }
 tbody tr { border-bottom: 1px solid var(--border); transition: background .12s; }
 tbody tr:hover { background: var(--surface2); }
 tbody tr:last-child { border-bottom: none; }
@@ -455,19 +459,19 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
 .grp-label:first-child { border-top:none; margin-top:0; }
 .sub-table { width:100%; border-collapse:collapse; font-size:.82em; }
 /* ── KPI Stats Bar ── */
-.kpi-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+.kpi-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
 .kpi-chip {
-  display:flex; align-items:center; gap:11px;
+  display:flex; align-items:center; gap:9px;
   background:var(--surface); border:1.5px solid var(--border);
-  border-radius:12px; padding:12px 16px;
-  flex:1; min-width:120px; box-shadow:var(--shadow);
+  border-radius:10px; padding:8px 13px;
+  flex:1; min-width:110px; box-shadow:var(--shadow);
   transition:box-shadow .15s;
 }
 .kpi-chip:hover { box-shadow:var(--shadow-lg); }
-.kpi-chip .kc-em { font-size:1.5rem; line-height:1; flex-shrink:0; }
+.kpi-chip .kc-em { font-size:1.2rem; line-height:1; flex-shrink:0; }
 .kpi-chip .kc-body { display:flex; flex-direction:column; min-width:0; }
-.kpi-chip .kc-num { font-size:1.25rem; font-weight:700; line-height:1.1; color:var(--text); }
-.kpi-chip .kc-lbl { font-size:.67rem; color:var(--text2); margin-top:2px; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
+.kpi-chip .kc-num { font-size:1.05rem; font-weight:700; line-height:1.1; color:var(--text); }
+.kpi-chip .kc-lbl { font-size:.63rem; color:var(--text2); margin-top:1px; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
 .kpi-chip.kc-warn { border-color:rgba(248,113,113,.35); background:rgba(248,113,113,.05); }
 .kpi-chip.kc-warn .kc-num { color:#ef4444; }
 .kpi-chip.kc-ok   { border-color:rgba(34,197,94,.3); }
@@ -479,9 +483,9 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
 [data-theme="dark"] .kpi-chip.kc-info .kc-num { color:#60a5fa; }
 [data-theme="dark"] .kpi-chip.kc-warn .kc-num { color:#f87171; }
 
-.gc-tag { display:inline-block; margin-top:8px; font-size:9px; font-weight:600; padding:2px 7px; border-radius:20px; background:rgba(245,158,11,.15); color:#f59e0b; border:1px solid rgba(245,158,11,.3); letter-spacing:.02em; white-space:nowrap; }
+.gc-tag { display:inline-block; margin-top:4px; font-size:9px; font-weight:600; padding:1px 6px; border-radius:20px; background:rgba(245,158,11,.15); color:#f59e0b; border:1px solid rgba(245,158,11,.3); letter-spacing:.02em; white-space:nowrap; }
 [data-theme="dark"] .gc-tag { background:rgba(245,158,11,.12); color:#fbbf24; border-color:rgba(245,158,11,.25); }
-.gc-tag-live { display:inline-block; margin-top:8px; font-size:9px; font-weight:600; padding:2px 7px; border-radius:20px; background:rgba(34,197,94,.15); color:#16a34a; border:1px solid rgba(34,197,94,.3); letter-spacing:.02em; white-space:nowrap; }
+.gc-tag-live { display:inline-block; margin-top:4px; font-size:9px; font-weight:600; padding:1px 6px; border-radius:20px; background:rgba(34,197,94,.15); color:#16a34a; border:1px solid rgba(34,197,94,.3); letter-spacing:.02em; white-space:nowrap; }
 [data-theme="dark"] .gc-tag-live { background:rgba(34,197,94,.12); color:#4ade80; border-color:rgba(34,197,94,.25); }
 .tip-wrap { position:relative; display:inline-flex; align-items:center; gap:4px; cursor:default; }
 .elig-warn-wrap { cursor:default; }
@@ -796,6 +800,72 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
   <div id="overview-content">
     <div style="text-align:center;padding:60px 0;color:var(--muted)">⏳ ยังไม่มีข้อมูล — กรุณาโหลดข้อมูลใน tab Redeem หรือ Shop ก่อน</div>
   </div>
+
+  <!-- Legend / คำอธิบาย -->
+  <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--border)">
+
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+      <div style="width:3px;height:18px;border-radius:2px;background:linear-gradient(180deg,#667eea,#764ba2);flex-shrink:0"></div>
+      <span style="font-size:.78rem;font-weight:700;color:var(--text2);letter-spacing:.09em;text-transform:uppercase">คู่มืออ่านหน้านี้</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+
+      <!-- card macro -->
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;border-left:3px solid #667eea">
+        <div style="font-size:1.4rem;line-height:1;flex-shrink:0;margin-top:1px">🎯</div>
+        <div>
+          <div style="font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:5px">กิจกรรมทั้งหมด</div>
+          <div style="font-size:.78rem;color:var(--text2);line-height:1.65">จำนวนกิจกรรม Redeem Reward ทุกเกมรวมกัน ครอบคลุมทุกสถานะ — กำลังเปิด, ยังไม่เริ่ม, และหมดเวลาแล้ว</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;border-left:3px solid #ef4444">
+        <div style="font-size:1.4rem;line-height:1;flex-shrink:0;margin-top:1px">⚠️</div>
+        <div>
+          <div style="font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:5px">Redeem ต่ำกว่า 60%</div>
+          <div style="font-size:.78rem;color:var(--text2);line-height:1.65">กิจกรรมที่มียอดผู้กดรับ <strong style="color:var(--text)">ต่ำกว่า 60%</strong> ของผู้มีสิทธิ์ อาจมีผู้เล่นที่ยังไม่ได้รับของ — ควรแจ้งเตือนผ่าน Discord</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;border-left:3px solid #3b82f6">
+        <div style="font-size:1.4rem;line-height:1;flex-shrink:0;margin-top:1px">💰</div>
+        <div>
+          <div style="font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:5px">Shop Spend รวม</div>
+          <div style="font-size:.78rem;color:var(--text2);line-height:1.65">ยอด Wallet Points / GP / AG ทั้งหมดที่ผู้เล่นใช้ซื้อ Pack ในทุกร้านค้า <strong style="color:var(--text)">ย้อนหลัง 2 เดือน</strong>ล่าสุด</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;border-left:3px solid #f59e0b">
+        <div style="font-size:1.4rem;line-height:1;flex-shrink:0;margin-top:1px">🛒</div>
+        <div>
+          <div style="font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:5px">สินค้าซื้อน้อย (&lt;10 ครั้ง)</div>
+          <div style="font-size:.78rem;color:var(--text2);line-height:1.65">แพ็คที่มียอดซื้อรวม<strong style="color:var(--text)">น้อยกว่า 10 ครั้ง</strong> — อาจไม่เป็นที่นิยม ราคาสูงเกินไป หรือไม่ตรงความต้องการผู้เล่น</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;border-left:3px solid #22c55e">
+        <div style="font-size:1.4rem;line-height:1;flex-shrink:0;margin-top:1px">🟢</div>
+        <div>
+          <div style="font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:5px">สถานะการ์ดเกม</div>
+          <div style="font-size:.78rem;color:var(--text2);line-height:1.65">
+            <span style="color:#22c55e;font-weight:600">● พร้อม</span> — โหลดข้อมูลครบแล้ว &nbsp;|&nbsp;
+            <span style="font-weight:600">⏳</span> — กำลังดึงข้อมูลอยู่ &nbsp;|&nbsp;
+            <span style="color:var(--text3);font-weight:600">● ยังไม่โหลด</span> — ยังไม่ได้เปิด tab นั้น
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;border-left:3px solid #a855f7">
+        <div style="font-size:1.4rem;line-height:1;flex-shrink:0;margin-top:1px">📋</div>
+        <div>
+          <div style="font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:5px">การ์ดสรุปแต่ละเกม</div>
+          <div style="font-size:.78rem;color:var(--text2);line-height:1.65">แสดง 2 ส่วน — <strong style="color:var(--text)">Redeem</strong>: จำนวนกิจกรรม, รับน้อย, ยังไม่เริ่ม &nbsp;|&nbsp; <strong style="color:var(--text)">Shop</strong>: ยอด Spend รวม, สินค้าขายน้อย</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </div>
 
 <div class="content" id="tab-event">
@@ -981,7 +1051,8 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
   </div>
 
   <!-- Summary Cards -->
-  <div id="shop-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px"></div>
+  <div id="shop-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px"></div>
+
   <!-- Filters -->
   <div class="filter-bar" style="gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px">
 
@@ -1020,7 +1091,24 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
         <span style="margin-left:auto;opacity:.5;font-size:.7rem">▼</span>
       </div>
       <div id="month-dd-menu" style="display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:999;overflow:hidden;backdrop-filter:none">
-        <div class="month-dd-opt" data-val="" onclick="selectMonthDd(this)" style="padding:9px 14px;cursor:pointer;font-size:.85rem;color:var(--text)">ย้อนหลัง 2 เดือน</div>
+        <div class="month-dd-opt" data-val="30d" onclick="selectMonthDd(this)" style="padding:9px 14px;cursor:pointer;font-size:.85rem;color:var(--text)">ย้อนหลัง 1 เดือน (30 วัน)</div>
+        <div class="month-dd-opt" data-val="2M" onclick="selectMonthDd(this)" style="padding:9px 14px;cursor:pointer;font-size:.85rem;color:var(--text)">ย้อนหลัง 2 เดือน</div>
+      </div>
+    </div>
+
+    <!-- Category multi-select filter -->
+    <div id="cat-dd-wrap" style="position:relative;user-select:none">
+      <div id="cat-dd-btn" onclick="toggleCatDd(event)"
+        style="display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.85rem;cursor:pointer;min-width:160px;white-space:nowrap">
+        <span id="cat-dd-label">ทุก Category</span>
+        <span style="margin-left:auto;opacity:.5;font-size:.7rem">▼</span>
+      </div>
+      <div id="cat-dd-menu" style="display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:220px;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.55);z-index:1000;overflow:hidden">
+        <div style="padding:8px 10px;border-bottom:1px solid var(--border);display:flex;gap:8px">
+          <button onclick="setCatAll(true)" style="flex:1;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.75rem;cursor:pointer;font-family:inherit">✅ เลือกทั้งหมด</button>
+          <button onclick="setCatAll(false)" style="flex:1;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.75rem;cursor:pointer;font-family:inherit">☐ ล้างทั้งหมด</button>
+        </div>
+        <div id="cat-dd-list" style="max-height:260px;overflow-y:auto;padding:4px 0"></div>
       </div>
     </div>
 
@@ -1031,6 +1119,19 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
     <button onclick="exportShopCSV()" title="Export CSV" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.85rem;cursor:pointer;white-space:nowrap;font-family:'Mitr',sans-serif">📥 Export CSV</button>
   </div>
 
+  <!-- Price vs Volume Chart -->
+  <div id="shop-scatter-section" style="display:none;margin-bottom:12px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer" onclick="toggleScatterChart()">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:.88rem;font-weight:700;color:var(--text)">📊 วิเคราะห์แพ็คตามราคาและยอดขาย</span>
+        <span style="font-size:.7rem;color:var(--text2)">จัดกลุ่มแพ็คตาม median ราคา × จำนวนซื้อ</span>
+      </div>
+      <span id="scatter-toggle-icon" style="font-size:.75rem;color:var(--text2);transition:transform .2s">▼</span>
+    </div>
+    <div id="shop-scatter-body" style="padding:16px;position:relative">
+      <div id="shop-scatter-summary"></div>
+    </div>
+  </div>
   <style>
     .shop-dd-opt:hover,.month-dd-opt:hover{background:var(--hover,rgba(255,255,255,.08))}
     .shop-dd-opt.active,.month-dd-opt.active{background:rgba(59,130,246,.18);color:#60a5fa;font-weight:600}
@@ -1041,10 +1142,10 @@ td.idx { color: var(--text3); font-size: 12px; width: 40px; }
       <thead>
         <tr id="shop-thead-row" style="background:var(--header-bg);color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em">
           <th style="padding:8px 10px;text-align:left;width:36px">#</th>
-          <th style="padding:8px 10px;text-align:left">Game</th>
-          <th style="padding:8px 10px;text-align:left">Category</th>
+          <th onclick="sortShop('g')" style="padding:8px 10px;text-align:left;cursor:pointer;user-select:none">Game<span id="sh-sort-g"></span></th>
+          <th onclick="sortShop('c')" style="padding:8px 10px;text-align:left;cursor:pointer;user-select:none">Category<span id="sh-sort-c"></span></th>
           <th onclick="sortShop('p')" style="padding:8px 10px;text-align:left;cursor:pointer;user-select:none">ชื่อแพ็ค<span id="sh-sort-p"></span></th>
-          <th style="padding:8px 10px;text-align:center">Shop</th>
+          <th onclick="sortShop('s')" style="padding:8px 10px;text-align:center;cursor:pointer;user-select:none">Shop<span id="sh-sort-s"></span></th>
           <th onclick="sortShop('n')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none">จำนวนครั้ง<span id="sh-sort-n"> ↓</span></th>
           <th id="sh-col-wp" onclick="sortShop('w')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none;display:none">Wallet Points<span id="sh-sort-w"></span></th>
           <th id="sh-col-lg" onclick="sortShop('lg')" style="padding:8px 10px;text-align:right;cursor:pointer;user-select:none;display:none">Leaf Gem<span id="sh-sort-lg"></span></th>
@@ -1637,6 +1738,98 @@ function updateRdStatsBar() {
     chip('⚠️', lowRd||'0', 'Redeem < 60%', lowRd>0?'kc-warn':'kc-ok');
 }
 
+// ── Price vs Volume Scatter Chart ───────────────────────────────────────
+let _scatterOpen = true;
+
+function toggleScatterChart() {
+  _scatterOpen = !_scatterOpen;
+  const body = document.getElementById('shop-scatter-body');
+  const icon = document.getElementById('scatter-toggle-icon');
+  if (body) body.style.display = _scatterOpen ? '' : 'none';
+  if (icon) icon.style.transform = _scatterOpen ? '' : 'rotate(-90deg)';
+}
+
+function renderShopScatter(data) {
+  const section = document.getElementById('shop-scatter-section');
+  const sumEl   = document.getElementById('shop-scatter-summary');
+  if (!section || !sumEl) return;
+
+  const pts = data.filter(d => d.price > 0 && d.n > 0);
+  if (pts.length < 2) { section.style.display='none'; return; }
+  section.style.display = 'block';
+
+  // Median helpers
+  const sortedArr = arr => [...arr].sort((a,b)=>a-b);
+  const median    = arr => sortedArr(arr)[Math.floor(arr.length/2)];
+  const medP = median(pts.map(d=>d.price));
+  const medN = median(pts.map(d=>d.n));
+
+  // Best seller (max n across ALL packs) for % comparison
+  const maxN = Math.max(...pts.map(d=>d.n));
+
+  // Assign quadrants
+  const q = { tg:[], pg:[], tb:[], pb:[] };
+  pts.forEach(d => {
+    const cheap = d.price < medP, good = d.n >= medN;
+    if      (cheap && good)   q.tg.push(d);
+    else if (!cheap && good)  q.pg.push(d);
+    else if (cheap && !good)  q.tb.push(d);
+    else                      q.pb.push(d);
+  });
+  Object.values(q).forEach(arr => arr.sort((a,b)=>(b.n||0)-(a.n||0)));
+
+  const fmtV = v => v>=1000 ? (v/1000).toFixed(1).replace(/\.0$/,'')+'K' : String(Math.round(v));
+  const GAME_COL = { MTH:'#22c55e', MSEA:'#3b82f6', PCTH:'#f97316', PCSEA:'#a855f7', TR:'#ec4899', WarZ:'#ef4444' };
+
+  const packRow = (d, col) => {
+    const dot    = GAME_COL[d.g] || '#667eea';
+    const pct    = maxN > 0 ? Math.round(d.n / maxN * 100) : 0;
+    const barCol = pct >= 75 ? col : pct >= 40 ? col+'bb' : '#64748b66';
+    const crown  = pct === 100 ? '🏆 ' : '';
+    return '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--border)">' +
+      '<span style="width:6px;height:6px;border-radius:50%;background:'+dot+';flex-shrink:0"></span>' +
+      '<span style="flex:1;font-size:.74rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0" title="'+d.p.replace(/"/g,'&quot;')+'">' + crown + d.p + '</span>' +
+      '<div style="display:flex;align-items:center;gap:5px;flex-shrink:0">' +
+        '<div style="width:44px;height:4px;background:var(--border);border-radius:2px;overflow:hidden">' +
+          '<div style="width:'+pct+'%;height:100%;background:'+barCol+';border-radius:2px"></div>' +
+        '</div>' +
+        '<span style="font-size:.68rem;color:var(--text2);min-width:26px;text-align:right">'+pct+'%</span>' +
+      '</div>' +
+      '<span style="font-size:.72rem;font-weight:700;color:'+col+';flex-shrink:0;min-width:46px;text-align:right">' + fmtV(d.n) + ' ครั้ง</span>' +
+    '</div>';
+  };
+
+  const qCard = (label, color, icon, packs) => {
+    const show = packs.slice(0,40);
+    const rows = show.map(d => packRow(d,color)).join('');
+    const more = packs.length>40 ? '<div style="text-align:center;padding:5px;font-size:.68rem;color:var(--text2)">+' + (packs.length-40) + ' แพ็คอื่นๆ</div>' : '';
+    return '<div style="background:'+color+'0f;border:1.5px solid '+color+'38;border-radius:10px;padding:12px 14px;flex:1 1 calc(50% - 6px);min-width:0;box-sizing:border-box">' +
+      '<div style="font-size:.78rem;font-weight:700;color:'+color+';margin-bottom:3px">'+icon+' '+label+'</div>' +
+      '<div style="font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:8px">' +
+        packs.length+' แพ็ค <span style="font-size:.68rem;font-weight:400;color:var(--text2)">('+(pts.length?Math.round(packs.length/pts.length*100):0)+'%)</span>' +
+      '</div>' +
+      '<div style="max-height:200px;overflow-y:auto;padding-right:2px">' + rows + more + '</div>' +
+    '</div>';
+  };
+
+  const medPf = fmtV(medP), medNf = fmtV(medN);
+  sumEl.innerHTML =
+    '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px">' +
+      '<div style="font-size:.82rem;font-weight:700;color:var(--text)">📊 สรุปการกระจายตัวของแพ็ค ' +
+        '<span style="color:var(--text2);font-weight:400">(ทั้งหมด '+pts.length+' แพ็ค)</span></div>' +
+      '<div style="font-size:.72rem;color:var(--text2)">เส้นแบ่ง: ราคา '+medPf+' · ซื้อ '+medNf+' ครั้ง/แพ็ค (median)</div>' +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">' +
+      qCard('ถูก · ขายดี',  '#22c55e', '✅', q.tg) +
+      qCard('แพง · ขายดี',  '#60a5fa', '💙', q.pg) +
+      qCard('ถูก · ขายน้อย','#94a3b8', '⬜', q.tb) +
+      qCard('แพง · ขายน้อย','#f87171', '⚠️', q.pb) +
+    '</div>';
+}
+
+function _scatterHover(e) {} // no-op (canvas removed)
+
+
 function updateShTopStats() {
   const el = document.getElementById('sh-top-stats');
   if (!el) return;
@@ -1809,7 +2002,7 @@ function _fetchGameDataSilent(server) {
 
 function _fetchShopSilent() {
   if (shopLoaded) return Promise.resolve();
-  return fetchSilent(N8N_SHOP_URL)
+  return fetchSilent(N8N_SHOP_URL + _shopDateParams())
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(res => {
       const raw = Array.isArray(res) ? res : (res.data || []);
@@ -1829,7 +2022,7 @@ function _fetchShopSilent() {
 
 function _fetchShopTRWarZSilent() {
   if (shopTRWarZLoaded) return Promise.resolve();
-  return fetchSilent(N8N_SHOP_TRWARZ_URL)
+  return fetchSilent(N8N_SHOP_TRWARZ_URL + _shopDateParams())
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(res => {
       const raw = Array.isArray(res) ? res : (res.data || []);
@@ -2163,6 +2356,23 @@ document.getElementById('ic-fNm').addEventListener('input', () => { icVisibleCou
 renderIC();
 
 // ─── SHOP SPEND REPORT ──────────────────────────────────────────────────────
+
+// คำนวณช่วงวันที่ย้อนหลัง 2 เดือนนับจากวันนี้
+function _shopDateParams() {
+  const end = new Date();
+  const start = new Date();
+  if (_monthVal === '30d') {
+    start.setDate(start.getDate() - 30);
+  } else {
+    // default: 2M — ต้นเดือน 2 เดือนก่อน
+    start.setMonth(start.getMonth() - 2);
+    start.setDate(1);
+  }
+  start.setHours(0, 0, 0, 0);
+  const fmt = d => d.toISOString().slice(0, 10);
+  return `?start_date=${fmt(start)}&end_date=${fmt(end)}`;
+}
+
 const SHOP_DATA = [];
 let shopLoaded = false;
 const N8N_SHOP_URL = 'https://n8n-crazysprout.exservice.io/webhook/redeem-shop';
@@ -2265,7 +2475,7 @@ const SHOP_TRWARZ_CAT_MAP = {
   // TR: Top up Bonus
   'a1518ad7-359e-4f2a-9eb8-a8dc72b72613':{g:'TR',s:'Top up Bonus'},
   'a1d053cd-7df7-4126-bfcb-89e1c8e43a5e':{g:'TR',s:'Top up Bonus'},
-  // TR: Fame Shop
+  // TR: Fame Mall
   'a19e83c3-c872-45e2-9d1c-b8c3c69ae30a':{g:'TR',s:'Fame Shop'},
   'a19e83ec-b5a3-49b9-8ce0-5212a36363e6':{g:'TR',s:'Fame Shop'},
   'a19e8470-1b44-4833-a840-8c7dc121b89f':{g:'TR',s:'Fame Shop'},
@@ -2311,16 +2521,25 @@ function _currencyAbbr(cur) {
   return cur;
 }
 
+const _SHOP_SKIP = /test|ห้ามใช้|ไม่ใช้/i;
+
+// Display name overrides for shop labels
+const _SHOP_LABEL_MAP = { 'Fame Shop': 'Fame Mall' };
+function _shopLabel(s) { return _SHOP_LABEL_MAP[s] || s; }
+
 function _pivotShopRows(raw, catMap) {
   const map = {};
   raw.forEach(row => {
     const gs = catMap[row.category_id];
     if (!gs) return;
+    if (_SHOP_SKIP.test(row.p || '')) return;
     const key = row.category_id + '|' + row.p;
-    if (!map[key]) map[key] = {g:gs.g, s:gs.s, c:row.c||'', p:row.p||'', n:+(row.n||0), price:+(row.price||0), cur:row.cur||''};
+    if (!map[key]) map[key] = {g:gs.g, s:gs.s, c:row.c||'', p:row.p||'', n:+(row.total_qty||row.n||0), price:+(row.price||0), cur:row.cur||''};
     if (+(row.price||0) > 0) map[key].price = +(row.price);
     const cur = (row.cur||'').toLowerCase();
-    const amt = +(row.total_spent||0);
+    // ใช้ total_qty * price โดยตรง เพื่อให้สอดคล้องกับ n ที่เปลี่ยนเป็น total_qty แล้ว
+    const qty = +(row.total_qty || row.n || 0);
+    const amt = qty * +(row.price || 0);
     if (cur === 'wallet point') map[key].w = (map[key].w||0) + amt;
     else if (cur === 'leaf gem') map[key].lg = (map[key].lg||0) + amt;
     else if (cur.startsWith('ark gem')) map[key].ag = (map[key].ag||0) + amt;
@@ -2338,7 +2557,7 @@ function loadShopData() {
   if (btnEl) btnEl.style.display = 'none';
   if (iconEl) iconEl.textContent = '⏳';
 
-  fetchWithTimeout(N8N_SHOP_URL)
+  fetchWithTimeout(N8N_SHOP_URL + _shopDateParams())
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(res => {
       const raw = Array.isArray(res) ? res : (res.data || []);
@@ -2355,8 +2574,6 @@ function loadShopData() {
       _updateShopCardTags(['MTH','MSEA','PCTH','PCSEA']);
       _updateShopTimestamp();
       updateGenTime();
-      const monthLabel = document.getElementById('month-dd-label');
-      if (monthLabel) monthLabel.textContent = 'ย้อนหลัง 2 เดือน';
       window._shopVisible = 50;
       renderShop();
     })
@@ -2381,7 +2598,7 @@ function loadShopTRWarZ(afterLoad) {
   const empDiv = document.getElementById('shop-empty');
   if (empDiv) empDiv.style.display = 'block';
 
-  fetchWithTimeout(N8N_SHOP_TRWARZ_URL)
+  fetchWithTimeout(N8N_SHOP_TRWARZ_URL + _shopDateParams())
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(res => {
       const raw = Array.isArray(res) ? res : (res.data || []);
@@ -2417,6 +2634,95 @@ let _gameVal = '';
 let _shopLastUpdated = null;
 let _shopSort = {col:'n', asc:false};
 
+// ── Category multi-select filter ──
+// _shopCatHidden = Set ของ category ที่ซ่อน (empty = แสดงทุกอย่าง)
+let _shopCatHidden = new Set();
+
+function toggleCatDd(e) {
+  e.stopPropagation();
+  const menu = document.getElementById('cat-dd-menu');
+  if (!menu) return;
+  if (menu.style.display === 'none') {
+    _buildCatDdMenu();
+    menu.style.display = 'block';
+    // Close when clicking outside
+    setTimeout(() => {
+      document.addEventListener('click', _closeCatDd, {once:true});
+    }, 0);
+  } else {
+    menu.style.display = 'none';
+  }
+}
+
+function _closeCatDd() {
+  const menu = document.getElementById('cat-dd-menu');
+  if (menu) menu.style.display = 'none';
+}
+
+function _buildCatDdMenu() {
+  const list = document.getElementById('cat-dd-list');
+  if (!list) return;
+  const gameVal = (document.getElementById('sh-game-sel')||{}).value || '';
+  // Get categories from current game's data
+  const cats = [...new Set(
+    SHOP_DATA
+      .filter(d => !gameVal || d.g === gameVal)
+      .map(d => d.c || '').filter(Boolean)
+  )].sort((a,b) => a.localeCompare(b,'th'));
+
+  if (!cats.length) { list.innerHTML = '<div style="padding:12px;font-size:.8rem;color:var(--text2);text-align:center">ยังไม่มีข้อมูล</div>'; return; }
+
+  list.innerHTML = cats.map(cat => {
+    const checked = !_shopCatHidden.has(cat);
+    const safeId  = 'cat-cb-' + cat.replace(/[^a-zA-Z0-9ก-๛]/g,'_');
+    return `<label style="display:flex;align-items:center;gap:10px;padding:7px 14px;cursor:pointer;font-size:.82rem;color:var(--text);transition:background .1s" onmouseover="this.style.background='var(--hover,rgba(255,255,255,.06))'" onmouseout="this.style.background=''">
+      <input type="checkbox" id="${safeId}" ${checked?'checked':''} onchange="_onCatCb('${cat.replace(/'/g,"\\'")}',this.checked)" style="width:15px;height:15px;accent-color:#667eea;cursor:pointer;flex-shrink:0">
+      <span style="flex:1">${cat}</span>
+    </label>`;
+  }).join('');
+}
+
+function _onCatCb(cat, checked) {
+  if (checked) _shopCatHidden.delete(cat);
+  else         _shopCatHidden.add(cat);
+  _updateCatLabel();
+  renderShop();
+}
+
+function setCatAll(show) {
+  if (show) {
+    _shopCatHidden.clear();
+  } else {
+    const gameVal = (document.getElementById('sh-game-sel')||{}).value || '';
+    SHOP_DATA
+      .filter(d => !gameVal || d.g === gameVal)
+      .forEach(d => { if (d.c) _shopCatHidden.add(d.c); });
+  }
+  _buildCatDdMenu();
+  _updateCatLabel();
+  renderShop();
+}
+
+function _updateCatLabel() {
+  const lbl = document.getElementById('cat-dd-label');
+  const btn = document.getElementById('cat-dd-btn');
+  if (!lbl) return;
+  const h = _shopCatHidden.size;
+  if (h === 0) {
+    lbl.textContent = 'ทุก Category';
+    if (btn) btn.style.borderColor = '';
+  } else {
+    lbl.textContent = `ซ่อน ${h} Category`;
+    if (btn) btn.style.borderColor = '#f97316';
+  }
+}
+
+// Reset category filter when game changes
+function _resetCatFilter() {
+  _shopCatHidden.clear();
+  _updateCatLabel();
+}
+
 function _updateShopTimestamp() {
   const el = document.getElementById('shop-updated-time');
   if (!el || !_shopLastUpdated) return;
@@ -2426,7 +2732,7 @@ function _updateShopTimestamp() {
 function sortShop(col) {
   if (_shopSort.col === col) _shopSort.asc = !_shopSort.asc;
   else { _shopSort.col = col; _shopSort.asc = false; }
-  ['p','n','w','lg','ag'].forEach(c => {
+  ['g','c','p','s','n','w','lg','ag','price'].forEach(c => {
     const el = document.getElementById('sh-sort-' + c);
     if (el) el.textContent = _shopSort.col === c ? (_shopSort.asc ? ' ↑' : ' ↓') : '';
   });
@@ -2497,15 +2803,8 @@ function updateShopDropdown(gameVal) {
   if (gameVal === 'TR') {
     opts = [
       {val:'', label:'ทุก Shop'},
-      {val:'Main Shop',    label:'Main Shop'},
-      {val:'Fame Shop',    label:'Fame Shop'},
-      {val:'Pirate Shop',  label:'Pirate Shop'},
-      {val:'Pirate Event', label:'Pirate Event'},
-      {val:'Oung Machine', label:'Oung Machine'},
-      {val:'Top up Bonus', label:'Top up Bonus'},
-      {val:'Dream Up',     label:'Dream Up'},
-      {val:'Daily Ticket', label:'Daily Ticket'},
-      {val:'Abel Mileage', label:'Abel Mileage'},
+      {val:'Main Shop',  label:'Main Shop'},
+      {val:'Fame Shop',  label:'Fame Mall'},
     ];
   } else if (gameVal === 'WarZ') {
     opts = [
@@ -2546,6 +2845,7 @@ function selectGameDd(el) {
 
 function onShopGameSelChange(val) {
   const sel = document.getElementById('sh-game-sel');
+  _resetCatFilter(); // reset category filter on game change
   if (val === _gameVal) return; // no change
   if (!val) {
     // deselect all cards
@@ -2621,17 +2921,42 @@ function selectShopDd(el) {
   renderShop();
 }
 
-let _monthVal = '2026-06';
+let _monthVal = '2M'; // default: ย้อนหลัง 2 เดือน
 function toggleMonthDd(e) {
   e && e.stopPropagation();
   const m = document.getElementById('month-dd-menu');
   m.style.display = m.style.display==='none' ? 'block' : 'none';
 }
 function selectMonthDd(el) {
+  const prev = _monthVal;
   _monthVal = el.dataset.val;
   document.getElementById('month-dd-label').textContent = el.textContent.trim();
+  document.querySelectorAll('.month-dd-opt').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
   document.getElementById('month-dd-menu').style.display = 'none';
-  renderShop();
+  if (prev !== _monthVal) {
+    // ช่วงเวลาเปลี่ยน → reload เฉพาะ game ที่กำลังดูอยู่
+    const isTRWarZ = _gameVal === 'TR' || _gameVal === 'WarZ';
+    const isCabal  = ['MTH','MSEA','PCTH','PCSEA'].includes(_gameVal);
+    if (isTRWarZ) {
+      shopTRWarZLoaded = false;
+      SHOP_DATA.splice(0, SHOP_DATA.length, ...SHOP_DATA.filter(d => !['TR','WarZ'].includes(d.g)));
+      loadShopTRWarZ();
+    } else if (isCabal) {
+      shopLoaded = false;
+      SHOP_DATA.splice(0, SHOP_DATA.length, ...SHOP_DATA.filter(d => ['TR','WarZ'].includes(d.g)));
+      loadShopData();
+    } else {
+      // ดูทุกเกม → reload ทั้งคู่
+      shopLoaded = false;
+      shopTRWarZLoaded = false;
+      SHOP_DATA.length = 0;
+      loadShopData();
+      loadShopTRWarZ();
+    }
+  } else {
+    renderShop();
+  }
 }
 
 function closeAllDd(e) {
@@ -2650,9 +2975,14 @@ function renderShop() {
   const shopFilter = _shopVal;
   const search     = (document.getElementById('shop-search')||{value:''}).value.toLowerCase().trim();
 
+  // TR whitelist: ดูเฉพาะ Main Shop + Fame Mall (Fame Shop) เสมอ เว้นแต่เลือก shop เฉพาะอยู่แล้ว
+  const _TR_SHOPS = new Set(['Main Shop', 'Fame Shop']);
+
   let sourceData = SHOP_DATA.filter(d => {
     if(gameVal && d.g !== gameVal) return false;
-    if(shopFilter && d.s !== shopFilter) return false;
+    if(shopFilter) { if(d.s !== shopFilter) return false; }
+    else if(gameVal === 'TR' && !_TR_SHOPS.has(d.s)) return false;
+    if(_shopCatHidden.size > 0 && _shopCatHidden.has(d.c||'')) return false;
     if(search && !d.p.toLowerCase().includes(search) && !(d.c||'').toLowerCase().includes(search)) return false;
     return true;
   });
@@ -2677,13 +3007,17 @@ function renderShop() {
   sourceData.sort((a,b) => {
     const col = _shopSort.col;
     const asc = _shopSort.asc;
-    if (col === 'p') {
-      const av = (a.p||'').toLowerCase(), bv = (b.p||'').toLowerCase();
+    if (['p','g','c','s'].includes(col)) {
+      const av = (a[col]||'').toLowerCase(), bv = (b[col]||'').toLowerCase();
       return asc ? av.localeCompare(bv,'th') : bv.localeCompare(av,'th');
     }
     const av = a[col]||0, bv = b[col]||0;
     return asc ? av-bv : bv-av;
   });
+
+  // Max N สำหรับ % bar ในตาราง
+  const maxShopN = sourceData.length > 0 ? Math.max(...sourceData.map(d=>d.n||0)) : 1;
+  window._shopMaxN = maxShopN;
 
   // Summary cards
   const totalN  = sourceData.reduce((s,d)=>s+(d.n||0), 0);
@@ -2705,6 +3039,7 @@ function renderShop() {
     `;
   }
   updateShTopStats();
+  renderShopScatter(sourceData);
 
   const tbody = document.getElementById('shop-tbody');
   if(!tbody) return;
@@ -2800,7 +3135,7 @@ function renderShop() {
       <td style="padding:7px 10px"><span style="${bb};${gStyle}">${GAME_LABELS[d.g]||d.g}</span></td>
       <td style="padding:7px 10px;font-size:.8rem;color:var(--text2)">${d.c||''}</td>
       <td style="padding:7px 10px">${d.p}</td>
-      <td style="padding:7px 10px;text-align:center"><span style="${bb};${sStyle}">${d.s}</span></td>
+      <td style="padding:7px 10px;text-align:center"><span style="${bb};${sStyle}">${_shopLabel(d.s)}</span></td>
       <td style="padding:7px 10px;text-align:right">${(d.n||0).toLocaleString()}${(d.n||0)<10?` <span class="elig-warn-wrap" data-warn="จำนวนผู้ซื้อสินค้าค่อนข้างต่ำ"><span class="elig-warn-icon">⚠️</span></span>`:''}</td>
       ${wpCell}${lgCell}${agCell}${priceCell}
     </tr>`;
@@ -2851,7 +3186,7 @@ function shopLoadMore() {
     <td style="padding:7px 10px"><span style="${bb};${gStyle}">${GAME_LABELS[d.g]||d.g}</span></td>
     <td style="padding:7px 10px;font-size:.8rem;color:var(--text2)">${d.c||''}</td>
     <td style="padding:7px 10px">${d.p}</td>
-    <td style="padding:7px 10px;text-align:center"><span style="${bb};${sStyle}">${d.s}</span></td>
+    <td style="padding:7px 10px;text-align:center"><span style="${bb};${sStyle}">${_shopLabel(d.s)}</span></td>
     <td style="padding:7px 10px;text-align:right">${(d.n||0).toLocaleString()}${(d.n||0)<10?` <span class="elig-warn-wrap" data-warn="จำนวนผู้ซื้อสินค้าค่อนข้างต่ำ"><span class="elig-warn-icon">⚠️</span></span>`:''}</td>
     ${wpCell}${lgCell}${agCell}${priceCell}
   </tr>`;
@@ -3112,6 +3447,14 @@ function openDiscordModal(btn) {
 function closeDiscordModal() {
   document.getElementById('discord-modal-overlay').classList.remove('open');
 }
+
+// Scatter chart tooltip
+(function(){
+  const tip = document.createElement('div');
+  tip.id = 'scatter-tip';
+  tip.style.cssText = 'position:fixed;z-index:9999;display:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 13px;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;min-width:180px;max-width:210px;color:var(--text)';
+  document.body.appendChild(tip);
+})();
 
 // Fixed-position warn tooltip (escapes overflow:hidden)
 (function(){
