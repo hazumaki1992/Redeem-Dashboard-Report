@@ -3417,9 +3417,10 @@ function openDiscordModal(btn) {
   const pct      = btn.dataset.pct;
   const redeemed = btn.dataset.redeemed || '';
   const eligible = btn.dataset.eligible || '';
+  const _srvLabel = {'Mobile TH':'Cabal Mobile TH','Mobile SEA':'Cabal Mobile SEA','PC TH':'Cabal PC TH','PC SEA':'Cabal PC SEA','TR':'Tales Runner (TR)','WarZ':'Infestation: WarZ'};
   document.getElementById('dm-event-name').textContent = name;
   document.getElementById('dm-pct-badge').textContent  = 'รับจริง ' + pct + '%';
-  document.getElementById('dm-game-badge').textContent  = server;
+  document.getElementById('dm-game-badge').textContent  = _srvLabel[server] || server;
   _dmCurrentData = { redeemed, eligible };
 
   // reset checkboxes
